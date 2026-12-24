@@ -1,0 +1,25 @@
+{
+  "n_parallel_passages": 488,
+  "tokens_per_passage": {
+    "ur": 313.1864754098361,
+    "en": 99.33401639344262
+  },
+  "parity_premium_ur_over_en": 3.5355349902128954,
+  "tokens_per_word": {
+    "ur": 3.1362992756151113,
+    "en": 1.2632580199619523
+  },
+  "chars_per_token": {
+    "ur": 1.4983740635325677,
+    "en": 4.7957916451779266
+  },
+  "bytes_per_token": {
+    "ur": 2.6603657539176235,
+    "en": 4.800165033522434
+  },
+  "implication": "the same content costs ~premium x more tokens in Urdu: training, inference and context length are all affected",
+  "tokens_for_500_words": {
+    "ur": 1568.1496378075556,
+    "en": 631.6290099809762
+  }
+}

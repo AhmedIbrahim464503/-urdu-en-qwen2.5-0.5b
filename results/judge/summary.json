@@ -1,0 +1,1047 @@
+{
+  "judge": {
+    "provider": "openai",
+    "model": "gemini-2.5-flash"
+  },
+  "absolute": {
+    "base": {
+      "all": {
+        "n": 60,
+        "correctness": [
+          2.033333333333333,
+          1.65,
+          2.466666666666667
+        ],
+        "fluency": [
+          2.25,
+          1.85,
+          2.6666666666666665
+        ],
+        "instruction_following": [
+          1.7,
+          1.4166666666666667,
+          2.0166666666666666
+        ],
+        "language_consistency": [
+          3.283333333333333,
+          2.85,
+          3.7
+        ],
+        "overall": [
+          2.5,
+          1.8333333333333333,
+          3.216666666666667
+        ]
+      },
+      "task=qa": {
+        "n": 20,
+        "correctness": [
+          2.7,
+          1.9,
+          3.6
+        ],
+        "fluency": [
+          2.0,
+          1.4,
+          2.7
+        ],
+        "instruction_following": [
+          1.85,
+          1.35,
+          2.4
+        ],
+        "language_consistency": [
+          3.85,
+          3.2,
+          4.4
+        ],
+        "overall": [
+          2.8,
+          1.69875,
+          4.15
+        ]
+      },
+      "task=summarization": {
+        "n": 20,
+        "correctness": [
+          2.4,
+          1.8,
+          3.101249999999993
+        ],
+        "fluency": [
+          3.0,
+          2.2,
+          3.8
+        ],
+        "instruction_following": [
+          2.25,
+          1.65,
+          2.9
+        ],
+        "language_consistency": [
+          3.9,
+          3.3,
+          4.45
+        ],
+        "overall": [
+          3.7,
+          2.35,
+          5.25
+        ]
+      },
+      "task=translation": {
+        "n": 20,
+        "correctness": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "fluency": [
+          1.75,
+          1.2,
+          2.35
+        ],
+        "instruction_following": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "language_consistency": [
+          2.1,
+          1.4,
+          2.8
+        ],
+        "overall": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "lang=ur": {
+        "n": 30,
+        "correctness": [
+          1.1333333333333333,
+          1.0,
+          1.3
+        ],
+        "fluency": [
+          1.4666666666666666,
+          1.1333333333333333,
+          1.9
+        ],
+        "instruction_following": [
+          1.1,
+          1.0,
+          1.2333333333333334
+        ],
+        "language_consistency": [
+          2.3666666666666667,
+          1.8666666666666667,
+          2.933333333333333
+        ],
+        "overall": [
+          1.2,
+          1.0,
+          1.4666666666666666
+        ]
+      },
+      "lang=en": {
+        "n": 30,
+        "correctness": [
+          2.933333333333333,
+          2.3,
+          3.6
+        ],
+        "fluency": [
+          3.033333333333333,
+          2.4,
+          3.634166666666662
+        ],
+        "instruction_following": [
+          2.3,
+          1.8,
+          2.8333333333333335
+        ],
+        "language_consistency": [
+          4.2,
+          3.6666666666666665,
+          4.666666666666667
+        ],
+        "overall": [
+          3.8,
+          2.6333333333333333,
+          5.1
+        ]
+      }
+    },
+    "qwen_instruct": {
+      "all": {
+        "n": 60,
+        "correctness": [
+          2.35,
+          1.9495833333333332,
+          2.783333333333333
+        ],
+        "fluency": [
+          3.55,
+          3.1,
+          4.016666666666667
+        ],
+        "instruction_following": [
+          2.433333333333333,
+          2.0166666666666666,
+          2.85
+        ],
+        "language_consistency": [
+          3.95,
+          3.56625,
+          4.333333333333333
+        ],
+        "overall": [
+          3.816666666666667,
+          2.933333333333333,
+          4.75
+        ]
+      },
+      "task=qa": {
+        "n": 20,
+        "correctness": [
+          2.75,
+          1.95,
+          3.6
+        ],
+        "fluency": [
+          3.0,
+          2.2,
+          3.8
+        ],
+        "instruction_following": [
+          2.95,
+          2.1,
+          3.8
+        ],
+        "language_consistency": [
+          3.95,
+          3.4,
+          4.45
+        ],
+        "overall": [
+          4.8,
+          3.05,
+          6.6
+        ]
+      },
+      "task=summarization": {
+        "n": 20,
+        "correctness": [
+          3.2,
+          2.5,
+          3.9
+        ],
+        "fluency": [
+          4.25,
+          3.6,
+          4.8
+        ],
+        "instruction_following": [
+          2.9,
+          2.25,
+          3.65
+        ],
+        "language_consistency": [
+          3.9,
+          3.2,
+          4.6
+        ],
+        "overall": [
+          5.35,
+          3.8,
+          6.95
+        ]
+      },
+      "task=translation": {
+        "n": 20,
+        "correctness": [
+          1.1,
+          1.0,
+          1.3
+        ],
+        "fluency": [
+          3.4,
+          2.5,
+          4.2
+        ],
+        "instruction_following": [
+          1.45,
+          1.1,
+          1.9
+        ],
+        "language_consistency": [
+          4.0,
+          3.2,
+          4.8
+        ],
+        "overall": [
+          1.3,
+          1.0,
+          1.85
+        ]
+      },
+      "lang=ur": {
+        "n": 30,
+        "correctness": [
+          1.3333333333333333,
+          1.0666666666666667,
+          1.6666666666666667
+        ],
+        "fluency": [
+          2.1666666666666665,
+          1.5666666666666667,
+          2.8
+        ],
+        "instruction_following": [
+          1.2666666666666666,
+          1.1,
+          1.4666666666666666
+        ],
+        "language_consistency": [
+          2.9,
+          2.3666666666666667,
+          3.466666666666667
+        ],
+        "overall": [
+          1.4,
+          1.0,
+          1.9
+        ]
+      },
+      "lang=en": {
+        "n": 30,
+        "correctness": [
+          3.3666666666666667,
+          2.7333333333333334,
+          4.0
+        ],
+        "fluency": [
+          4.933333333333334,
+          4.8,
+          5.0
+        ],
+        "instruction_following": [
+          3.6,
+          2.966666666666667,
+          4.166666666666667
+        ],
+        "language_consistency": [
+          5.0,
+          5.0,
+          5.0
+        ],
+        "overall": [
+          6.233333333333333,
+          4.866666666666666,
+          7.566666666666666
+        ]
+      }
+    },
+    "sft_direct": {
+      "all": {
+        "n": 60,
+        "correctness": [
+          2.066666666666667,
+          1.75,
+          2.4
+        ],
+        "fluency": [
+          2.1666666666666665,
+          1.8666666666666667,
+          2.5
+        ],
+        "instruction_following": [
+          1.8,
+          1.5333333333333334,
+          2.0833333333333335
+        ],
+        "language_consistency": [
+          4.116666666666666,
+          3.8666666666666667,
+          4.366666666666666
+        ],
+        "overall": [
+          2.183333333333333,
+          1.75,
+          2.6666666666666665
+        ]
+      },
+      "task=qa": {
+        "n": 20,
+        "correctness": [
+          2.6,
+          1.95,
+          3.35
+        ],
+        "fluency": [
+          2.7,
+          2.1,
+          3.35
+        ],
+        "instruction_following": [
+          2.65,
+          2.05,
+          3.3
+        ],
+        "language_consistency": [
+          4.7,
+          4.4,
+          5.0
+        ],
+        "overall": [
+          3.25,
+          2.15,
+          4.45
+        ]
+      },
+      "task=summarization": {
+        "n": 20,
+        "correctness": [
+          1.85,
+          1.45,
+          2.3
+        ],
+        "fluency": [
+          1.85,
+          1.4,
+          2.4
+        ],
+        "instruction_following": [
+          1.4,
+          1.15,
+          1.65
+        ],
+        "language_consistency": [
+          4.1,
+          3.7,
+          4.5
+        ],
+        "overall": [
+          1.65,
+          1.3,
+          2.1
+        ]
+      },
+      "task=translation": {
+        "n": 20,
+        "correctness": [
+          1.75,
+          1.25,
+          2.3
+        ],
+        "fluency": [
+          1.95,
+          1.55,
+          2.4
+        ],
+        "instruction_following": [
+          1.35,
+          1.1,
+          1.6
+        ],
+        "language_consistency": [
+          3.55,
+          3.2,
+          3.95
+        ],
+        "overall": [
+          1.65,
+          1.2,
+          2.2
+        ]
+      },
+      "lang=ur": {
+        "n": 30,
+        "correctness": [
+          1.4666666666666666,
+          1.2,
+          1.8
+        ],
+        "fluency": [
+          1.4666666666666666,
+          1.2333333333333334,
+          1.7
+        ],
+        "instruction_following": [
+          1.4333333333333333,
+          1.1666666666666667,
+          1.7666666666666666
+        ],
+        "language_consistency": [
+          3.6333333333333333,
+          3.3,
+          3.966666666666667
+        ],
+        "overall": [
+          1.4666666666666666,
+          1.1666666666666667,
+          1.8
+        ]
+      },
+      "lang=en": {
+        "n": 30,
+        "correctness": [
+          2.6666666666666665,
+          2.1666666666666665,
+          3.2
+        ],
+        "fluency": [
+          2.8666666666666667,
+          2.4,
+          3.3333333333333335
+        ],
+        "instruction_following": [
+          2.1666666666666665,
+          1.7333333333333334,
+          2.6333333333333333
+        ],
+        "language_consistency": [
+          4.6,
+          4.331666666666666,
+          4.866666666666666
+        ],
+        "overall": [
+          2.9,
+          2.1333333333333333,
+          3.8
+        ]
+      }
+    },
+    "sft_from_cpt_u80": {
+      "all": {
+        "n": 60,
+        "correctness": [
+          2.2,
+          1.8333333333333333,
+          2.5833333333333335
+        ],
+        "fluency": [
+          2.283333333333333,
+          1.95,
+          2.6166666666666667
+        ],
+        "instruction_following": [
+          2.0,
+          1.7166666666666666,
+          2.316666666666667
+        ],
+        "language_consistency": [
+          4.416666666666667,
+          4.183333333333334,
+          4.65
+        ],
+        "overall": [
+          2.45,
+          1.9329166666666666,
+          3.033333333333333
+        ]
+      },
+      "task=qa": {
+        "n": 20,
+        "correctness": [
+          2.95,
+          2.2487500000000002,
+          3.7
+        ],
+        "fluency": [
+          2.95,
+          2.35,
+          3.6
+        ],
+        "instruction_following": [
+          2.85,
+          2.35,
+          3.4
+        ],
+        "language_consistency": [
+          4.8,
+          4.5,
+          5.0
+        ],
+        "overall": [
+          3.55,
+          2.5,
+          4.7
+        ]
+      },
+      "task=summarization": {
+        "n": 20,
+        "correctness": [
+          1.9,
+          1.45,
+          2.45
+        ],
+        "fluency": [
+          1.95,
+          1.45,
+          2.501249999999993
+        ],
+        "instruction_following": [
+          1.55,
+          1.24875,
+          1.95
+        ],
+        "language_consistency": [
+          4.6,
+          4.2,
+          4.9
+        ],
+        "overall": [
+          1.8,
+          1.3,
+          2.45
+        ]
+      },
+      "task=translation": {
+        "n": 20,
+        "correctness": [
+          1.75,
+          1.2,
+          2.351249999999993
+        ],
+        "fluency": [
+          1.95,
+          1.5,
+          2.45
+        ],
+        "instruction_following": [
+          1.6,
+          1.15,
+          2.15
+        ],
+        "language_consistency": [
+          3.85,
+          3.4,
+          4.3
+        ],
+        "overall": [
+          2.0,
+          1.2,
+          3.0
+        ]
+      },
+      "lang=ur": {
+        "n": 30,
+        "correctness": [
+          1.4666666666666666,
+          1.2,
+          1.8333333333333333
+        ],
+        "fluency": [
+          1.6666666666666667,
+          1.4333333333333333,
+          1.9333333333333333
+        ],
+        "instruction_following": [
+          1.5666666666666667,
+          1.3333333333333333,
+          1.8333333333333333
+        ],
+        "language_consistency": [
+          4.266666666666667,
+          3.933333333333333,
+          4.6
+        ],
+        "overall": [
+          1.5,
+          1.1666666666666667,
+          1.9
+        ]
+      },
+      "lang=en": {
+        "n": 30,
+        "correctness": [
+          2.933333333333333,
+          2.4,
+          3.533333333333333
+        ],
+        "fluency": [
+          2.9,
+          2.4,
+          3.466666666666667
+        ],
+        "instruction_following": [
+          2.433333333333333,
+          1.9666666666666666,
+          2.9341666666666617
+        ],
+        "language_consistency": [
+          4.566666666666666,
+          4.2,
+          4.866666666666666
+        ],
+        "overall": [
+          3.4,
+          2.5658333333333334,
+          4.333333333333333
+        ]
+      }
+    }
+  },
+  "pairwise": {
+    "sft_from_cpt_u80:sft_direct": {
+      "n": 59,
+      "score_A": [
+        0.5338983050847458,
+        0.4576271186440678,
+        0.6101694915254238
+      ],
+      "wins": 20,
+      "ties": 24,
+      "losses": 15,
+      "order_consistency": 0.4745762711864407,
+      "task=qa": [
+        0.5375,
+        0.425,
+        0.6503124999999983
+      ],
+      "task=summarization": [
+        0.47368421052631576,
+        0.3417763157894737,
+        0.6052631578947368
+      ],
+      "task=translation": [
+        0.5875,
+        0.45,
+        0.725
+      ],
+      "lang=ur": [
+        0.5166666666666667,
+        0.43333333333333335,
+        0.6083333333333333
+      ],
+      "lang=en": [
+        0.5517241379310345,
+        0.43081896551724136,
+        0.6724137931034483
+      ]
+    },
+    "sft_from_cpt_u80:qwen_instruct": {
+      "n": 60,
+      "score_A": [
+        0.32083333333333336,
+        0.225,
+        0.4166666666666667
+      ],
+      "wins": 15,
+      "ties": 7,
+      "losses": 38,
+      "order_consistency": 0.7333333333333333,
+      "task=qa": [
+        0.375,
+        0.2,
+        0.55
+      ],
+      "task=summarization": [
+        0.15,
+        0.0375,
+        0.275
+      ],
+      "task=translation": [
+        0.4375,
+        0.2625,
+        0.6128124999999983
+      ],
+      "lang=ur": [
+        0.4583333333333333,
+        0.325,
+        0.5916666666666667
+      ],
+      "lang=en": [
+        0.18333333333333332,
+        0.06666666666666667,
+        0.325
+      ]
+    },
+    "sft_direct:qwen_instruct": {
+      "n": 59,
+      "score_A": [
+        0.3559322033898305,
+        0.2542372881355932,
+        0.4576271186440678
+      ],
+      "wins": 16,
+      "ties": 9,
+      "losses": 34,
+      "order_consistency": 0.7627118644067796,
+      "task=qa": [
+        0.4125,
+        0.2375,
+        0.5875
+      ],
+      "task=summarization": [
+        0.17105263157894737,
+        0.039473684210526314,
+        0.34210526315789475
+      ],
+      "task=translation": [
+        0.475,
+        0.3,
+        0.65
+      ],
+      "lang=ur": [
+        0.5172413793103449,
+        0.3879310344827586,
+        0.646551724137931
+      ],
+      "lang=en": [
+        0.2,
+        0.075,
+        0.3416666666666667
+      ]
+    }
+  },
+  "free_metrics": {
+    "base": {
+      "all": {
+        "lang_adherence": 0.7,
+        "foreign_script_frac": 0.24017667291678121,
+        "repetition_4gram": 0.38339294246156247,
+        "hit_max": 0.6166666666666667,
+        "empty": 0.0,
+        "n_words": 152.81666666666666,
+        "chrf": 13.633172729433715,
+        "n": 60
+      },
+      "task=qa": {
+        "lang_adherence": 0.875,
+        "foreign_script_frac": 0.055451299286977195,
+        "repetition_4gram": 0.41564753386196357,
+        "hit_max": 0.8,
+        "empty": 0.0,
+        "n_words": 162.45,
+        "n": 20
+      },
+      "task=summarization": {
+        "lang_adherence": 0.9,
+        "foreign_script_frac": 0.09227761029018225,
+        "repetition_4gram": 0.2274481995497763,
+        "hit_max": 0.35,
+        "empty": 0.0,
+        "n_words": 141.8,
+        "chrf": 23.922428100064288,
+        "n": 20
+      },
+      "task=translation": {
+        "lang_adherence": 0.325,
+        "foreign_script_frac": 0.5728011091731842,
+        "repetition_4gram": 0.5070830939729476,
+        "hit_max": 0.7,
+        "empty": 0.0,
+        "n_words": 154.2,
+        "chrf": 3.3439173588031395,
+        "n": 20
+      },
+      "lang=ur": {
+        "lang_adherence": 0.5666666666666667,
+        "foreign_script_frac": 0.32180562338353463,
+        "repetition_4gram": 0.49710233096577083,
+        "hit_max": 0.7333333333333333,
+        "empty": 0.0,
+        "n_words": 131.96666666666667,
+        "chrf": 12.532510968416581,
+        "n": 30
+      },
+      "lang=en": {
+        "lang_adherence": 0.8333333333333334,
+        "foreign_script_frac": 0.15854772245002774,
+        "repetition_4gram": 0.26968355395735416,
+        "hit_max": 0.5,
+        "empty": 0.0,
+        "n_words": 173.66666666666666,
+        "chrf": 14.733834490450846,
+        "n": 30
+      }
+    },
+    "qwen_instruct": {
+      "all": {
+        "lang_adherence": 0.8333333333333334,
+        "foreign_script_frac": 0.16879509374671242,
+        "repetition_4gram": 0.08604379741202814,
+        "hit_max": 0.16666666666666666,
+        "empty": 0.0,
+        "n_words": 59.61666666666667,
+        "chrf": 21.949112644300804,
+        "n": 60
+      },
+      "task=qa": {
+        "lang_adherence": 0.925,
+        "foreign_script_frac": 0.09247956845941314,
+        "repetition_4gram": 0.20996046657436057,
+        "hit_max": 0.35,
+        "empty": 0.0,
+        "n_words": 83.2,
+        "n": 20
+      },
+      "task=summarization": {
+        "lang_adherence": 0.825,
+        "foreign_script_frac": 0.17587152474653614,
+        "repetition_4gram": 0.038596457576617435,
+        "hit_max": 0.15,
+        "empty": 0.0,
+        "n_words": 75.1,
+        "chrf": 30.346921931873936,
+        "n": 20
+      },
+      "task=translation": {
+        "lang_adherence": 0.75,
+        "foreign_script_frac": 0.23803418803418802,
+        "repetition_4gram": 0.009574468085106386,
+        "hit_max": 0.0,
+        "empty": 0.0,
+        "n_words": 20.55,
+        "chrf": 13.551303356727677,
+        "n": 20
+      },
+      "lang=ur": {
+        "lang_adherence": 0.6833333333333333,
+        "foreign_script_frac": 0.3276186775219149,
+        "repetition_4gram": 0.16739371727303587,
+        "hit_max": 0.3333333333333333,
+        "empty": 0.0,
+        "n_words": 72.43333333333334,
+        "chrf": 15.677242925611733,
+        "n": 30
+      },
+      "lang=en": {
+        "lang_adherence": 0.9833333333333333,
+        "foreign_script_frac": 0.009971509971509971,
+        "repetition_4gram": 0.004693877551020409,
+        "hit_max": 0.0,
+        "empty": 0.0,
+        "n_words": 46.8,
+        "chrf": 28.22098236298988,
+        "n": 30
+      }
+    },
+    "sft_direct": {
+      "all": {
+        "lang_adherence": 0.9,
+        "foreign_script_frac": 0.09233667484219653,
+        "repetition_4gram": 0.47147721236272067,
+        "hit_max": 1.0,
+        "empty": 0.0,
+        "n_words": 197.38333333333333,
+        "chrf": 14.247537434548743,
+        "n": 60
+      },
+      "task=qa": {
+        "lang_adherence": 0.975,
+        "foreign_script_frac": 0.031028035714226587,
+        "repetition_4gram": 0.33023612173182315,
+        "hit_max": 1.0,
+        "empty": 0.0,
+        "n_words": 218.2,
+        "n": 20
+      },
+      "task=summarization": {
+        "lang_adherence": 1.0,
+        "foreign_script_frac": 0.0026118280060188773,
+        "repetition_4gram": 0.38613970962656974,
+        "hit_max": 1.0,
+        "empty": 0.0,
+        "n_words": 198.15,
+        "chrf": 17.741613830522997,
+        "n": 20
+      },
+      "task=translation": {
+        "lang_adherence": 0.725,
+        "foreign_script_frac": 0.24337016080634405,
+        "repetition_4gram": 0.6980558057297693,
+        "hit_max": 1.0,
+        "empty": 0.0,
+        "n_words": 175.8,
+        "chrf": 10.753461038574493,
+        "n": 20
+      },
+      "lang=ur": {
+        "lang_adherence": 0.9666666666666667,
+        "foreign_script_frac": 0.05367107970354233,
+        "repetition_4gram": 0.4507009980011103,
+        "hit_max": 1.0,
+        "empty": 0.0,
+        "n_words": 124.3,
+        "chrf": 15.521970755570957,
+        "n": 30
+      },
+      "lang=en": {
+        "lang_adherence": 0.8333333333333334,
+        "foreign_script_frac": 0.1310022699808507,
+        "repetition_4gram": 0.4922534267243312,
+        "hit_max": 1.0,
+        "empty": 0.0,
+        "n_words": 270.46666666666664,
+        "chrf": 12.973104113526531,
+        "n": 30
+      }
+    },
+    "sft_from_cpt_u80": {
+      "all": {
+        "lang_adherence": 0.9333333333333333,
+        "foreign_script_frac": 0.08165725636433076,
+        "repetition_4gram": 0.4397413394967015,
+        "hit_max": 1.0,
+        "empty": 0.0,
+        "n_words": 182.41666666666666,
+        "chrf": 15.446899135478168,
+        "n": 60
+      },
+      "task=qa": {
+        "lang_adherence": 0.975,
+        "foreign_script_frac": 0.03858527566494695,
+        "repetition_4gram": 0.3849307585952946,
+        "hit_max": 1.0,
+        "empty": 0.0,
+        "n_words": 199.15,
+        "n": 20
+      },
+      "task=summarization": {
+        "lang_adherence": 1.0,
+        "foreign_script_frac": 0.0003275109170305677,
+        "repetition_4gram": 0.3846757208681016,
+        "hit_max": 1.0,
+        "empty": 0.0,
+        "n_words": 163.1,
+        "chrf": 19.629887318385542,
+        "n": 20
+      },
+      "task=translation": {
+        "lang_adherence": 0.825,
+        "foreign_script_frac": 0.20605898251101476,
+        "repetition_4gram": 0.5496175390267084,
+        "hit_max": 1.0,
+        "empty": 0.0,
+        "n_words": 185.0,
+        "chrf": 11.263910952570793,
+        "n": 20
+      },
+      "lang=ur": {
+        "lang_adherence": 0.9833333333333333,
+        "foreign_script_frac": 0.04764428290542675,
+        "repetition_4gram": 0.5144091968470249,
+        "hit_max": 1.0,
+        "empty": 0.0,
+        "n_words": 133.26666666666668,
+        "chrf": 15.631571567774913,
+        "n": 30
+      },
+      "lang=en": {
+        "lang_adherence": 0.8833333333333333,
+        "foreign_script_frac": 0.11567022982323474,
+        "repetition_4gram": 0.3650734821463781,
+        "hit_max": 1.0,
+        "empty": 0.0,
+        "n_words": 231.56666666666666,
+        "chrf": 15.262226703181426,
+        "n": 30
+      }
+    }
+  }
+}

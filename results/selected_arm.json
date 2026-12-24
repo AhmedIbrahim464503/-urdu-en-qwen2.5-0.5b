@@ -1,0 +1,18 @@
+{
+  "arm": "cpt_u80",
+  "ur_val_bpb": 0.7362842559814453,
+  "en_val_bpb_regression_pct": 0.12029583927788412,
+  "rule": "min Urdu-val BPB s.t. English-val BPB regression <= 3 % among 70-80 % Urdu arms",
+  "candidates": [
+    [
+      "cpt_u70",
+      0.7461698651313782,
+      -0.23245593066665293
+    ],
+    [
+      "cpt_u80",
+      0.7362842559814453,
+      0.12029583927788412
+    ]
+  ]
+}
