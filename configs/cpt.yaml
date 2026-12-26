@@ -1,0 +1,37 @@
+# Stage 2 - Continual pre-training (next-token prediction on the Urdu + English-replay mixture).
+name: cpt_u75
+model: Qwen/Qwen2.5-0.5B
+data_dir: data/cpt
+out_dir: runs/cpt
+seed: 42
+seq_len: 1024
+
+# ---- the experimental knobs --------------------------------------------------------------------
+total_tokens: 25_000_000     # identical for every arm => arms differ ONLY in Urdu share
+urdu_share: 0.75             # fraction of *tokens* that are Urdu  (assignment: 20-30 % English => 0.70-0.80)
+
+# ---- optimisation ------------------------------------------------------------------------------
+method: full                 # full | lora
+lr: 3.0e-5                   # full FT. For method=lora use ~2e-4 (override with --set lr=2e-4)
+min_lr_ratio: 0.1
+warmup_ratio: 0.03
+weight_decay: 0.1
+adam_beta1: 0.9
+adam_beta2: 0.95
+max_grad_norm: 1.0
+tokens_per_step: 65536       # 64 blocks of 1024 -> ~380 optimiser steps for 25 M tokens
+per_device_batch_size: 1      # 1 prevents OOM on Kaggle T4 x2 DataParallel gather; increase to 4+ on 24 GB+ GPUs
+optim: null                  # null -> adamw_torch_fused ; set adamw_bnb_8bit (pip install bitsandbytes) to save ~3 GB
+gradient_checkpointing: true
+precision: auto              # auto -> bf16 on Ampere+/fp16 on T4/P100 (fp32 master weights either way)
+
+lora: {r: 64, alpha: 128, dropout: 0.05, train_embeddings: true}
+
+# ---- monitoring --------------------------------------------------------------------------------
+eval_every_steps: 50
+eval_max_blocks: 48          # per validation set during training (full val is scored by 05_eval_ppl.py)
+save_every_steps: 100
+save_total_limit: 2
+report_to: none              # "tensorboard" or "wandb" if you want live curves
+save_dtype: bfloat16          # final weights stored in bf16 (halves disk/Hub size)
+cleanup_checkpoints: true    # delete optimizer-state checkpoints after a successful run (disk is tight on Kaggle)
