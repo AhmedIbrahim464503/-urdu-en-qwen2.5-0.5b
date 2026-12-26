@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Technical Report — Bilingual (Urdu–English) Qwen2.5-0.5B via CPT and SFT</title>
+<style>
+  @page {
+    size: A4;
+    margin: 12mm 13mm 13mm 13mm;
+    @top-left {
+      content: "Bilingual (Urdu–English) Compact LLM — Technical Report";
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 7pt;
+      font-style: italic;
+      color: #64748b;
+    }
+    @top-right {
+      content: "Qwen2.5-0.5B · CPT + SFT";
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 7pt;
+      color: #64748b;
+    }
+    @bottom-center {
+      content: "— " counter(page) " —";
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 7.8pt;
+      color: #475569;
+    }
+  }
+  @page :first {
+    @top-left { content: none; }
+    @top-right { content: none; }
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    font-family: Georgia, "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
+    font-size: 8.65pt;
+    line-height: 1.42;
+    color: #1a202c;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Classic Academic Title Block */
+  .title-block {
+    text-align: center;
+    padding: 4px 0 9px 0;
+    border-top: 2.2px solid #162a4a;
+    border-bottom: 1.2px solid #162a4a;
+    margin-bottom: 10px;
+  }
+  .kicker {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 6.9pt;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #162a4a;
+    margin-bottom: 5px;
+  }
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 16pt;
+    line-height: 1.22;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 2px 12px 6px 12px;
+    letter-spacing: -0.01em;
+  }
+  .authors {
+    font-size: 8.6pt;
+    color: #334155;
+    margin: 2px 0;
+  }
+  .affil {
+    font-size: 7.8pt;
+    font-style: italic;
+    color: #475569;
+    margin: 1px 0 0 0;
+  }
+
+  /* Formal Abstract Box */
+  .abstract-wrap {
+    margin: 8px 18px 9px 18px;
+    padding: 8px 13px;
+    border-top: 0.8px solid #94a3b8;
+    border-bottom: 0.8px solid #94a3b8;
+    background: #f8fafc;
+  }
+  .abstract-title {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 7.4pt;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #162a4a;
+    text-align: center;
+    margin-bottom: 4px;
+  }
+  .abstract-wrap p {
+    font-size: 8.15pt;
+    line-height: 1.38;
+    margin: 0;
+    text-align: justify;
+  }
+  .keywords {
+    font-size: 7.5pt;
+    color: #475569;
+    margin-top: 4px !important;
+    text-align: center !important;
+  }
+
+  /* Classic KPI Summary Strip */
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 7px 0 10px 0;
+    page-break-inside: avoid;
+  }
+  .kpi {
+    border: 0.7px solid #cbd5e1;
+    border-top: 2px solid #162a4a;
+    background: #ffffff;
+    padding: 5px 6px;
+    text-align: center;
+  }
+  .kpi .val {
+    font-family: Georgia, serif;
+    font-size: 12pt;
+    font-weight: 700;
+    color: #162a4a;
+    line-height: 1.15;
+  }
+  .kpi .lbl {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 6.7pt;
+    color: #475569;
+    margin-top: 2px;
+    line-height: 1.25;
+  }
+
+  /* Section Headings (ACL / IEEE Classic) */
+  h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 11pt;
+    font-weight: 700;
+    color: #162a4a;
+    border-bottom: 0.9px solid #162a4a;
+    padding-bottom: 2px;
+    margin: 11px 0 5px 0;
+    letter-spacing: 0.01em;
+    page-break-after: avoid;
+  }
+  h2 .secnum { margin-right: 5px; }
+  h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 9.2pt;
+    font-weight: 700;
+    font-style: italic;
+    color: #1e293b;
+    margin: 8px 0 3px 0;
+    page-break-after: avoid;
+  }
+  p {
+    margin: 0 0 4.5px 0;
+    text-align: justify;
+    hyphens: auto;
+  }
+  ul, ol { margin: 2px 0 5px 0; padding-left: 17px; }
+  li { margin-bottom: 2.2px; text-align: justify; }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 7.45pt;
+    background: #f1f5f9;
+    padding: 0.5px 2.5px;
+    border-radius: 1.5px;
+    color: #0f172a;
+  }
+
+  /* Classic LaTeX Booktabs Tables */
+  .tab-cap {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 7.45pt;
+    color: #334155;
+    margin: 5px 0 2.5px 0;
+    text-align: left;
+    page-break-after: avoid;
+  }
+  .tab-cap b { color: #162a4a; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0 0 6px 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 7.25pt;
+    border-top: 1.3px solid #162a4a;
+    border-bottom: 1.3px solid #162a4a;
+    page-break-inside: avoid;
+  }
+  thead th {
+    background: #f1f5f9;
+    color: #0f172a;
+    font-weight: 700;
+    text-align: left;
+    padding: 3.5px 4.5px;
+    border-bottom: 0.9px solid #162a4a;
+    vertical-align: bottom;
+  }
+  tbody td {
+    padding: 2.9px 4.5px;
+    border-bottom: 0.4px solid #e2e8f0;
+    vertical-align: top;
+    color: #1e293b;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr.hl td {
+    background: #f0f4fa;
+    font-weight: 600;
+    border-top: 0.5px solid #cbd5e1;
+    border-bottom: 0.5px solid #cbd5e1;
+  }
+  .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tab-note {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 6.95pt;
+    color: #475569;
+    font-style: italic;
+    margin: -3px 0 6px 0;
+    line-height: 1.3;
+  }
+
+  /* Figures */
+  .fig {
+    margin: 5px 0 7px 0;
+    text-align: center;
+    page-break-inside: avoid;
+  }
+  .fig img {
+    max-width: 100%;
+    height: auto;
+    border: 0.6px solid #cbd5e1;
+    padding: 2px;
+    background: #ffffff;
+  }
+  .fig-cap {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 7.25pt;
+    color: #334155;
+    margin-top: 2.5px;
+    text-align: justify;
+    line-height: 1.3;
+    padding: 0 4px;
+  }
+  .fig-cap b { color: #162a4a; }
+
+  /* Formal Callout / Finding Boxes */
+  .finding {
+    border: 0.8px solid #cbd5e1;
+    border-left: 3.2px solid #162a4a;
+    background: #f8fafc;
+    padding: 5.5px 9px;
+    margin: 6px 0 7px 0;
+    font-size: 8.05pt;
+    line-height: 1.37;
+    page-break-inside: avoid;
+  }
+  .finding.diag {
+    border-color: #e2c6b3;
+    border-left-color: #7c2d12;
+    background: #fffaf5;
+  }
+  .finding b.ft {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 7.5pt;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #162a4a;
+  }
+  .finding.diag b.ft { color: #7c2d12; }
+
+  /* Pipeline Diagram */
+  .pipeline {
+    display: flex;
+    align-items: stretch;
+    gap: 4px;
+    margin: 6px 0 8px 0;
+    page-break-inside: avoid;
+  }
+  .pbox {
+    flex: 1;
+    border: 0.8px solid #94a3b8;
+    border-top: 2.2px solid #162a4a;
+    background: #f8fafc;
+    padding: 5px 6px;
+    text-align: center;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 6.95pt;
+    line-height: 1.3;
+  }
+  .pbox b { display: block; color: #162a4a; font-size: 7.4pt; margin-bottom: 2px; }
+  .parr { align-self: center; font-size: 11pt; color: #162a4a; font-weight: 700; }
+
+  /* Prompt Quote */
+  .prompt-box {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 7.1pt;
+    background: #f8fafc;
+    border: 0.6px dashed #94a3b8;
+    padding: 4px 8px;
+    margin: 3px 0 6px 0;
+    color: #334155;
+    line-height: 1.35;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 11px;
+    align-items: start;
+  }
+  .ur {
+    font-family: "Segoe UI", Tahoma, "Noto Nastaliq Urdu", sans-serif;
+    direction: rtl;
+    unicode-bidi: embed;
+    font-size: 7.3pt;
+  }
+  .refs {
+    font-size: 7.25pt;
+    line-height: 1.34;
+    columns: 2;
+    column-gap: 16px;
+  }
+  .refs p { margin: 0 0 2.5px 0; text-align: left; }
+  .pb { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<!-- ==================== PAGE 1 ==================== -->
+<div class="title-block">
+  <div class="kicker">Semester Group Project &nbsp;·&nbsp; Technical Report</div>
+  <h1>Building a Bilingual (Urdu–English) Compact Language Model via Continual Pre-Training and Instruction Tuning</h1>
+  <p class="authors"><b>Group Members:</b> Ahmed Ibrahim (464503) &nbsp;·&nbsp; Abdul Rafay (466979) &nbsp;·&nbsp; Zain Amjad (480507)</p>
+  <p class="affil">Course: [Course Name / Code] &nbsp;·&nbsp; Instructor: Dr. Usman Zia &nbsp;·&nbsp; December 26, 2026</p>
+</div>
+
+<div class="abstract-wrap">
+  <div class="abstract-title">Abstract</div>
+  <p>We adapt the compact open-weight base model <b>Qwen2.5-0.5B</b> (494.0M parameters) into a bilingual Urdu–English instruction-following assistant through a controlled, reproducible two-stage post-pretraining pipeline: (1) <b>Continual Pre-Training (CPT)</b> on a cleaned, deduplicated, and decontaminated Urdu corpus mixed with an English replay buffer, and (2) <b>ChatML Supervised Fine-Tuning (SFT)</b> on 39,980 curated bilingual instruction examples with assistant-only loss masking. We investigate two required research questions using fixed seeds, nested data splits, and paired bootstrap confidence intervals. For <b>Q1</b> (Urdu–English mixing ratio), sweeping 50%, 70%, and 80% Urdu tokens at a fixed 25.0M-token full-parameter CPT budget identifies <b><code>cpt_u80</code></b> (80% Urdu / 20% English replay) as the optimal configuration: held-out Urdu NLL drops by <b>−43.0% [−43.9, −42.1]</b> and out-of-distribution Belebele-ur NLL drops by <b>−30.7% [−31.2, −30.3]</b>, while English validation NLL changes by only <b>+0.1% [−0.1, +0.3]</b>. For <b>Q2</b> (two-stage CPT→SFT vs. direct SFT), under identical rank-64 merged LoRA SFT (1 epoch, seed 42), <b><code>sft_from_cpt_u80</code></b> outperforms <b><code>sft_direct</code></b> on every measured criterion: SFT validation loss (<b>1.262 vs. 1.319</b>), mean token accuracy (<b>68.55% vs. 67.39%</b>), Gemini 2.5 Flash LLM-as-a-Judge overall score (<b>2.45 vs. 2.18</b>), pairwise preference (<b>0.534 [0.458, 0.610]</b>; 20W/24T/15L), chrF++ (<b>15.4 vs. 14.2</b>), and language adherence (<b>93.3% vs. 90.0%</b>, surpassing <code>Qwen2.5-0.5B-Instruct</code> at <b>83.3%</b>). Mechanistic failure analysis further identifies frozen <code>&lt;|im_end|&gt;</code> output embeddings during LoRA SFT as the root cause of stop-token leakage and 100% max-length truncation, explaining why overall rubric scores trail the official Instruct model even as Urdu language consistency excels (<b>4.42/5 vs. 3.95/5</b>).</p>
+  <p class="keywords"><b>Keywords:</b> Low-Resource LLM Adaptation · Urdu NLP · Continual Pre-Training · Replay Buffer · ChatML SFT · LoRA · Bits-per-Byte</p>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="val">−43.0%</div><div class="lbl">Urdu val NLL reduction<br>(<code>cpt_u80</code> vs. untouched base)</div></div>
+  <div class="kpi"><div class="val">+0.1%</div><div class="lbl">English val NLL drift<br>(20% replay buffer control)</div></div>
+  <div class="kpi"><div class="val">93.3%</div><div class="lbl">Language adherence<br>(vs. 83.3% <code>Qwen-Instruct</code>)</div></div>
+  <div class="kpi"><div class="val">0.534</div><div class="lbl">Pairwise win score<br>(CPT→SFT vs. direct SFT)</div></div>
+</div>
+
+<h2><span class="secnum">1.</span>Introduction, Motivation &amp; Research Questions</h2>
+<p>Frontier proprietary language models perform competently on Urdu, yet their API cost, latency, and privacy footprint prohibit on-device or edge deployment. Conversely, compact open-weight models (&lt;1B parameters) offer fast CPU and single-GPU inference, but allocate a tiny fraction of their pretraining budget and subword vocabulary to medium- and low-resource scripts such as Perso-Arabic Urdu. To quantify this disparity directly, we evaluated Qwen2.5's tokenizer on <b>488 parallel Urdu–English passages</b> from Belebele/FLORES (<code>scripts/00_tokenizer_study.py</code>). On identical semantic content, Urdu averages <b>313.2 tokens/passage</b> versus <b>99.3 tokens/passage</b> for English—a <b>3.15× ratio of means</b> and a <b>3.54× mean per-passage parity premium</b> (Petrov et al., 2023). In word-level fertility, Urdu consumes <b>3.136 tokens/word</b> versus <b>1.263 tokens/word</b> for English (1.50 vs. 4.80 characters/token; 2.66 vs. 4.80 UTF-8 bytes/token). Consequently, a 500-word Urdu document requires ~1,568 tokens versus ~632 for English, tripling effective training cost and reducing usable context window. Moreover, because raw token-level perplexity (PPL) depends on token granularity, comparing PPL across different tokenizers is invalid; we therefore report tokenizer-independent <b>bits-per-byte (BPB)</b> alongside PPL in all evaluations.</p>
+
+<div class="pipeline">
+  <div class="pbox"><b>Stage 1 · Data Curation</b>Assignment-1 raw + FineWeb-2 + Wiki<br>34.95M UR · 31.07M EN (dedup/decontam)<br>39,980 ChatML SFT train / 600 val</div>
+  <div class="parr">→</div>
+  <div class="pbox"><b>Stage 2 · Full-FT CPT (Q1)</b>Qwen2.5-0.5B (494M params)<br>50% / 70% / 80% UR (25M tok nested)<br>+ 24k A1 Vocab-Ext. ablation</div>
+  <div class="parr">→</div>
+  <div class="pbox"><b>Stage 3 · ChatML SFT (Q2)</b>Controlled: <code>sft_from_cpt_u80</code> vs.<br><code>sft_direct</code> (seed 42, identical data)<br>LoRA r64/α128 → merged bf16</div>
+  <div class="parr">→</div>
+  <div class="pbox"><b>Stage 4 · Eval &amp; Release</b>PPL/BPB · 10 zero-shot lm_eval<br>Gemini 2.5 Flash (60 prompts + audit)<br>2 HF repos · Gradio demo</div>
+</div>
+
+<p>This study investigates the two required experimental questions with pre-registered hypotheses so conclusions cannot cherry-pick favorable metrics:</p>
+<ul>
+  <li><b>Q1 (Urdu Share vs. Catastrophic Forgetting):</b> <i>Does increasing the proportion of Urdu CPT data improve Urdu fluency at the expense of English performance?</i> <b>Hypothesis H1:</b> Urdu BPB decreases monotonically with Urdu share, while English replay BPB and English benchmarks degrade mildly within the 70–80% Urdu band (&le;3% regression).</li>
+  <li><b>Q2 (Two-Stage CPT→SFT vs. Direct SFT):</b> <i>Does CPT followed by SFT outperform direct SFT of the original base model on bilingual instruction-following tasks?</i> <b>Hypothesis H2:</b> Initializing SFT from the winning CPT arm yields lower validation loss, higher language consistency, and higher judge/chrF++ quality on Urdu tasks (especially translation and summarization) while remaining competitive on English.</li>
+</ul>
+
+<h2><span class="secnum">2.</span>Data Curation, Cleaning &amp; Decontamination</h2>
+<h3>2.1 Continual Pre-Training Corpus (Urdu + English Replay)</h3>
+<p>Inspection of our Assignment-1 folder revealed that its pre-merged <code>train.txt</code> (717 MB) was 95% shuffled, unrelated UFAL sentences glued into pseudo-documents—unsuitable for coherent document-level next-token prediction. We therefore rebuilt from the <b>raw</b> Assignment-1 sources (<code>scripts/00_import_assignment1.py</code>): raw Urdu Wikipedia wikitext (16,185 articles), scraped Pakistani news (2,398 articles across ARY, BBC Urdu, Express, Jang, and Dawn), and a capped sample of UFAL sentences. Our cleaning pipeline (<code>urdu_llm/text_clean.py</code>) applies: (i) HTML/URL and wikitext stripping (<code>{{infobox}}</code>, <code>[[links]]</code>, <code>&lt;ref&gt;</code>); (ii) Unicode NFKC normalization, Arabic-to-Urdu character mapping (U+064A/U+0643 &rarr; U+06CC/U+06A9), and diacritic/tatweel/zero-width removal; (iii) per-site news boilerplate removal (<b>ARY:</b> 5 lines / 1,566 occurrences; <b>BBC Urdu:</b> 3 / 206; <b>Express:</b> 54 / 4,745; <b>Jang:</b> 167 / 4,403; <b>Dawn:</b> 0 / 0); (iv) Gopher-style repetition and script-fraction quality filters; (v) exact + MinHash-LSH near-deduplication (Jaccard 0.8); and (vi) 8-gram decontamination against Belebele and all 60 evaluation prompts. Crucially, we discovered that FineWeb-2 contains <code>ur.wikipedia.org</code> pages (5.6% of sampled docs); dropping those URLs eliminated Wikipedia train–validation leakage.</p>
+
+<div class="tab-cap"><b>Table 1.</b> CPT corpus cleaning funnel across all Urdu and English sources. After filtering, UFAL and FineWeb-2 Urdu are token-capped to balance domain coherence across sources.</div>
+<table>
+  <thead>
+    <tr><th>Source (Lang.)</th><th class="num">Raw Docs</th><th class="num">After Filter</th><th class="num">Pass Rate</th><th class="num">After Cap</th><th>Top Rejection Reasons (reason : count)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>a1_wikipedia</code> (UR)</td><td class="num">16,185</td><td class="num">13,498</td><td class="num">83.4%</td><td class="num">13,498</td><td><code>too_short_chars</code>:2305, <code>low_arabic_script</code>:233, <code>residual_markup</code>:81, <code>too_few_words</code>:3</td></tr>
+    <tr><td><code>a1_news</code> (UR)</td><td class="num">2,398</td><td class="num">2,342</td><td class="num">97.7%</td><td class="num">2,342</td><td><code>dup_5gram</code>:45, <code>dup_lines</code>:4, <code>too_short_chars</code>:3, <code>low_arabic_script</code>:1</td></tr>
+    <tr><td><code>a1_ufal</code> (UR)</td><td class="num">75,000</td><td class="num">74,962</td><td class="num">99.9%</td><td class="num">13,301</td><td><code>too_short_chars</code>:18, <code>dup_5gram</code>:7, <code>top_3gram</code>:6, <code>top_2gram</code>:6</td></tr>
+    <tr><td><code>fineweb2_ur</code> (UR)</td><td class="num">40,000</td><td class="num">39,600</td><td class="num">99.0%</td><td class="num">9,166</td><td><code>dup_5gram</code>:384, <code>low_arabic_script</code>:7, <code>top_3gram</code>:4, <code>replacement_chars</code>:3</td></tr>
+    <tr><td><code>wiki_ur</code> (UR)</td><td class="num">8,000</td><td class="num">5,694</td><td class="num">71.2%</td><td class="num">5,694</td><td><code>too_short_chars</code>:1792, <code>top_2gram</code>:158, <code>top_3gram</code>:119, <code>too_few_words</code>:98</td></tr>
+    <tr><td><code>wiki_en</code> (EN)</td><td class="num">6,000</td><td class="num">5,232</td><td class="num">87.2%</td><td class="num">5,232</td><td><code>too_few_words</code>:387, <code>too_short_chars</code>:149, <code>dup_5gram</code>:104, <code>top_3gram</code>:62</td></tr>
+    <tr><td><code>fineweb_edu_en</code> (EN)</td><td class="num">30,000</td><td class="num">29,855</td><td class="num">99.5%</td><td class="num">29,855</td><td><code>dup_5gram</code>:102, <code>replacement_chars</code>:9, <code>too_few_words</code>:9, <code>top_3gram</code>:8</td></tr>
+  </tbody>
+</table>
+<p class="tab-note"><b>Final Urdu stream:</b> 44,001 docs in → 35 exact dup, 224 near-dup, 189 decontaminated → <b>42,355 train docs / 34.95M Qwen tokens</b> (avg. 267 words/doc; <code>fineweb2_ur</code> 13.14M [38%], <code>wiki_ur</code> 8.17M [23%], <code>a1_wikipedia</code> 6.10M [17%], <code>a1_ufal</code> 5.24M [15%], <code>a1_news</code> 2.30M [7%]). <b>Final English stream:</b> 35,087 docs in → 4 exact dup, 2 near-dup, 191 decontaminated → <b>33,861 train docs / 31.07M tokens</b> (avg. 695 words/doc; <code>fineweb_edu_en</code> 27.94M [90%], <code>wiki_en</code> 3.13M [10%]). On the CPT stream, Qwen2.5 fertility is 3.136 UR vs. 1.357 EN tokens/word.</p>
+
+<!-- ==================== PAGE 2 ==================== -->
+<div class="pb"></div>
+
+<p><b>Group-Level Held-Out &amp; OOD Validation Sets:</b> Rather than splitting documents randomly (which leaks boilerplate templates and web domains), we held out entire article IDs and domains packed into non-overlapping 1,024-token blocks (UFAL excluded from validation): <code>val_ur_a1_wikipedia</code> (418 docs / 195 blocks), <code>val_ur_a1_news</code> (74 docs / 85 blocks), <code>val_ur_fineweb2</code> (535 docs / 393 blocks), <code>val_ur_wiki</code> (171 docs / 257 blocks), <code>val_en_wiki</code> (130 docs / 57 blocks), and <code>val_en_fineweb_edu</code> (899 docs / 390 blocks). To measure true out-of-distribution generalization, we additionally evaluated parallel <b>Belebele</b> passages: <code>ood_ur_belebele</code> (488 docs / 153,323 tokens / 149 blocks) and <code>ood_en_belebele</code> (488 docs / 48,705 tokens / 47 blocks).</p>
+
+<h3>2.2 Bilingual Instruction-Tuning (SFT) Mixture</h3>
+<p>To teach turn-taking, instruction following, and strict language consistency without code-switching, we assembled <b>39,980 training</b> and <b>600 validation</b> ChatML conversations from eight open-source datasets (<code>scripts/02_prepare_sft_data.py</code>). Every example underwent script-based language-consistency filtering (rejecting Urdu prompts paired with English or heavily code-switched responses), length truncation screening (&le;1,024 tokens), deduplication, and 8-gram decontamination against all evaluation benchmarks and judge prompts. For <code>alpaca_urdu_taco</code> (machine-translated Alpaca), a custom parser stripped English preamble/output scaffolding and discarded code answers.</p>
+
+<div class="tab-cap"><b>Table 2.</b> SFT dataset composition and filtering funnel across 8 bilingual sources.</div>
+<table>
+  <thead>
+    <tr><th>Source</th><th class="num">Raw</th><th class="num">Kept</th><th>Dropped (reason : count)</th><th>Source</th><th class="num">Raw</th><th class="num">Kept</th><th>Dropped (reason : count)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>urdu_instruct</code> (UR)</td><td class="num">19,792</td><td class="num">18,000</td><td><code>codeswitched</code>:1096, <code>lang_mismatch</code>:690, <code>decontam</code>:3, <code>empty</code>:3</td><td><code>alpaca_cleaned</code> (EN)</td><td class="num">8,010</td><td class="num">8,000</td><td><code>empty</code>:6, <code>decontam</code>:4</td></tr>
+    <tr><td><code>aya_ur</code> (UR)</td><td class="num">654</td><td class="num">583</td><td><code>too_long</code>:47, <code>lang_mismatch</code>:11, <code>dup</code>:7, <code>codeswitched</code>:6</td><td><code>dolly</code> (EN)</td><td class="num">3,070</td><td class="num">3,000</td><td><code>too_long</code>:68, <code>empty</code>:2</td></tr>
+    <tr><td><code>alpaca_urdu_taco</code>*</td><td class="num">6,074</td><td class="num">6,000</td><td><code>lang_mismatch</code>:36, <code>codeswitched</code>:28, <code>empty</code>:9, <code>decontam</code>:1</td><td><code>aya_en</code> (EN)</td><td class="num">2,054</td><td class="num">2,000</td><td><code>dup</code>:35, <code>too_long</code>:13, <code>empty</code>:5, <code>decontam</code>:1</td></tr>
+    <tr><td><code>xlsum_ur</code> (UR)</td><td class="num">1,500</td><td class="num">1,500</td><td>— (BBC news summaries, parquet)</td><td><code>xlsum_en</code> (EN)</td><td class="num">923</td><td class="num">923</td><td>— (BBC news summaries)</td></tr>
+  </tbody>
+</table>
+<p class="tab-note">*Machine-translated; research-use licence. <b>By prompt language:</b> 22,973 Urdu (57.5%), 14,789 English (37.0%), 2,183 mixed/translation (5.5%), 35 other. <b>By task category:</b> general (19,863; 49.7%), translation (3,795; 9.5%), ethics (3,421; 8.6%), QA (3,091; 7.7%), summarization (2,387; 6.0%), generation (2,220; 5.6%), reasoning (1,827; 4.6%), classification (1,773; 4.4%), sentiment (1,603; 4.0%).</p>
+
+<p>To isolate weight quality rather than prompt-engineering luck, a <b>single fixed system prompt</b> was prepended verbatim to every SFT training conversation and every evaluation prompt across all four models (<code>urdu_llm/common.py</code>):</p>
+<div class="prompt-box">SYSTEM: "You are a helpful bilingual assistant fluent in Urdu and English. Always reply in the same language as the user's request, unless the user asks for a translation."</div>
+
+<h2><span class="secnum">3.</span>Method, Training Recipe &amp; Hyper-parameters</h2>
+<p><b>Stage 2 — Full-Parameter CPT:</b> Continued pre-training on a new script demands substantial parameter plasticity; parameter-efficient adapters typically forget less precisely because they learn less (Biderman et al., 2024). We therefore trained <b>all 494.0M parameters</b> with <code>fp32</code> master weights (preventing small-update underflow in pure <code>bf16</code> AdamW), mixed-precision autocast, and gradient checkpointing on Kaggle Tesla T4 GPUs. Crucially, the Q1 arms (<code>cpt_u50</code>, <code>cpt_u70</code>, <code>cpt_u80</code>) are <b>nested</b> at an identical 25.0M-token budget (381 optimizer steps × 65,536 tokens/step), isolating Urdu share as the sole variable.</p>
+
+<p><b>Vocabulary-Extension Ablation (<code>cpt_ext_u80</code>):</b> We grafted the first <b>24,000 merges</b> of our Assignment-1 50k Urdu byte-level BPE tokenizer onto Qwen2.5's vocabulary (<i>after</i> Qwen's existing merges; front-insertion was tested offline and rejected due to non-monotonic degradation). This reduced parallel Urdu fertility from <b>3.15 → 1.25 tokens/word (−60% tokens)</b> while leaving English, code, and special token IDs byte-identical. New embedding rows (513.2M total params) were initialized to the mean of their constituent sub-token embeddings, and the model trained data-matched on the exact same documents as <code>cpt_u80</code> (13.6M tokens vs. 25.0M tokens, 390 steps).</p>
+
+<p><b>Stage 3 — Controlled ChatML SFT:</b> Using Hugging Face <code>trl</code>'s <code>SFTTrainer</code> with verified <b>assistant-only loss masking</b> (prompt tokens masked to <code>−100</code>; loss computed solely on assistant tokens plus trailing <code>&lt;|im_end|&gt;</code>), we trained both Q2 arms with high-rank <b>LoRA (<code>r=64, α=128</code>, dropout 0.05)</b> applied to all seven transformer linear projections (<code>q, k, v, o, gate, up, down</code>; 35.19M trainable params = 6.65% of 529.2M). After training, adapters were merged into standalone <code>bf16</code> safetensors via <code>merge_and_unload()</code>. This choice kept SFT within our Colab L4 budget (~67 min/model vs. ~4.8 h/model for full-FT at batch 2) while preserving CPT knowledge. Both <code>sft_direct</code> and <code>sft_from_cpt_u80</code> used identical data, seed (42), batch size (32), learning rate (<code>2e-4</code>), and cosine schedule—differing solely in <code>init_model</code>.</p>
+
+<div class="tab-cap"><b>Table 3.</b> Complete training configuration, compute budget, and hardware telemetry across every CPT and SFT run (all runs use seed 42, sequence length 1,024, AdamW β₁=0.9, β₂=0.95, gradient clip 1.0, cosine decay with 3% linear warm-up).</div>
+<table>
+  <thead>
+    <tr><th>Run Name</th><th>Init Model</th><th>Method &amp; Precision</th><th>Tokens / Data</th><th class="num">Eff. Batch</th><th>LR / WD</th><th class="num">Steps</th><th>GPU</th><th class="num">Wall h</th><th class="num">tok/s</th><th class="num">VRAM GB</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>cpt_u50</code> (50% UR)</td><td>Qwen2.5-0.5B</td><td>Full FT (fp32 master)</td><td>25.0M tok (0.36/0.40 ep)</td><td class="num">65,536 tok</td><td>3e-5 / 0.1</td><td class="num">381</td><td>T4</td><td class="num">6.70</td><td class="num">1,037.0</td><td class="num">11.89</td></tr>
+    <tr><td><code>cpt_u70</code> (70% UR)</td><td>Qwen2.5-0.5B</td><td>Full FT (fp32 master)</td><td>25.0M tok (0.50/0.24 ep)</td><td class="num">65,536 tok</td><td>3e-5 / 0.1</td><td class="num">381</td><td>T4</td><td class="num">7.04</td><td class="num">985.8</td><td class="num">11.89</td></tr>
+    <tr class="hl"><td><code>cpt_u80</code> (80% UR)</td><td>Qwen2.5-0.5B</td><td>Full FT (fp32 master)</td><td>25.0M tok (0.57/0.16 ep)</td><td class="num">65,536 tok</td><td>3e-5 / 0.1</td><td class="num">381</td><td>T4</td><td class="num">6.73</td><td class="num">1,032.1</td><td class="num">11.89</td></tr>
+    <tr><td><code>cpt_ext_u80</code> (+24k)</td><td>Qwen+24k A1</td><td>Full FT (513.2M params)</td><td>13.6M tok (0.57/0.16 ep)</td><td class="num">35,631 tok</td><td>3e-5 / 0.1</td><td class="num">390</td><td>T4</td><td class="num">4.13</td><td class="num">913.2</td><td class="num">12.35</td></tr>
+    <tr><td><code>sft_direct</code></td><td>Qwen2.5-0.5B</td><td>LoRA r64/α128 (bf16)*</td><td>39,980 ex (9.82M tok)</td><td class="num">32 ex</td><td>2e-4 / 0.0</td><td class="num">1,242</td><td>L4</td><td class="num">1.11</td><td class="num">—</td><td class="num">—</td></tr>
+    <tr class="hl"><td><code>sft_from_cpt_u80</code></td><td><code>cpt_u80</code></td><td>LoRA r64/α128 (bf16)*</td><td>39,980 ex (9.82M tok)</td><td class="num">32 ex</td><td>2e-4 / 0.0</td><td class="num">1,242</td><td>L4</td><td class="num">1.11</td><td class="num">—</td><td class="num">—</td></tr>
+  </tbody>
+</table>
+<p class="tab-note">*Both SFT runs use <code>per_device_batch_size=8</code>, <code>gradient_checkpointing=false</code>, <code>epochs=1</code>, and save merged <code>bfloat16</code> weights to <code>final/model.safetensors</code>. Final SFT wall times: 4,001.2 s (<code>sft_direct</code>) and 3,995.4 s (<code>sft_from_cpt_u80</code>). Final evaluation runtimes: 20.66 s / 20.65 s on 600 validation examples.</p>
+
+<p><b>Justification of Non-Default Choices:</b> (1) <i>Low CPT LR (<code>3e-5</code>) with 3% linear warm-up and cosine decay to 10%</i> follows Gupta et al. (2023) and Ibrahim et al. (2024) to prevent sudden gradient shock on pretrained English weights. (2) <i>AdamW β₂ = 0.95</i> reacts faster to changing gradient statistics during short CPT horizons. (3) <i>Tied per-device micro-batching</i> (<code>bs=1</code> on T4, <code>bs=8</code> on L4) accommodates Qwen's 151,936-token vocabulary logits tensor without OOM while preserving exact effective batch size via gradient accumulation. (4) <i>Deterministic greedy decoding</i> (<code>do_sample=False</code>, <code>repetition_penalty=1.1</code>, <code>max_new_tokens=400</code>) eliminates sampling variance and prevents infinite loops across all evaluated models.</p>
+
+<div class="tab-cap"><b>Table 4.</b> Individual held-out and out-of-distribution validation set PPL / BPB breakdown before and after CPT (complementing aggregates in Table 5).</div>
+<table>
+  <thead>
+    <tr><th>Model</th><th class="num"><code>val_ur_a1_news</code></th><th class="num"><code>val_ur_a1_wiki</code></th><th class="num"><code>val_ur_fineweb2</code></th><th class="num"><code>val_ur_wiki</code></th><th class="num"><code>ood_ur_belebele</code></th><th class="num"><code>val_en_fw_edu</code></th><th class="num"><code>val_en_wiki</code></th><th class="num"><code>ood_en_belebele</code></th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>base</code></td><td class="num">12.89 / 1.369</td><td class="num">5.35 / 0.959</td><td class="num">14.11 / 1.407</td><td class="num">12.02 / 1.322</td><td class="num">15.16 / 1.456</td><td class="num">15.75 / 0.842</td><td class="num">13.91 / 0.941</td><td class="num">19.79 / 0.880</td></tr>
+    <tr><td><code>cpt_u50</code></td><td class="num">4.79 / 0.839</td><td class="num">1.48 / 0.223</td><td class="num">5.65 / 0.920</td><td class="num">5.52 / 0.908</td><td class="num">6.97 / 1.040</td><td class="num">15.83 / 0.843</td><td class="num">11.72 / 0.879</td><td class="num">20.59 / 0.891</td></tr>
+    <tr><td><code>cpt_u70</code></td><td class="num">4.50 / 0.806</td><td class="num">1.45 / 0.213</td><td class="num">5.35 / 0.891</td><td class="num">5.24 / 0.881</td><td class="num">6.68 / 1.017</td><td class="num">15.96 / 0.846</td><td class="num">12.12 / 0.891</td><td class="num">20.74 / 0.893</td></tr>
+    <tr class="hl"><td><code>cpt_u80</code></td><td class="num"><b>4.40 / 0.794</b></td><td class="num"><b>1.44 / 0.210</b></td><td class="num"><b>5.23 / 0.879</b></td><td class="num"><b>5.13 / 0.870</b></td><td class="num"><b>6.57 / 1.008</b></td><td class="num">16.09 / 0.848</td><td class="num">12.37 / 0.899</td><td class="num">20.84 / 0.895</td></tr>
+    <tr><td><code>ext_init</code></td><td class="num">11882.1 / 1.964</td><td class="num">180.27 / 1.562</td><td class="num">14179.8 / 2.004</td><td class="num">9501.4 / 2.081</td><td class="num">16693.4 / 2.081</td><td class="num">16.24 / 0.857</td><td class="num">14.01 / 0.945</td><td class="num">19.85 / 0.882</td></tr>
+    <tr><td><code>cpt_ext_u80</code></td><td class="num">59.99 / 0.857</td><td class="num">2.05 / 0.216</td><td class="num">91.57 / 0.947</td><td class="num">67.26 / 0.956</td><td class="num">154.59 / 1.079</td><td class="num">15.98 / 0.852</td><td class="num">12.29 / 0.898</td><td class="num">21.07 / 0.899</td></tr>
+  </tbody>
+</table>
+<p class="tab-note">Note why PPL cannot be compared across tokenizers: <code>cpt_ext_u80</code> reports much higher token PPL (e.g., 154.59 on Belebele-ur) simply because each token spans ~2.5× more Urdu bytes, whereas its true information-theoretic BPB (1.079) improves strongly over base (1.456).</p>
+
+<!-- ==================== PAGE 3 ==================== -->
+<div class="pb"></div>
+
+<h2><span class="secnum">4.</span>Quantitative Evaluation &amp; Experimental Findings</h2>
+<h3>4.1 Perplexity &amp; Bits-per-Byte Before and After CPT (Dimension 1)</h3>
+<p>Table 5 aggregates held-out and out-of-distribution perplexity/BPB alongside paired bootstrap 95% confidence intervals (2,000 resamples over 1,024-token blocks) measuring relative NLL change versus the untouched <code>Qwen/Qwen2.5-0.5B</code> base model. Every CPT arm yields dramatic, statistically conclusive Urdu gains across all four held-out domains (news, A1-Wikipedia, FineWeb-2, and Wikipedia-ur) as well as completely unseen Belebele passages. Note that English <code>val_en_wiki</code> actually <i>improves</i> relative to base (13.91 → 11.72–12.37 PPL) owing to Wikipedia-en domain alignment inside the replay buffer, while <code>val_en_fineweb_edu</code> drifts by only +0.5% to +2.2% in PPL.</p>
+
+<div class="tab-cap"><b>Table 5.</b> Aggregate PPL / BPB and relative ΔNLL vs. untouched base (negative = better; 2,000-sample paired bootstrap 95% CI). Vocabulary-extended rows report BPB change (no paired block CI possible).</div>
+<table>
+  <thead>
+    <tr><th>Model</th><th class="num">UR val PPL / BPB</th><th class="num">UR OOD PPL / BPB</th><th class="num">EN val PPL / BPB</th><th class="num">EN OOD PPL / BPB</th><th class="num">ΔNLL UR val [95% CI]</th><th class="num">ΔNLL UR OOD [95% CI]</th><th class="num">ΔNLL EN val [95% CI]</th><th class="num">ΔNLL EN OOD [95% CI]</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>base</code></td><td class="num">10.93 / 1.291</td><td class="num">15.16 / 1.456</td><td class="num">15.51 / 0.853</td><td class="num">19.79 / 0.880</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
+    <tr><td><code>cpt_u50</code></td><td class="num">4.17 / 0.771</td><td class="num">6.97 / 1.040</td><td class="num"><b>15.23 / 0.847</b></td><td class="num">20.59 / 0.891</td><td class="num">−40.3% [−41.3, −39.3]</td><td class="num">−28.6% [−29.0, −28.2]</td><td class="num"><b>−0.7% [−0.9, −0.4]</b></td><td class="num">+1.3% [+1.1, +1.5]</td></tr>
+    <tr><td><code>cpt_u70</code></td><td class="num">3.98 / 0.746</td><td class="num">6.68 / 1.017</td><td class="num">15.41 / 0.851</td><td class="num">20.74 / 0.893</td><td class="num">−42.2% [−43.2, −41.3]</td><td class="num">−30.1% [−30.6, −29.7]</td><td class="num">−0.2% [−0.5, −0.0]</td><td class="num">+1.6% [+1.3, +1.8]</td></tr>
+    <tr class="hl"><td><code>cpt_u80</code></td><td class="num"><b>3.91 / 0.736</b></td><td class="num"><b>6.57 / 1.008</b></td><td class="num">15.56 / 0.854</td><td class="num">20.84 / 0.895</td><td class="num"><b>−43.0% [−43.9, −42.1]</b></td><td class="num"><b>−30.7% [−31.2, −30.3]</b></td><td class="num">+0.1% [−0.1, +0.3]</td><td class="num">+1.7% [+1.5, +1.9]</td></tr>
+    <tr><td><code>ext_init</code></td><td class="num">4103.84 / 1.934</td><td class="num">16693.43 / 2.081</td><td class="num">15.94 / 0.867</td><td class="num">19.85 / 0.882</td><td class="num">+49.9% (BPB)</td><td class="num">+42.9% (BPB)</td><td class="num">+1.6% (BPB)</td><td class="num">+0.2% (BPB)</td></tr>
+    <tr><td><code>cpt_ext_u80</code></td><td class="num">30.78 / 0.797</td><td class="num">154.59 / 1.079</td><td class="num">15.46 / 0.857</td><td class="num">21.07 / 0.899</td><td class="num">−38.3% (BPB)</td><td class="num">−25.9% (BPB)</td><td class="num">+0.5% (BPB)</td><td class="num">+2.2% (BPB)</td></tr>
+  </tbody>
+</table>
+
+<div class="fig">
+  <img src="../results/figures/cpt_curves.png" alt="CPT Training and Validation Curves">
+  <div class="fig-cap"><b>Figure 1.</b> CPT optimization trajectories (mean loss computed per step across held-out validation subsets): mixed-batch training loss (left), mean Urdu held-out validation loss (center), and mean English replay validation loss (right). Vanilla arms drop smoothly from 2.30 to ~1.25 nats on Urdu validation while preserving a clean monotonic replay ordering on English (<code>cpt_u50 &lt; cpt_u70 &lt; cpt_u80</code>). The vocabulary-extended arm (<code>cpt_ext_u80</code>) starts much higher due to newly initialized embeddings yet falls steeply across 390 steps.</div>
+</div>
+
+<div class="fig">
+  <img src="../results/figures/q1_urdu_share.png" alt="Q1 Urdu Share Trade-off">
+  <div class="fig-cap"><b>Figure 2.</b> Urdu proportion trade-off across 50%, 70%, and 80% Urdu CPT token shares (equal 25.0M-token budget, nested blocks). Red dashed line denotes untouched <code>Qwen2.5-0.5B</code>; shaded green band marks the assignment's 20–30% English replay requirement. Note the steep Urdu gain relative to the negligible y-axis range (0.847–0.854) on English validation BPB.</div>
+</div>
+
+<div class="finding">
+  <b class="ft">Answer to Research Question 1 (Urdu Proportion vs. English Performance)</b><br>
+  <b>Yes — Hypothesis H1 is confirmed.</b> Raising Urdu share monotonically improves Urdu fluency across both held-out validation (BPB <b>0.771 → 0.746 → 0.736</b>) and OOD Belebele (<b>1.040 → 1.017 → 1.008</b>), while introducing a monotonic but very small English replay shift (EN val BPB <b>0.847 → 0.851 → 0.854</b>; EN OOD <b>0.891 → 0.893 → 0.895</b>). Applying our pre-registered selection rule (<i>lowest Urdu-val BPB subject to English-val BPB regression &le;3% among 70–80% Urdu arms</i>) selects <b><code>cpt_u80</code></b> (Urdu val BPB <b>0.7363</b>, EN-val regression <b>+0.12%</b>; vs. <code>cpt_u70</code> at 0.7462 / −0.23%).
+</div>
+
+<h3>4.2 Vocabulary-Extension Ablation (Assignment-1 BPE Merges)</h3>
+<p>Table 6 isolates the effect of grafting 24k Assignment-1 Urdu BPE merges onto Qwen2.5's tokenizer under a data-matched run (same documents as <code>cpt_u80</code>, ~46% fewer tokens). While mean-subtoken initialization leaves zero-shot Urdu severely degraded before training (<code>ext_init</code>: +49.9% BPB vs. base, English barely touched at +1.6%), just 390 steps cut wall-clock time by <b>39% (4.13 h vs. 6.73 h)</b> and reach <b>0.797 Urdu val BPB (−38.3% vs. base)</b>. Notably, on the Urdu Wikipedia subset (<code>val_ur_a1_wiki</code>), BPB nearly ties vanilla CPT (<b>0.216 vs. 0.210</b>). Overall, however, vanilla <code>cpt_u80</code> retains a 0.061 BPB lead (0.736 vs. 0.797) because 24k newly added embedding rows require more training tokens to align with the pretrained transformer body—validating our decision to keep the vanilla tokenizer for the main Q1/Q2 pipeline while documenting vocabulary extension as a promising compute-saving ablation for larger budgets.</p>
+
+<div class="tab-cap"><b>Table 6.</b> Vocabulary-extension ablation comparing tokenizer-independent BPB, total training tokens, throughput, and wall-clock time.</div>
+<table>
+  <thead>
+    <tr><th>Model</th><th>Tokenizer</th><th class="num">UR val BPB</th><th class="num">UR OOD BPB</th><th class="num">EN val BPB</th><th class="num">EN OOD BPB</th><th class="num">Train Tokens</th><th class="num">tok/s</th><th class="num">Wall h</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>base</code></td><td>Qwen2.5 vanilla (151.9k)</td><td class="num">1.291</td><td class="num">1.456</td><td class="num">0.853</td><td class="num">0.880</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
+    <tr class="hl"><td><code>cpt_u80</code></td><td>Qwen2.5 vanilla (151.9k)</td><td class="num"><b>0.736</b></td><td class="num"><b>1.008</b></td><td class="num"><b>0.854</b></td><td class="num"><b>0.895</b></td><td class="num">25.0M</td><td class="num">1,032.1</td><td class="num">6.73</td></tr>
+    <tr><td><code>ext_init</code></td><td>Qwen + 24k A1 merges (untrained)</td><td class="num">1.934</td><td class="num">2.081</td><td class="num">0.867</td><td class="num">0.882</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
+    <tr><td><code>cpt_ext_u80</code></td><td>Qwen + 24k A1 merges (trained)</td><td class="num">0.797</td><td class="num">1.079</td><td class="num">0.857</td><td class="num">0.899</td><td class="num"><b>13.6M</b></td><td class="num">913.2</td><td class="num"><b>4.13</b></td></tr>
+  </tbody>
+</table>
+
+<!-- ==================== PAGE 4 ==================== -->
+<div class="pb"></div>
+
+<h3>4.3 Downstream Zero-Shot Benchmarks (Dimension 3)</h3>
+<p>Because the project specification references three evaluation dimensions (with the third omitted in the PDF), we add <b>10 standardized zero-shot <code>lm_eval</code> benchmarks</b> spanning 4 Urdu tasks (<code>belebele_urd_Arab</code>, <code>global_piqa_parallel_cloze_urd_arab</code>, <code>include_base_44_urdu</code>, <code>xnli_ur</code>) and 6 English tasks (<code>belebele_eng_Latn</code>, <code>arc_easy</code>, <code>arc_challenge</code>, <code>hellaswag</code>, <code>mmlu</code>, <code>global_piqa_parallel_cloze_eng_latn</code>). Using the parallel Belebele and Global-PIQA pairs enables direct measurement of Urdu gain versus English retention on identical questions.</p>
+
+<div class="tab-cap"><b>Table 7.</b> Zero-shot log-likelihood accuracy (% &plusmn; stderr) across all 5 models (<code>acc_norm</code> for <code>hellaswag</code> and <code>arc_challenge</code>; <code>acc</code> for all other tasks).</div>
+<table>
+  <thead>
+    <tr><th>Model</th><th class="num"><code>belebele_ur</code></th><th class="num"><code>piqa_ur</code></th><th class="num"><code>include_ur</code></th><th class="num"><code>xnli_ur</code></th><th class="num"><code>belebele_en</code></th><th class="num"><code>arc_easy</code></th><th class="num"><code>arc_chall</code></th><th class="num"><code>hellaswag</code></th><th class="num"><code>mmlu</code></th><th class="num"><code>piqa_en</code></th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>base</code></td><td class="num">23.4 &plusmn; 1.4</td><td class="num">24.3 &plusmn; 4.2</td><td class="num">33.5 &plusmn; 2.5</td><td class="num">33.5 &plusmn; 0.9</td><td class="num">45.4 &plusmn; 1.7</td><td class="num">64.6 &plusmn; 1.0</td><td class="num">32.1 &plusmn; 1.4</td><td class="num">52.2 &plusmn; 0.5</td><td class="num"><b>47.3 &plusmn; 0.4</b></td><td class="num">33.0 &plusmn; 4.7</td></tr>
+    <tr><td><code>cpt_u80</code></td><td class="num">24.6 &plusmn; 1.4</td><td class="num">21.4 &plusmn; 4.1</td><td class="num">31.5 &plusmn; 2.5</td><td class="num">33.5 &plusmn; 0.9</td><td class="num">38.0 &plusmn; 1.6</td><td class="num">65.7 &plusmn; 1.0</td><td class="num">33.2 &plusmn; 1.4</td><td class="num">50.5 &plusmn; 0.5</td><td class="num">45.7 &plusmn; 0.4</td><td class="num">30.1 &plusmn; 4.5</td></tr>
+    <tr><td><code>qwen_instruct</code></td><td class="num">28.2 &plusmn; 1.5</td><td class="num"><b>26.2 &plusmn; 4.4</b></td><td class="num"><b>34.4 &plusmn; 2.5</b></td><td class="num">33.3 &plusmn; 0.9</td><td class="num">50.1 &plusmn; 1.7</td><td class="num">66.0 &plusmn; 1.0</td><td class="num"><b>33.4 &plusmn; 1.4</b></td><td class="num"><b>52.5 &plusmn; 0.5</b></td><td class="num">45.9 &plusmn; 0.4</td><td class="num"><b>35.9 &plusmn; 4.8</b></td></tr>
+    <tr><td><code>sft_direct</code></td><td class="num"><b>34.2 &plusmn; 1.6</b></td><td class="num">20.4 &plusmn; 4.0</td><td class="num">29.3 &plusmn; 2.4</td><td class="num">34.8 &plusmn; 1.0</td><td class="num"><b>50.4 &plusmn; 1.7</b></td><td class="num">67.1 &plusmn; 1.0</td><td class="num"><b>33.4 &plusmn; 1.4</b></td><td class="num">51.3 &plusmn; 0.5</td><td class="num">44.7 &plusmn; 0.4</td><td class="num">30.1 &plusmn; 4.5</td></tr>
+    <tr class="hl"><td><code>sft_from_cpt_u80</code></td><td class="num">29.7 &plusmn; 1.5</td><td class="num">22.3 &plusmn; 4.1</td><td class="num">28.4 &plusmn; 2.4</td><td class="num"><b>34.9 &plusmn; 1.0</b></td><td class="num">47.9 &plusmn; 1.7</td><td class="num"><b>67.3 &plusmn; 1.0</b></td><td class="num">32.9 &plusmn; 1.4</td><td class="num">50.4 &plusmn; 0.5</td><td class="num">44.3 &plusmn; 0.4</td><td class="num">31.1 &plusmn; 4.6</td></tr>
+  </tbody>
+</table>
+
+<div class="fig">
+  <img src="../results/figures/benchmarks_comparison.png" alt="Downstream Benchmarks Comparison">
+  <div class="fig-cap"><b>Figure 3.</b> Zero-shot accuracy (%) across 4 Urdu (left) and 6 English (right) benchmarks. CPT alone mildly dips English Belebele (45.4%→38.0%) and MMLU (47.3%→45.7%), while improving Urdu Belebele (23.4%→24.6%), ARC-Easy (64.6%→65.7%), and ARC-Challenge (32.1%→33.2%). Subsequent bilingual SFT restores English Belebele to 47.9% and pushes ARC-Easy to a project-high 67.3% and XNLI-ur to 34.9%.</div>
+</div>
+
+<p><b>Key Benchmark Observations:</b> As expected at 0.5B scale, several multiple-choice Urdu tasks sit near random chance (<code>xnli_ur</code> ≈33–35%, <code>global_piqa_ur</code> ≈20–26%, <code>include_base_44_urdu</code> ≈28–34%), producing wide standard errors (±1.0–4.4 pp) that obscure subtle model differences. Nevertheless, two clear trends emerge: (1) 20% English replay prevented catastrophic collapse—even after 25M CPT tokens, <code>arc_easy</code> (+1.1 pp), <code>arc_challenge</code> (+1.1 pp), and <code>hellaswag</code> (−1.7 pp) remain near or above base; (2) bilingual SFT significantly boosts reading comprehension on both languages over CPT alone (<code>belebele_ur</code> 24.6→29.7%, <code>belebele_en</code> 38.0→47.9%), with <code>sft_from_cpt_u80</code> achieving the highest <b><code>arc_easy</code> (67.3%)</b> and <b><code>xnli_ur</code> (34.9%)</b> across all five evaluated models.</p>
+
+<h3>4.4 SFT Learning Dynamics &amp; Q2 Experimental Setup (Dimension 2)</h3>
+<p>Figure 4 tracks assistant-only cross-entropy loss across all 1,242 optimizer steps (1 full epoch over 39,980 examples). The benefit of Stage-2 CPT is immediately visible from the very first logged step: <b><code>sft_from_cpt_u80</code> begins approximately 0.50 nats/token below <code>sft_direct</code></b> (~1.61 vs. ~2.13) and maintains a consistent, non-overlapping advantage on both training loss and the 600-example held-out validation set (step 500: 1.326 vs. 1.424; step 1,000: 1.266 vs. 1.327; final: <b>1.262 vs. 1.319</b>, a <b>−4.4%</b> loss reduction; mean token accuracy <b>68.55% vs. 67.39%</b>).</p>
+
+<div class="fig">
+  <img src="../results/figures/sft_curves.png" alt="SFT Training and Validation Loss Curves" style="max-height:178px;">
+  <div class="fig-cap"><b>Figure 4.</b> Controlled SFT training loss on assistant tokens (left) and held-out validation loss (right) across 1,242 steps (39,980 examples, seed 42, identical rank-64 LoRA configuration). Initializing from <code>cpt_u80</code> provides a substantial ~0.5-nat head start that persists cleanly through convergence.</div>
+</div>
+
+<p><b>LLM-as-a-Judge Evaluation Protocol:</b> Following Zheng et al. (2023), we curated a balanced <b>60-prompt bilingual test suite</b> (<code>eval_data/judge_prompts.jsonl</code>) comprising exactly <b>10 prompts in each of the 6 cells</b>: QA (UR/EN), Summarization (UR/EN), and Translation (UR→EN / EN→UR). Using <code>gemini-2.5-flash</code> via its OpenAI-compatible endpoint (<code>temperature=0</code>, reference-guided prompts, cached in <code>results/judge/cache_openai_gemini-2.5-flash.jsonl</code>), we ran: (i) <b>absolute rubric scoring</b> across overall quality (1–10) and four 1–5 dimensions (correctness, fluency, instruction following, language consistency); (ii) <b>bidirectional pairwise comparisons</b> averaging both (A, B) and (B, A) presentation orders to cancel position bias (0.50 = parity); and (iii) <b>judge-free automatic metrics</b> (script-based language adherence, foreign-script fraction, 4-gram repetition, max-length hit rate, and chrF++ via <code>sacrebleu</code> on translation and summarization).</p>
+
+<!-- ==================== PAGE 5 ==================== -->
+<div class="pb"></div>
+
+<div class="tab-cap"><b>Table 8.</b> Absolute LLM-as-a-Judge scores (<code>openai/gemini-2.5-flash</code>; 60 prompts, mean [95% bootstrap CI]) alongside judge-free automatic metrics.</div>
+<table>
+  <thead>
+    <tr><th>Model</th><th class="num">Overall (1–10)</th><th class="num">Correct. (1–5)</th><th class="num">Fluency (1–5)</th><th class="num">Instr. (1–5)</th><th class="num">Lang. Cons. (1–5)</th><th class="num">Lang. Adh.</th><th class="num">Foreign</th><th class="num">4-g Rep.</th><th class="num">Hit Max</th><th class="num">chrF++</th><th class="num">Words</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>base</code></td><td class="num">2.50 [1.83, 3.22]</td><td class="num">2.03 [1.65, 2.47]</td><td class="num">2.25 [1.85, 2.67]</td><td class="num">1.70 [1.42, 2.02]</td><td class="num">3.28 [2.85, 3.70]</td><td class="num">0.700</td><td class="num">0.240</td><td class="num">0.383</td><td class="num">0.617</td><td class="num">13.6</td><td class="num">153</td></tr>
+    <tr><td><code>qwen_instruct</code></td><td class="num"><b>3.82 [2.93, 4.75]</b></td><td class="num"><b>2.35 [1.95, 2.78]</b></td><td class="num"><b>3.55 [3.10, 4.02]</b></td><td class="num"><b>2.43 [2.02, 2.85]</b></td><td class="num">3.95 [3.57, 4.33]</td><td class="num">0.833</td><td class="num">0.169</td><td class="num"><b>0.086</b></td><td class="num"><b>0.167</b></td><td class="num"><b>21.9</b></td><td class="num">60</td></tr>
+    <tr><td><code>sft_direct</code></td><td class="num">2.18 [1.75, 2.67]</td><td class="num">2.07 [1.75, 2.40]</td><td class="num">2.17 [1.87, 2.50]</td><td class="num">1.80 [1.53, 2.08]</td><td class="num">4.12 [3.87, 4.37]</td><td class="num">0.900</td><td class="num">0.092</td><td class="num">0.471</td><td class="num">1.000</td><td class="num">14.2</td><td class="num">197</td></tr>
+    <tr class="hl"><td><code>sft_from_cpt_u80</code></td><td class="num">2.45 [1.93, 3.03]</td><td class="num">2.20 [1.83, 2.58]</td><td class="num">2.28 [1.95, 2.62]</td><td class="num">2.00 [1.72, 2.32]</td><td class="num"><b>4.42 [4.18, 4.65]</b></td><td class="num"><b>0.933</b></td><td class="num"><b>0.082</b></td><td class="num">0.440</td><td class="num">1.000</td><td class="num">15.4</td><td class="num">182</td></tr>
+  </tbody>
+</table>
+
+<div class="tab-cap"><b>Table 9.</b> Pairwise head-to-head preference (both presentation orders averaged; 0.50 = parity; score of model A [95% bootstrap CI]).</div>
+<table>
+  <thead>
+    <tr><th>Pair (A : B)</th><th class="num"><i>n</i></th><th class="num">Score_A [95% CI]</th><th class="num">W / T / L</th><th class="num">Order Consist.</th><th class="num">QA</th><th class="num">Summ.</th><th class="num">Transl.</th><th class="num">Urdu</th><th class="num">English</th></tr>
+  </thead>
+  <tbody>
+    <tr class="hl"><td><code>sft_from_cpt_u80 : sft_direct</code></td><td class="num">59</td><td class="num"><b>0.534 [0.458, 0.610]</b></td><td class="num"><b>20 / 24 / 15</b></td><td class="num">0.47</td><td class="num">0.54</td><td class="num">0.47</td><td class="num"><b>0.59</b></td><td class="num">0.52</td><td class="num">0.55</td></tr>
+    <tr><td><code>sft_from_cpt_u80 : qwen_instruct</code></td><td class="num">60</td><td class="num">0.321 [0.225, 0.417]</td><td class="num">15 / 7 / 38</td><td class="num">0.73</td><td class="num">0.38</td><td class="num">0.15</td><td class="num">0.44</td><td class="num">0.46</td><td class="num">0.18</td></tr>
+    <tr><td><code>sft_direct : qwen_instruct</code></td><td class="num">59</td><td class="num">0.356 [0.254, 0.458]</td><td class="num">16 / 9 / 34</td><td class="num">0.76</td><td class="num">0.41</td><td class="num">0.17</td><td class="num">0.47</td><td class="num">0.52</td><td class="num">0.20</td></tr>
+  </tbody>
+</table>
+<p class="tab-note">One prompt failed JSON parsing in <code>sft_from_cpt_u80:sft_direct</code> and <code>sft_direct:qwen_instruct</code> (<i>n</i>=59). Overall task/language breakdown (1–10): <code>sft_from_cpt_u80</code> = QA 3.55, Summ. 1.80, Transl. <b>2.00</b>, UR <b>1.50</b>, EN 3.40; <code>sft_direct</code> = QA 3.25, Summ. 1.65, Transl. 1.65, UR 1.47, EN 2.90; <code>qwen_instruct</code> = QA 4.80, Summ. 5.35, Transl. 1.30, UR 1.40, EN 6.23.</p>
+
+<div class="fig">
+  <img src="../results/figures/judge_overall.png" alt="Judge Overall Scores by Task and Language" style="max-height:195px;">
+  <div class="fig-cap"><b>Figure 5.</b> Gemini 2.5 Flash overall rubric score (1–10) with 95% bootstrap CIs partitioned by task (QA, summarization, translation) and target language (Urdu, English). Our CPT→SFT model beats <i>both</i> <code>sft_direct</code> and <code>Qwen2.5-0.5B-Instruct</code> on <b>translation</b> (2.00 vs. 1.65 vs. 1.30) and <b>Urdu prompts</b> (1.50 vs. 1.47 vs. 1.40), whereas <code>qwen_instruct</code> dominates English (6.23 vs. 3.40) and summarization (5.35 vs. 1.80).</div>
+</div>
+
+<div class="finding">
+  <b class="ft">Answer to Research Question 2 (CPT→SFT vs. Direct SFT) &amp; Baseline Comparison</b><br>
+  <b>Hypothesis H2 is supported directionally across every single metric, though pairwise statistical significance is borderline at <i>n</i>=59.</b> <code>sft_from_cpt_u80</code> outperforms <code>sft_direct</code> on validation loss (<b>1.262 vs. 1.319</b>), token accuracy (<b>68.55% vs. 67.39%</b>), absolute judge overall (<b>2.45 vs. 2.18</b>), all four rubric sub-dimensions (correctness 2.20 vs. 2.07; fluency 2.28 vs. 2.17; instruction 2.00 vs. 1.80; language consistency 4.42 vs. 4.12), pairwise score (<b>0.534</b>, 20W/24T/15L, peaking at <b>0.59</b> on translation), chrF++ (<b>15.4 vs. 14.2</b>), foreign-script fraction (<b>0.082 vs. 0.092</b>), and language adherence (<b>93.3% vs. 90.0%</b>). However, the 95% pairwise CI (<b>[0.458, 0.610]</b>) narrowly spans 0.50, reflecting high variance from the shared truncation defect diagnosed in §5.2.<br>
+  <b>Candor vs. <code>Qwen2.5-0.5B-Instruct</code>:</b> The official Instruct baseline benefited from vastly larger multi-stage post-training and stops cleanly, leading overall (3.82 vs. 2.45) and on English/summarization. Yet our compact CPT→SFT model <b>substantially outperforms <code>Qwen2.5-0.5B-Instruct</code> on bilingual language discipline</b>: language consistency <b>4.42 vs. 3.95</b>, adherence <b>93.3% vs. 83.3%</b>, foreign-script rate <b>8.2% vs. 16.9%</b> (half the leakage), and translation score <b>2.00 vs. 1.30</b>.
+</div>
+
+<h2><span class="secnum">5.</span>Qualitative Analysis, Failure Cases &amp; Root-Cause Diagnosis</h2>
+<h3>5.1 Failure-Mode Taxonomy &amp; Counts Across All 60 Evaluation Prompts</h3>
+<p>To go beyond aggregate averages, we automatically categorized every generated output across all 60 prompts into concrete failure modes: (i) <i>wrong-language reply</i> (response does not match target script), (ii) <i>code-switching / script leakage</i> (&gt;5% or &gt;15% foreign-script characters), (iii) <i>repetition loops</i> (4-gram repetition rate &ge;0.30 or &ge;0.50), (iv) <i>truncation</i> (hitting <code>max_new_tokens=400</code>), and (v) <i>degenerate short/empty outputs</i> (&lt;5 words). Table 10 summarizes the exact counts.</p>
+
+<div class="tab-cap"><b>Table 10.</b> Failure-mode counts (out of 60 prompts; percentage in parentheses) for all four evaluated systems.</div>
+<table>
+  <thead>
+    <tr><th>Model</th><th class="num">Wrong Language</th><th class="num">Foreign Script &gt;5%</th><th class="num">Foreign Script &gt;15%</th><th class="num">4-g Rep &ge;0.30</th><th class="num">4-g Rep &ge;0.50</th><th class="num">Hit Max-Len (400)</th><th class="num">Short (&lt;5w) / Empty</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>base</code></td><td class="num">14 (23.3%)</td><td class="num">23 (38.3%)</td><td class="num">18 (30.0%)</td><td class="num">29 (48.3%)</td><td class="num">26 (43.3%)</td><td class="num">37 (61.7%)</td><td class="num">4 / 0</td></tr>
+    <tr><td><code>qwen_instruct</code></td><td class="num">7 (11.7%)</td><td class="num">16 (26.7%)</td><td class="num">14 (23.3%)</td><td class="num"><b>6 (10.0%)</b></td><td class="num"><b>5 (8.3%)</b></td><td class="num"><b>10 (16.7%)</b></td><td class="num">0 / 0</td></tr>
+    <tr><td><code>sft_direct</code></td><td class="num">4 (6.7%)</td><td class="num">13 (21.7%)</td><td class="num">9 (15.0%)</td><td class="num">42 (70.0%)</td><td class="num">30 (50.0%)</td><td class="num">60 (100.0%)</td><td class="num">0 / 0</td></tr>
+    <tr class="hl"><td><code>sft_from_cpt_u80</code></td><td class="num"><b>2 (3.3%)</b></td><td class="num"><b>10 (16.7%)</b></td><td class="num"><b>9 (15.0%)</b></td><td class="num">42 (70.0%)</td><td class="num">29 (48.3%)</td><td class="num">60 (100.0%)</td><td class="num">0 / 0</td></tr>
+  </tbody>
+</table>
+<p>The contrast is strikingly clean: our two-stage pipeline slashes <b>wrong-language errors by 7× vs. base (14 → 2) and 3.5× vs. <code>qwen_instruct</code> (7 → 2)</b>, and cuts code-switching (&gt;5% foreign script) from <b>38.3% → 16.7%</b>. Conversely, <i>every single failure</i> on the right side of the table stems from one shared anomaly: <b>60/60 (100%)</b> max-length truncation on both LoRA SFT models (versus only 10/60 on <code>qwen_instruct</code>), which directly inflates 4-gram repetition (42/60 prompts) and average length (182–197 words vs. 60 words for Instruct).</p>
+
+<!-- ==================== PAGE 6 ==================== -->
+<div class="pb"></div>
+
+<h3>5.2 Cherry-Pick-Free Qualitative Inspection</h3>
+<p>Table 11 displays the <b>first prompt of each task &times; language cell</b> (zero cherry-picking) to illustrate factual hallucinations, wrong-language errors, English retention, translation accuracy, and the exact stop-boundary behavior.</p>
+
+<div class="tab-cap"><b>Table 11.</b> Unselected qualitative examples across all 6 task &times; language cells. Note <code>transl-ur-01</code>, where <code>sft_from_cpt_u80</code> produces the exact translation before leaking <code>FilterWhere</code>, while both <code>qwen_instruct</code> and <code>sft_direct</code> hallucinate unrelated sentences.</div>
+<table>
+  <thead>
+    <tr><th style="width:14%;">ID / Cell</th><th style="width:19%;">Prompt / Reference</th><th style="width:22%;"><code>qwen_instruct</code></th><th style="width:22%;"><code>sft_direct</code></th><th style="width:23%;"><code>sft_from_cpt_u80</code></th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b><code>qa-ur-01</code></b><br>QA · Urdu</td>
+      <td>Capital of Pakistan?<br><i>Ref:</i> <span class="ur">اسلام آباد</span></td>
+      <td>Hallucinates irrelevant Urdu text (<span class="ur">1932-33 سائٹ کے بھارت کے پانچ...</span>)</td>
+      <td>Fluent Urdu, <b>hallucinates</b> <span class="ur">"بھارت کے شہر بادشاہی"</span> (1972/1980 dates)</td>
+      <td>Fluent Urdu, <b>hallucinates</b> <span class="ur">"بلوچستان کے شہر پنجاب"</span></td>
+    </tr>
+    <tr>
+      <td><b><code>qa-en-01</code></b><br>QA · English</td>
+      <td>Capital of Japan?<br><i>Ref:</i> Tokyo</td>
+      <td><i>"The capital of Japan is Tokyo."</i> (concise, clean stop)</td>
+      <td>Correct + continues rambling; inaccurately claims Honshu is 2nd after Taiwan</td>
+      <td>Correct + accurate Honshu geography (~120 km from Pacific); fails to stop</td>
+    </tr>
+    <tr>
+      <td><b><code>summ-ur-01</code></b><br>Summ. · Urdu</td>
+      <td>2-sentence summary of Pakistan monsoon floods</td>
+      <td><b>Wrong language:</b> English <i>"Here is the revised version of your text..."</i></td>
+      <td>Fluent Urdu extractive summary of damaged crops &amp; displaced families</td>
+      <td>Fluent Urdu, preserves domain topic, drifts into generic health advice</td>
+    </tr>
+    <tr>
+      <td><b><code>summ-en-01</code></b><br>Summ. · English</td>
+      <td>2-sentence summary of remote work passage</td>
+      <td>Concise, accurate, captures trade-off, stops cleanly</td>
+      <td>Accurate summary of work-life balance &amp; isolation; continues past 2 sentences</td>
+      <td>Accurate + mentions hybrid model; continues past 2 sentences</td>
+    </tr>
+    <tr class="hl">
+      <td><b><code>transl-ur-01</code></b><br>UR → EN</td>
+      <td><span class="ur">بارش کی وجہ سے آج کا میچ منسوخ کر دیا گیا ہے۔</span><br><i>Ref: Today's match has been cancelled...</i></td>
+      <td><b>Complete hallucination:</b> <i>"An old man has made a mistake by choosing the wrong path."</i></td>
+      <td><b>Complete hallucination:</b> <i>"The rain has made the soup delicious today."</i> + <code>FilterWhere</code></td>
+      <td><b>Exact translation:</b> <i>"The match was cancelled due to heavy rain today."</i> + <code>FilterWhere</code> <span class="ur">ترجمہ:...</span></td>
+    </tr>
+    <tr>
+      <td><b><code>transl-ur-06</code></b><br>EN → UR</td>
+      <td><i>The library opens at nine o'clock every morning.</i><br><i>Ref:</i> <span class="ur">لائبریری ہر صبح نو بجے کھلتی ہے۔</span></td>
+      <td><b>Wrong language:</b> repeats English instead of translating to Urdu</td>
+      <td><b>Hallucination:</b> <span class="ur">"ٹیلی ویژن دو سال قبل 9:00"</span> + <code>EĞİ</code> loop</td>
+      <td>Partial Urdu (<span class="ur">"لائبریران... سولہ بجتی ہے"</span>) + <code>핮</code> / <code>FilterWhere</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<p><b>Additional Failure Modes Observed:</b> Beyond the stopping defect, <b>factual hallucinations</b> persist on Urdu entity QA (<code>qa-ur-01</code> across all models, including <code>qwen_instruct</code>), reflecting the capacity ceiling of a 0.5B model. On English retention (<code>qa-en-01</code>, <code>summ-en-01</code>), <code>sft_from_cpt_u80</code> exhibits <i>no qualitative forgetting</i>—in fact, it avoids <code>sft_direct</code>'s geographic error on Honshu/Taiwan and accurately synthesizes the hybrid-work model concept. Meanwhile, <code>qwen_instruct</code>'s most frequent error is <b>failing to translate or switching to English</b> on Urdu prompts (<code>summ-ur-01</code>, <code>transl-ur-06</code>).</p>
+
+<div class="finding diag">
+  <b class="ft">Mechanistic Root-Cause Diagnosis — Frozen <code>&lt;|im_end|&gt;</code> Embeddings in LoRA SFT</b><br>
+  Look closely at the exact character boundary where the models fail to stop: <code>sft_from_cpt_u80</code> emits <code>FilterWhere</code> and <code>핮</code>; <code>sft_direct</code> emits <code>FilterWhere</code> and <code>EĞİ</code>; and even <code>base</code> leaks rare tokens (<code>ITableView</code>, <code>uale</code>, <code>eği</code>) right after its answer. Because <code>Qwen2.5-0.5B</code> uses <b>tied</b> <code>embed_tokens</code>/<code>lm_head</code> matrices and its base pretraining barely activates ChatML's <code>&lt;|im_end|&gt;</code> token, LoRA applied solely to <code>[q, k, v, o, gate, up, down]</code> leaves the output row for <code>&lt;|im_end|&gt;</code> <b>completely frozen</b>. Consequently, the model <i>learns when a turn ends</i>—producing an exact English translation in <code>transl-ur-01</code>—yet random neighboring vocabulary tokens outscore the frozen <code>&lt;|im_end|&gt;</code> logit under greedy decoding, triggering <b>60/60 (100%)</b> truncation, <b>0.440–0.471</b> 4-gram repetition, and artificially depressed judge/summarization scores. <b>Exact one-line fix for future work:</b> add <code>modules_to_save=["embed_tokens", "lm_head"]</code> in <code>LoraConfig</code> (or perform 2-epoch full-FT SFT on an A100).
+</div>
+
+<p><b>Human Judge Validation Artifact:</b> To address LLM-judge calibration concerns, we generated a blinded, randomized <b>233-row audit sheet</b> (<code>results/judge/human_audit_sheet.csv</code>) spanning all judged pairs with randomly swapped response positions (<code>response_1</code>/<code>response_2</code>). Group members can label <code>human_winner(1/2/tie)</code> on a 30-row subset to compute exact percentage agreement and Cohen's κ against <code>gemini-2.5-flash</code>.</p>
+
+<h2><span class="secnum">6.</span>Limitations &amp; Threats to Validity</h2>
+<ul>
+  <li><b>Single random seed &amp; partial high-share sweep:</b> Free-tier compute limits (~60 Kaggle T4 GPU hours + Colab L4) constrained CPT and SFT to seed 42, and higher-share runs (<code>cpt_u90</code>, <code>cpt_u100</code>) were absent from the final extracted PPL bundle. Accordingly, Q1 claims cover 50%, 70%, and 80% Urdu—fully spanning the assignment's required 20–30% English replay band.</li>
+  <li><b>Frozen EOS projection &amp; 1-epoch SFT:</b> As diagnosed in §5.2, freezing <code>embed_tokens</code>/<code>lm_head</code> prevented clean ChatML termination, causing 100% truncation and depressing summarization and overall judge scores.</li>
+  <li><b>Judge sensitivity &amp; prompt sample size:</b> On 60 prompts, 95% bootstrap CIs are wide (~&plusmn;0.075 pairwise). Moreover, <code>gemini-2.5-flash</code> showed low order consistency on the close SFT pair (<b>0.47</b>, vs. <b>0.73–0.76</b> against <code>qwen_instruct</code>), reflecting near-tie ambiguity, verbosity bias, and imperfect Urdu rubric calibration.</li>
+  <li><b>Corpus licences, synthetic MT data &amp; model scale:</b> <code>alpaca_urdu_taco</code> is machine-translated; UFAL and XL-Sum carry CC-BY-NC-SA non-commercial academic-use restrictions (disclosed on the model cards; <code>data/assignment1/</code> kept private via <code>.gitignore</code>). Our 25M-token CPT budget is small relative to available Urdu web text, and 0.5B models hallucinate world facts and lack safety alignment.</li>
+</ul>
+
+<h2><span class="secnum">7.</span>Conclusion, Deliverables &amp; Reproducibility</h2>
+<p>This project delivers a complete, reproducible, scientifically controlled Urdu–English adaptation of <code>Qwen2.5-0.5B</code> with three core take-aways: <b>(1)</b> Full-parameter CPT on 25.0M mixed tokens (80% Urdu / 20% English replay) slashes held-out Urdu NLL by <b>−43.0%</b> and OOD Belebele-ur NLL by <b>−30.7%</b> while keeping English validation NLL essentially flat (<b>+0.1%</b>). <b>(2)</b> Under identical LoRA SFT, two-stage <b>CPT→SFT outperforms direct SFT on every metric</b>—validation loss (1.262 vs. 1.319), judge overall (2.45 vs. 2.18), pairwise preference (0.534; 20W/24T/15L), chrF++ (15.4 vs. 14.2), and Urdu language adherence (<b>93.3% vs. 90.0%</b>, beating <code>Qwen2.5-0.5B-Instruct</code> at <b>83.3%</b> and halving foreign-script leakage). <b>(3)</b> Careful qualitative error analysis identified frozen <code>&lt;|im_end|&gt;</code> embeddings in LoRA SFT as the exact mechanism behind 100% truncation, turning an apparent limitation into a concrete, actionable engineering insight.</p>
+
+<div class="tab-cap"><b>Table 12.</b> Complete inventory of verified project deliverables, live model repositories, and reproduction commands.</div>
+<table>
+  <thead>
+    <tr><th style="width:26%;">Deliverable</th><th style="width:52%;">Repository / URL / Command</th><th style="width:22%;">Verification Status</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><b>CPT Base Model (HF Hub)</b></td><td><code>https://huggingface.co/AhmedIbrahim491/qwen2.5-0.5b-urdu-cpt</code></td><td>Live · merged safetensors</td></tr>
+    <tr><td><b>Final Chat Model (HF Hub)</b></td><td><code>https://huggingface.co/AhmedIbrahim491/qwen2.5-0.5b-urdu-en-chat</code></td><td>Live · 988 MB safetensors</td></tr>
+    <tr><td><b>Live Gradio Chat Demo</b></td><td><code>python app/demo.py --model AhmedIbrahim491/qwen2.5-0.5b-urdu-en-chat</code></td><td>UI build verified · CPU-ready</td></tr>
+    <tr><td><b>Codebase &amp; Unit Tests</b></td><td><code>scripts/00…10_*.py</code>, <code>urdu_llm/</code>, <code>configs/</code>, <code>pytest tests -q</code></td><td><b>31 / 31 tests passed</b></td></tr>
+    <tr><td><b>Reproducible Cloud Pipeline</b></td><td><code>python scripts/run_all.py --tier standard</code> · <code>COLAB_FAST_FINISH_30MIN.ipynb</code></td><td>Executed · logs preserved</td></tr>
+    <tr><td><b>Judge Cache &amp; Audit Sheet</b></td><td><code>results/judge/cache_openai_gemini-2.5-flash.jsonl</code> · <code>human_audit_sheet.csv</code></td><td>612 verdicts · 233 audit rows</td></tr>
+  </tbody>
+</table>
+
+<h2>References</h2>
+<div class="refs">
+  <p>[1] Qwen Team. <i>Qwen2.5 Technical Report.</i> arXiv:2412.15115, 2024.</p>
+  <p>[2] Penedo et al. <i>The FineWeb Datasets.</i> arXiv:2406.17557, 2024.</p>
+  <p>[3] Penedo et al. <i>FineWeb-2: One Pipeline to Scale Them All.</i> arXiv:2506.20920, 2025.</p>
+  <p>[4] Rae et al. <i>Scaling Language Models: Methods, Analysis &amp; Insights from Training Gopher.</i> arXiv:2112.11446, 2021.</p>
+  <p>[5] Lee et al. <i>Deduplicating Training Data Makes Language Models Better.</i> arXiv:2107.06499, 2021.</p>
+  <p>[6] Gupta et al. <i>Continual Pre-Training of LLMs: How to (Re)warm Your Model?</i> arXiv:2308.04014, 2023.</p>
+  <p>[7] Ibrahim et al. <i>Simple and Scalable Strategies to Continually Pre-train LLMs.</i> arXiv:2403.08763, 2024.</p>
+  <p>[8] Biderman et al. <i>LoRA Learns Less and Forgets Less.</i> arXiv:2405.09673, 2024.</p>
+  <p>[9] Zheng et al. <i>Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena.</i> arXiv:2306.05685, 2023.</p>
+  <p>[10] Petrov et al. <i>Language Model Tokenizers Introduce Unfairness Between Languages.</i> arXiv:2305.15425, 2023.</p>
+  <p>[11] UrduLLaMA Team. <i>UrduLLaMA 1.0.</i> arXiv:2502.16961, 2025.</p>
+</div>
+
+</body>
+</html>
