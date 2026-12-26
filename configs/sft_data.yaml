@@ -1,0 +1,21 @@
+# Stage 1b - bilingual SFT mixture.  caps are *maximum* examples taken from each source after filtering.
+seed: 42
+out_dir: data/sft
+val_size: 600                 # held-out SFT validation examples (stratified by source)
+max_chars_prompt: 3000
+max_chars_response: 4000
+decontam_ngram: 10          # >= 10 words: ignores shared instruction boilerplate, still catches reused passages/sentences
+extra_eval_files: [eval_data/judge_prompts.jsonl]
+
+sources:
+  # ---- Urdu ---------------------------------------------------------------------------------------
+  urdu_instruct:   {hf: large-traversaal/urdu-instruct, cap: 18000, repeat: 1}   # CC-BY-SA-4.0, mixed categories
+  aya_ur:          {hf: CohereLabs/aya_dataset,          cap: 700,   repeat: 2}   # Apache-2.0, human written (upsampled x2)
+  alpaca_urdu_taco: {hf: saillab/alpaca_urdu_taco,        cap: 6000,  repeat: 1}   # machine translated Alpaca (research use)
+  xlsum_ur:        {hf: csebuetnlp/xlsum,                cap: 1500,  repeat: 1}   # summarisation, CC-BY-NC-SA
+  opus_en_ur:      {hf: Helsinki-NLP/opus-100,           cap: 0,     repeat: 1}   # DISABLED: ~1/3 of en-ur pairs are Quran (Tanzil) text; translation comes from urdu-instruct's 10 k clean 'translation' rows instead
+  # ---- English ------------------------------------------------------------------------------------
+  alpaca_cleaned:  {hf: yahma/alpaca-cleaned,            cap: 8000 , repeat: 1}
+  dolly:           {hf: databricks/databricks-dolly-15k, cap: 3000,  repeat: 1}
+  aya_en:          {hf: CohereLabs/aya_dataset,          cap: 2000,  repeat: 1}
+  xlsum_en:        {hf: csebuetnlp/xlsum,                cap: 1000,  repeat: 1}
