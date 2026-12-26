@@ -14,6 +14,7 @@ import argparse
 import os
 import sys
 import threading
+import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -458,16 +459,43 @@ def build_respond(tok, model):
         t = threading.Thread(target=_run, daemon=True)
         t.start()
 
+        t_start = time.perf_counter()
+        ttft: float | None = None
         out = ""
         for piece in streamer:
             if cancel_event is not None and cancel_event.is_set():
                 break
             if piece:
+                now = time.perf_counter()
+                if ttft is None:
+                    ttft = now - t_start
                 out += piece
-                yield out
+                elapsed = max(now - t_start, 1e-6)
+                n_tok = len(tok.encode(out, add_special_tokens=False))
+                tps = n_tok / elapsed
+                stats = {
+                    "ttft": ttft,
+                    "n_tok": n_tok,
+                    "elapsed": elapsed,
+                    "tps": tps,
+                    "done": False,
+                }
+                yield out, stats
         t.join(timeout=2.0)
         if err_box and not out:
-            yield f"[Generation error: {err_box[0]}]"
+            yield f"[Generation error: {err_box[0]}]", {"ttft": None, "n_tok": 0, "elapsed": 0.0, "tps": 0.0, "done": True}
+            return
+        if out and ttft is not None:
+            total = max(time.perf_counter() - t_start, 1e-6)
+            n_tok = len(tok.encode(out, add_special_tokens=False))
+            gen_tps = (n_tok - 1) / max(total - ttft, 1e-6) if n_tok > 1 else n_tok / total
+            avg_tps = n_tok / total
+            print(
+                f"[metrics] TTFT={ttft:.2f}s | tokens={n_tok} | total={total:.2f}s | "
+                f"decode={gen_tps:.2f} tok/s | overall={avg_tps:.2f} tok/s",
+                flush=True,
+            )
+            yield out, {"ttft": ttft, "n_tok": n_tok, "elapsed": total, "tps": gen_tps, "done": True}
 
     return respond
 
@@ -516,11 +544,11 @@ def build_demo(respond, model_label: str = DEFAULT_MODEL):
             # -------- Right Chat Area --------
             with gr.Column(scale=4, elem_id="main-pane"):
                 with gr.Column(elem_id="main-inner"):
-                    gr.HTML(
+                    topbar_metrics = gr.HTML(
                         f"""
                         <div class="topbar">
                           <div class="topbar-title">Model &nbsp;<code>{short_model}</code></div>
-                          <div class="topbar-note">Streaming live · Local inference</div>
+                          <div class="topbar-note">Ready · Live streaming</div>
                         </div>
                         """
                     )
@@ -563,62 +591,70 @@ def build_demo(respond, model_label: str = DEFAULT_MODEL):
 
                     gr.HTML('<div class="composer-hint">Compact 0.5B research model — may make factual mistakes or repeat on long outputs.</div>')
 
+        def _topbar(note: str) -> str:
+            return (
+                f'<div class="topbar">'
+                f'<div class="topbar-title">Model &nbsp;<code>{short_model}</code></div>'
+                f'<div class="topbar-note" style="font-variant-numeric:tabular-nums;">{note}</div>'
+                f'</div>'
+            )
+
         def on_user(user_text, history):
             text = (user_text or "").strip()
             if not text:
-                return "", history or [], gr.update(), gr.update(), gr.update()
+                return "", history or [], gr.update(), gr.update(), gr.update(), gr.update()
             cancel_state["event"] = threading.Event()
             hist = list(history or []) + [
                 {"role": "user", "content": text},
                 {"role": "assistant", "content": "Thinking…"},
             ]
-            return "", hist, gr.update(visible=False), gr.update(visible=True), gr.update(visible=False)
+            return "", hist, gr.update(visible=False), gr.update(visible=True), gr.update(visible=False), _topbar("Generating first token…")
 
         def on_bot(history, system_prompt, max_new_tokens, temperature, repetition_penalty):
             if not history or len(history) < 2:
-                yield history, gr.update(visible=False), gr.update(visible=True)
+                yield history, gr.update(visible=False), gr.update(visible=True), _topbar("Ready · Live streaming")
                 return
             user_text = _text(history[-2]["content"])
             prior = history[:-2]
             ev = cancel_state["event"]
             got_any = False
-            for partial in respond(user_text, prior, system_prompt, max_new_tokens, temperature, repetition_penalty, cancel_event=ev):
+            for partial, st in respond(user_text, prior, system_prompt, max_new_tokens, temperature, repetition_penalty, cancel_event=ev):
                 got_any = True
+                if st.get("ttft") is not None:
+                    note = f"TTFT {st['ttft']:.2f}s · {st['tps']:.2f} tok/s · {st['n_tok']} tok"
+                else:
+                    note = "Generating…"
                 yield (
                     prior + [{"role": "user", "content": user_text}, {"role": "assistant", "content": partial}],
-                    gr.update(visible=True),
-                    gr.update(visible=False),
+                    gr.update(visible=not st.get("done")),
+                    gr.update(visible=bool(st.get("done"))),
+                    _topbar(note),
                 )
             if not got_any:
                 yield (
                     prior + [{"role": "user", "content": user_text}, {"role": "assistant", "content": "(Stopped before output.)"}],
                     gr.update(visible=False),
                     gr.update(visible=True),
+                    _topbar("Stopped"),
                 )
-                return
-            yield (
-                gr.update(),
-                gr.update(visible=False),
-                gr.update(visible=True),
-            )
 
         def on_stop():
             cancel_state["event"].set()
-            return gr.update(visible=False), gr.update(visible=True)
+            return gr.update(visible=False), gr.update(visible=True), _topbar("Stopped")
 
         def on_reset():
             cancel_state["event"].set()
-            return "", [], gr.update(visible=True), gr.update(visible=False), gr.update(visible=True)
+            return "", [], gr.update(visible=True), gr.update(visible=False), gr.update(visible=True), _topbar("Ready · Live streaming")
 
         gen_evt_1 = msg.submit(
-            on_user, [msg, chatbot], [msg, chatbot, suggest_group, stop_btn, send_btn], queue=False
+            on_user, [msg, chatbot], [msg, chatbot, suggest_group, stop_btn, send_btn, topbar_metrics], queue=False
         ).then(
-            on_bot, [chatbot, sys_box, max_tok, temp, rep_pen], [chatbot, stop_btn, send_btn], show_progress="hidden"
+            on_bot, [chatbot, sys_box, max_tok, temp, rep_pen], [chatbot, stop_btn, send_btn, topbar_metrics], show_progress="hidden"
         )
         gen_evt_2 = send_btn.click(
-            on_user, [msg, chatbot], [msg, chatbot, suggest_group, stop_btn, send_btn], queue=False
+            on_user, [msg, chatbot], [msg, chatbot, suggest_group, stop_btn, send_btn, topbar_metrics], queue=False
         ).then(
-            on_bot, [chatbot, sys_box, max_tok, temp, rep_pen], [chatbot, stop_btn, send_btn], show_progress="hidden"
+            on_bot, [chatbot, sys_box, max_tok, temp, rep_pen], [chatbot, stop_btn, send_btn, topbar_metrics], show_progress="hidden"
         )
 
         click_evts = [gen_evt_1, gen_evt_2]
@@ -626,15 +662,15 @@ def build_demo(respond, model_label: str = DEFAULT_MODEL):
             e = btn.click(
                 lambda h, p=prompt_text: on_user(p, h),
                 [chatbot],
-                [msg, chatbot, suggest_group, stop_btn, send_btn],
+                [msg, chatbot, suggest_group, stop_btn, send_btn, topbar_metrics],
                 queue=False,
             ).then(
-                on_bot, [chatbot, sys_box, max_tok, temp, rep_pen], [chatbot, stop_btn, send_btn], show_progress="hidden"
+                on_bot, [chatbot, sys_box, max_tok, temp, rep_pen], [chatbot, stop_btn, send_btn, topbar_metrics], show_progress="hidden"
             )
             click_evts.append(e)
 
-        stop_btn.click(on_stop, [], [stop_btn, send_btn], cancels=click_evts, queue=False)
-        clear_btn.click(on_reset, [], [msg, chatbot, suggest_group, stop_btn, send_btn], cancels=click_evts, queue=False)
+        stop_btn.click(on_stop, [], [stop_btn, send_btn, topbar_metrics], cancels=click_evts, queue=False)
+        clear_btn.click(on_reset, [], [msg, chatbot, suggest_group, stop_btn, send_btn, topbar_metrics], cancels=click_evts, queue=False)
 
     return demo
 
@@ -671,9 +707,9 @@ def main():
     respond = build_respond(tok, model)
     if args.smoke:
         last = ""
-        for last in respond("What is the capital of Japan?", [], SYSTEM_PROMPT, 40, 0.0, 1.1):
+        for last, st in respond("What is the capital of Japan?", [], SYSTEM_PROMPT, 40, 0.0, 1.1):
             pass
-        print("SMOKE OK ->", repr(last), "| lang:", detect_lang(last))
+        print("SMOKE OK ->", repr(last), "| lang:", detect_lang(last), "| stats:", st)
         return
 
     demo = build_demo(respond, model_label=args.model)
