@@ -1,0 +1,27 @@
+# Stage 3 - Supervised fine-tuning with the Qwen/ChatML template (TRL SFTTrainer, loss on assistant tokens only).
+name: sft_from_cpt_u75
+init_model: runs/cpt/cpt_u75/final        # CPT checkpoint.  For the "direct SFT" arm use: Qwen/Qwen2.5-0.5B
+data_dir: data/sft
+out_dir: runs/sft
+seed: 42
+max_length: 1024
+
+method: full                  # full | lora
+lr: 2.0e-5                    # lora: ~2e-4
+epochs: 2
+weight_decay: 0.0
+warmup_ratio: 0.03
+lr_scheduler: cosine
+per_device_batch_size: 1
+optim: null
+effective_batch_size: 32
+gradient_checkpointing: true
+precision: auto
+lora: {r: 64, alpha: 128, dropout: 0.05}
+
+eval_every_steps: 200
+save_every_steps: 400
+save_total_limit: 2
+report_to: none
+save_dtype: bfloat16          # final weights stored in bf16 (halves disk/Hub size)
+cleanup_checkpoints: true    # delete optimizer-state checkpoints after a successful run (disk is tight on Kaggle)
