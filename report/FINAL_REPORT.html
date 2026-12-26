@@ -12,19 +12,19 @@
       font-family: Georgia, "Times New Roman", serif;
       font-size: 7pt;
       font-style: italic;
-      color: #64748b;
+      color: #000000;
     }
     @top-right {
       content: "Qwen2.5-0.5B · CPT + SFT";
       font-family: Georgia, "Times New Roman", serif;
       font-size: 7pt;
-      color: #64748b;
+      color: #000000;
     }
     @bottom-center {
       content: "— " counter(page) " —";
       font-family: Georgia, "Times New Roman", serif;
       font-size: 7.8pt;
-      color: #475569;
+      color: #000000;
     }
   }
   @page :first {
@@ -35,19 +35,19 @@
   * { box-sizing: border-box; }
   body {
     font-family: Georgia, "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
-    font-size: 8.65pt;
-    line-height: 1.42;
-    color: #1a202c;
+    font-size: 8.55pt;
+    line-height: 1.39;
+    color: #000000;
     margin: 0;
     padding: 0;
   }
 
-  /* Classic Academic Title Block */
+  /* Classic Academic Title Block (Pure Black) */
   .title-block {
     text-align: center;
     padding: 4px 0 9px 0;
-    border-top: 2.2px solid #162a4a;
-    border-bottom: 1.2px solid #162a4a;
+    border-top: 1.5px solid #000000;
+    border-bottom: 1px solid #000000;
     margin-bottom: 10px;
   }
   .kicker {
@@ -56,7 +56,7 @@
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #162a4a;
+    color: #000000;
     margin-bottom: 5px;
   }
   h1 {
@@ -64,29 +64,29 @@
     font-size: 16pt;
     line-height: 1.22;
     font-weight: 700;
-    color: #0f172a;
+    color: #000000;
     margin: 2px 12px 6px 12px;
     letter-spacing: -0.01em;
   }
   .authors {
     font-size: 8.6pt;
-    color: #334155;
+    color: #000000;
     margin: 2px 0;
   }
   .affil {
     font-size: 7.8pt;
     font-style: italic;
-    color: #475569;
+    color: #000000;
     margin: 1px 0 0 0;
   }
 
-  /* Formal Abstract Box */
+  /* Formal Abstract Box (No Color Tint) */
   .abstract-wrap {
     margin: 8px 18px 9px 18px;
     padding: 8px 13px;
-    border-top: 0.8px solid #94a3b8;
-    border-bottom: 0.8px solid #94a3b8;
-    background: #f8fafc;
+    border-top: 0.75px solid #000000;
+    border-bottom: 0.75px solid #000000;
+    background: #ffffff;
   }
   .abstract-title {
     font-family: "Segoe UI", Arial, sans-serif;
@@ -94,7 +94,7 @@
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: #162a4a;
+    color: #000000;
     text-align: center;
     margin-bottom: 4px;
   }
@@ -103,15 +103,16 @@
     line-height: 1.38;
     margin: 0;
     text-align: justify;
+    color: #000000;
   }
   .keywords {
     font-size: 7.5pt;
-    color: #475569;
+    color: #000000;
     margin-top: 4px !important;
     text-align: center !important;
   }
 
-  /* Classic KPI Summary Strip */
+  /* Classic KPI Summary Strip (Uniform Thin Black Border) */
   .kpi-row {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -120,8 +121,7 @@
     page-break-inside: avoid;
   }
   .kpi {
-    border: 0.7px solid #cbd5e1;
-    border-top: 2px solid #162a4a;
+    border: 0.7px solid #000000;
     background: #ffffff;
     padding: 5px 6px;
     text-align: center;
@@ -130,26 +130,26 @@
     font-family: Georgia, serif;
     font-size: 12pt;
     font-weight: 700;
-    color: #162a4a;
+    color: #000000;
     line-height: 1.15;
   }
   .kpi .lbl {
     font-family: "Segoe UI", Arial, sans-serif;
     font-size: 6.7pt;
-    color: #475569;
+    color: #000000;
     margin-top: 2px;
     line-height: 1.25;
   }
 
-  /* Section Headings (ACL / IEEE Classic) */
+  /* Section Headings (Classic Black) */
   h2 {
     font-family: Georgia, "Times New Roman", serif;
     font-size: 11pt;
     font-weight: 700;
-    color: #162a4a;
-    border-bottom: 0.9px solid #162a4a;
+    color: #000000;
+    border-bottom: 0.85px solid #000000;
     padding-bottom: 2px;
-    margin: 11px 0 5px 0;
+    margin: 9.5px 0 4.5px 0;
     letter-spacing: 0.01em;
     page-break-after: avoid;
   }
@@ -159,7 +159,7 @@
     font-size: 9.2pt;
     font-weight: 700;
     font-style: italic;
-    color: #1e293b;
+    color: #000000;
     margin: 8px 0 3px 0;
     page-break-after: avoid;
   }
@@ -167,65 +167,67 @@
     margin: 0 0 4.5px 0;
     text-align: justify;
     hyphens: auto;
+    color: #000000;
   }
-  ul, ol { margin: 2px 0 5px 0; padding-left: 17px; }
-  li { margin-bottom: 2.2px; text-align: justify; }
+  ul, ol { margin: 2px 0 5px 0; padding-left: 17px; color: #000000; }
+  li { margin-bottom: 2.2px; text-align: justify; color: #000000; }
   code {
     font-family: Consolas, "Courier New", monospace;
     font-size: 7.45pt;
-    background: #f1f5f9;
-    padding: 0.5px 2.5px;
-    border-radius: 1.5px;
-    color: #0f172a;
+    background: none;
+    padding: 0;
+    color: #000000;
   }
 
-  /* Classic LaTeX Booktabs Tables */
+  /* Classic LaTeX Booktabs Tables (Pure Black & White) */
   .tab-cap {
     font-family: "Segoe UI", Arial, sans-serif;
     font-size: 7.45pt;
-    color: #334155;
+    color: #000000;
     margin: 5px 0 2.5px 0;
     text-align: left;
     page-break-after: avoid;
   }
-  .tab-cap b { color: #162a4a; }
+  .tab-cap b { color: #000000; }
   table {
     width: 100%;
     border-collapse: collapse;
     margin: 0 0 6px 0;
     font-family: "Segoe UI", Arial, sans-serif;
     font-size: 7.25pt;
-    border-top: 1.3px solid #162a4a;
-    border-bottom: 1.3px solid #162a4a;
+    border-top: 1.2px solid #000000;
+    border-bottom: 1.2px solid #000000;
     page-break-inside: avoid;
   }
   thead th {
-    background: #f1f5f9;
-    color: #0f172a;
+    background: #ffffff;
+    color: #000000;
     font-weight: 700;
     text-align: left;
     padding: 3.5px 4.5px;
-    border-bottom: 0.9px solid #162a4a;
+    border-bottom: 0.9px solid #000000;
     vertical-align: bottom;
   }
   tbody td {
     padding: 2.9px 4.5px;
-    border-bottom: 0.4px solid #e2e8f0;
+    border-bottom: 0.4px solid #999999;
     vertical-align: top;
-    color: #1e293b;
+    color: #000000;
+    background: #ffffff;
   }
   tbody tr:last-child td { border-bottom: none; }
   tbody tr.hl td {
-    background: #f0f4fa;
+    background: #f2f2f2;
     font-weight: 600;
-    border-top: 0.5px solid #cbd5e1;
-    border-bottom: 0.5px solid #cbd5e1;
+    border-top: 0.5px solid #000000;
+    border-bottom: 0.5px solid #000000;
+    color: #000000;
   }
   .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .tab-note {
     font-family: "Segoe UI", Arial, sans-serif;
     font-size: 6.95pt;
-    color: #475569;
+    color: #000000;
     font-style: italic;
     margin: -3px 0 6px 0;
     line-height: 1.3;
@@ -240,47 +242,46 @@
   .fig img {
     max-width: 100%;
     height: auto;
-    border: 0.6px solid #cbd5e1;
+    border: 0.6px solid #000000;
     padding: 2px;
     background: #ffffff;
   }
   .fig-cap {
     font-family: "Segoe UI", Arial, sans-serif;
     font-size: 7.25pt;
-    color: #334155;
+    color: #000000;
     margin-top: 2.5px;
     text-align: justify;
     line-height: 1.3;
     padding: 0 4px;
   }
-  .fig-cap b { color: #162a4a; }
+  .fig-cap b { color: #000000; }
 
-  /* Formal Callout / Finding Boxes */
+  /* Plain Formal Note / Finding Boxes (Uniform Thin Black Border — NO Bold Left Margin, NO Color) */
   .finding {
-    border: 0.8px solid #cbd5e1;
-    border-left: 3.2px solid #162a4a;
-    background: #f8fafc;
+    border: 0.7px solid #000000;
+    background: #ffffff;
     padding: 5.5px 9px;
     margin: 6px 0 7px 0;
     font-size: 8.05pt;
     line-height: 1.37;
+    color: #000000;
     page-break-inside: avoid;
   }
   .finding.diag {
-    border-color: #e2c6b3;
-    border-left-color: #7c2d12;
-    background: #fffaf5;
+    border: 0.7px solid #000000;
+    background: #ffffff;
   }
   .finding b.ft {
     font-family: "Segoe UI", Arial, sans-serif;
     font-size: 7.5pt;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: #162a4a;
+    color: #000000;
   }
-  .finding.diag b.ft { color: #7c2d12; }
+  .finding.diag b.ft { color: #000000; }
 
-  /* Pipeline Diagram */
+  /* Pipeline Diagram (Pure Black & White, Uniform Thin Border) */
   .pipeline {
     display: flex;
     align-items: stretch;
@@ -290,27 +291,27 @@
   }
   .pbox {
     flex: 1;
-    border: 0.8px solid #94a3b8;
-    border-top: 2.2px solid #162a4a;
-    background: #f8fafc;
+    border: 0.7px solid #000000;
+    background: #ffffff;
     padding: 5px 6px;
     text-align: center;
     font-family: "Segoe UI", Arial, sans-serif;
     font-size: 6.95pt;
     line-height: 1.3;
+    color: #000000;
   }
-  .pbox b { display: block; color: #162a4a; font-size: 7.4pt; margin-bottom: 2px; }
-  .parr { align-self: center; font-size: 11pt; color: #162a4a; font-weight: 700; }
+  .pbox b { display: block; color: #000000; font-size: 7.4pt; margin-bottom: 2px; }
+  .parr { align-self: center; font-size: 11pt; color: #000000; font-weight: 700; }
 
   /* Prompt Quote */
   .prompt-box {
     font-family: Consolas, "Courier New", monospace;
     font-size: 7.1pt;
-    background: #f8fafc;
-    border: 0.6px dashed #94a3b8;
+    background: #ffffff;
+    border: 0.6px dashed #000000;
     padding: 4px 8px;
     margin: 3px 0 6px 0;
-    color: #334155;
+    color: #000000;
     line-height: 1.35;
   }
 
