@@ -1,0 +1,41 @@
+# Stage 1a - CPT corpus construction.  Override from CLI:  --set urdu.fineweb2_docs=2000 urdu.caps.a1_ufal=1000000
+seed: 42
+seq_len: 1024
+out_dir: data/cpt
+workers: 4                 # cleaning processes
+
+tokenizer: Qwen/Qwen2.5-0.5B   # for the vocabulary-extended arm use: runs/qwen_urdu_ext (see scripts/03a_extend_vocab.py) + out_dir=data/cpt_ext
+
+urdu:
+  # Assignment-1 corpus (run scripts/00_import_assignment1.py once). Sources are named after the files in this folder:
+  #   a1_wikipedia (16k raw wikitext articles) | a1_news (ARY/BBC/Express/Jang/Dawn) | a1_ufal (shuffled sentences, down-weighted)
+  assignment1_dir: data/assignment1
+  ufal_lines_per_doc: 8
+  # max (estimated) tokens kept per source AFTER cleaning; null = keep everything. Together with the real source sizes this fixes
+  # the composition of the Urdu stream:  Assignment-1 ~60 %,  FineWeb-2 supplement ~40 %  (exact shares: data/cpt/stats.json)
+  caps:
+    a1_wikipedia: null
+    a1_news: null
+    a1_ufal: 5000000
+    fineweb2_ur: 14000000
+  boilerplate_sources: [a1_news]      # remove site navigation / banners (lines repeated across >= 2 % of a site's articles)
+  val_exclude_sources: [a1_ufal]      # shuffled-sentence data is never used for validation
+  fineweb2_docs: 12000                # streamed from HuggingFaceFW/fineweb-2 (urd_Arab); Wikipedia URLs skipped
+  wiki_docs: 0                        # HF Urdu Wikipedia - disabled because a1_wikipedia already covers it (set >0 when no Assignment-1 data)
+  dedup_threshold: 0.8                # MinHash Jaccard threshold (5-word shingles)
+
+english:                              # replay buffer (protects English ability)
+  fineweb_edu_docs: 30000             # HuggingFaceFW/fineweb-edu sample-10BT
+  wiki_docs: 6000                     # wikimedia/wikipedia 20231101.en
+  dedup_threshold: 0.8
+
+# held-out validation sets: *group-level* split (web domain / article url / file) so near-templated pages
+# never straddle train and val.
+val:
+  permille: 30                        # ~3 % of groups -> validation
+  max_tokens_per_set: 400000
+
+decontam:
+  ngram_ur: 8
+  ngram_en: 13
+  extra_eval_files: [eval_data/judge_prompts.jsonl]
