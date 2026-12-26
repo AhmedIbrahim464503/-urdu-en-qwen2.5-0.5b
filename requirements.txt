@@ -1,0 +1,20 @@
+# Tested versions (Windows CPU for smoke tests; training intended for Linux CUDA on Kaggle/Colab).
+# Install a CUDA build of torch first if your platform does not ship one:  pip install torch --index-url https://download.pytorch.org/whl/cu121
+torch>=2.4
+transformers>=5.0,<6        # tested 5.24.1  (TrainingArguments uses warmup_steps / dtype= API of v5)
+peft>=0.17                  # tested 0.22.0
+trl>=1.0                    # tested 1.19.0
+accelerate>=1.0
+datasets>=4.0               # tested 5.1.0  (no script-based datasets)
+lm_eval>=0.4.9              # tested 0.4.13  (belebele, xnli, global_piqa, include)
+sacrebleu>=2.4              # chrF++
+huggingface_hub>=1.0
+gradio>=5.0                 # tested 6.32.0
+numpy
+pandas
+pyarrow
+matplotlib
+pyyaml
+tqdm
+sentencepiece
+pytest
