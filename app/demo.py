@@ -26,6 +26,8 @@ from urdu_llm.common import EOS, IM_END, SYSTEM_PROMPT
 from urdu_llm.text_clean import detect_lang
 
 DEFAULT_MODEL = "AhmedIbrahim491/qwen2.5-0.5b-urdu-en-chat"
+# Rare non-EOS tokens observed immediately at the turn boundary due to frozen <|im_end|> embeddings in LoRA SFT (§5.2)
+LEAKED_STOP_MARKERS = ("FilterWhere", "EĞİ", "핮")
 
 SUGGESTIONS = [
     ("Urdu QA", "پاکستان کے چار صوبے", "پاکستان کے چار صوبوں کے نام بتائیں اور ہر ایک کی ایک خاصیت لکھیں۔"),
@@ -426,7 +428,7 @@ def _text(content) -> str:
 def build_respond(tok, model):
     eos_ids = [tok.convert_tokens_to_ids(IM_END), tok.convert_tokens_to_ids(EOS)]
 
-    def respond(message, history, system_prompt, max_new_tokens, temperature, repetition_penalty, cancel_event=None):
+    def respond(message, history, system_prompt, max_new_tokens, temperature, repetition_penalty, stop_leaked_eos=True, cancel_event=None):
         msgs = [{"role": "system", "content": system_prompt or SYSTEM_PROMPT}]
         for h in history or []:
             msgs.append({"role": h["role"], "content": _text(h["content"])})
@@ -470,17 +472,28 @@ def build_respond(tok, model):
                 if ttft is None:
                     ttft = now - t_start
                 out += piece
+                hit_leaked = False
+                if stop_leaked_eos:
+                    for marker in LEAKED_STOP_MARKERS:
+                        idx = out.find(marker)
+                        if idx != -1:
+                            out = out[:idx].rstrip()
+                            cancel_event.set() if cancel_event is not None else None
+                            hit_leaked = True
+                            break
                 elapsed = max(now - t_start, 1e-6)
-                n_tok = len(tok.encode(out, add_special_tokens=False))
+                n_tok = len(tok.encode(out, add_special_tokens=False)) if out else 0
                 tps = n_tok / elapsed
                 stats = {
                     "ttft": ttft,
                     "n_tok": n_tok,
                     "elapsed": elapsed,
                     "tps": tps,
-                    "done": False,
+                    "done": hit_leaked,
                 }
                 yield out, stats
+                if hit_leaked:
+                    break
         t.join(timeout=2.0)
         if err_box and not out:
             yield f"[Generation error: {err_box[0]}]", {"ttft": None, "n_tok": 0, "elapsed": 0.0, "tps": 0.0, "done": True}
@@ -525,6 +538,11 @@ def build_demo(respond, model_label: str = DEFAULT_MODEL):
                 max_tok = gr.Slider(32, 512, 180, step=16, label="Max tokens")
                 temp = gr.Slider(0.0, 1.0, 0.0, step=0.05, label="Temperature")
                 rep_pen = gr.Slider(1.0, 1.3, 1.12, step=0.01, label="Repetition penalty")
+                stop_leaked = gr.Checkbox(
+                    value=True,
+                    label="Stop on leaked EOS (§5.2)",
+                    info="Demo workaround: stops at FilterWhere / EĞİ / 핮 (turn off to inspect raw output).",
+                )
 
                 gr.HTML('<div class="side-section-label">System prompt</div>')
                 sys_box = gr.Textbox(SYSTEM_PROMPT, show_label=False, lines=4)
@@ -610,7 +628,7 @@ def build_demo(respond, model_label: str = DEFAULT_MODEL):
             ]
             return "", hist, gr.update(visible=False), gr.update(visible=True), gr.update(visible=False), _topbar("Generating first token…")
 
-        def on_bot(history, system_prompt, max_new_tokens, temperature, repetition_penalty):
+        def on_bot(history, system_prompt, max_new_tokens, temperature, repetition_penalty, stop_leaked_eos):
             if not history or len(history) < 2:
                 yield history, gr.update(visible=False), gr.update(visible=True), _topbar("Ready · Live streaming")
                 return
@@ -618,7 +636,10 @@ def build_demo(respond, model_label: str = DEFAULT_MODEL):
             prior = history[:-2]
             ev = cancel_state["event"]
             got_any = False
-            for partial, st in respond(user_text, prior, system_prompt, max_new_tokens, temperature, repetition_penalty, cancel_event=ev):
+            for partial, st in respond(
+                user_text, prior, system_prompt, max_new_tokens, temperature, repetition_penalty,
+                stop_leaked_eos=bool(stop_leaked_eos), cancel_event=ev,
+            ):
                 got_any = True
                 if st.get("ttft") is not None:
                     note = f"TTFT {st['ttft']:.2f}s · {st['tps']:.2f} tok/s · {st['n_tok']} tok"
@@ -649,12 +670,12 @@ def build_demo(respond, model_label: str = DEFAULT_MODEL):
         gen_evt_1 = msg.submit(
             on_user, [msg, chatbot], [msg, chatbot, suggest_group, stop_btn, send_btn, topbar_metrics], queue=False
         ).then(
-            on_bot, [chatbot, sys_box, max_tok, temp, rep_pen], [chatbot, stop_btn, send_btn, topbar_metrics], show_progress="hidden"
+            on_bot, [chatbot, sys_box, max_tok, temp, rep_pen, stop_leaked], [chatbot, stop_btn, send_btn, topbar_metrics], show_progress="hidden"
         )
         gen_evt_2 = send_btn.click(
             on_user, [msg, chatbot], [msg, chatbot, suggest_group, stop_btn, send_btn, topbar_metrics], queue=False
         ).then(
-            on_bot, [chatbot, sys_box, max_tok, temp, rep_pen], [chatbot, stop_btn, send_btn, topbar_metrics], show_progress="hidden"
+            on_bot, [chatbot, sys_box, max_tok, temp, rep_pen, stop_leaked], [chatbot, stop_btn, send_btn, topbar_metrics], show_progress="hidden"
         )
 
         click_evts = [gen_evt_1, gen_evt_2]
@@ -665,7 +686,7 @@ def build_demo(respond, model_label: str = DEFAULT_MODEL):
                 [msg, chatbot, suggest_group, stop_btn, send_btn, topbar_metrics],
                 queue=False,
             ).then(
-                on_bot, [chatbot, sys_box, max_tok, temp, rep_pen], [chatbot, stop_btn, send_btn, topbar_metrics], show_progress="hidden"
+                on_bot, [chatbot, sys_box, max_tok, temp, rep_pen, stop_leaked], [chatbot, stop_btn, send_btn, topbar_metrics], show_progress="hidden"
             )
             click_evts.append(e)
 
