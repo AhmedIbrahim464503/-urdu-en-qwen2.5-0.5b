@@ -328,12 +328,21 @@
     font-size: 7.3pt;
   }
   .refs {
-    font-size: 7.25pt;
-    line-height: 1.34;
+    font-size: 6.95pt;
+    line-height: 1.24;
     columns: 2;
-    column-gap: 16px;
+    column-gap: 14px;
   }
-  .refs p { margin: 0 0 2.5px 0; text-align: left; }
+  .refs p { margin: 0 0 1.6px 0; text-align: left; }
+  .p6-compact { font-size: 7.75pt; line-height: 1.30; }
+  .p6-compact table { font-size: 6.8pt; margin: 2px 0 4px 0; }
+  .p6-compact th, .p6-compact td { padding: 1.9px 4px; }
+  .p6-compact h2 { margin: 6px 0 2.5px 0; }
+  .p6-compact h3 { margin: 3px 0 2px 0; }
+  .p6-compact p { margin: 2px 0 3px 0; }
+  .p6-compact ul { margin: 2px 0 3px 14px; }
+  .p6-compact li { margin: 1px 0; }
+  .p6-compact .finding { padding: 4px 7px; margin: 4px 0; font-size: 7.45pt; line-height: 1.28; }
   .pb { page-break-before: always; }
 </style>
 </head>
@@ -344,20 +353,20 @@
   <div class="kicker">Semester Group Project &nbsp;·&nbsp; Technical Report</div>
   <h1>Building a Bilingual (Urdu–English) Compact Language Model via Continual Pre-Training and Instruction Tuning</h1>
   <p class="authors"><b>Group Members:</b> Ahmed Ibrahim (464503) &nbsp;·&nbsp; Abdul Rafay (466979) &nbsp;·&nbsp; Zain Amjad (480507)</p>
-  <p class="affil">Course: LLM &nbsp;·&nbsp; Instructor: Naima Altaf &nbsp;·&nbsp; December 26, 2026</p>
+  <p class="affil">Course: LLM &nbsp;·&nbsp; Instructor: Naima Altaf &nbsp;·&nbsp; December 27, 2026</p>
 </div>
 
 <div class="abstract-wrap">
   <div class="abstract-title">Abstract</div>
-  <p>We adapt the compact open-weight base model <b>Qwen2.5-0.5B</b> (494.0M parameters) into a bilingual Urdu–English instruction-following assistant through a controlled, reproducible two-stage post-pretraining pipeline: (1) <b>Continual Pre-Training (CPT)</b> on a cleaned, deduplicated, and decontaminated Urdu corpus mixed with an English replay buffer, and (2) <b>ChatML Supervised Fine-Tuning (SFT)</b> on 39,980 curated bilingual instruction examples with assistant-only loss masking. We investigate two required research questions using fixed seeds, nested data splits, and paired bootstrap confidence intervals. For <b>Q1</b> (Urdu–English mixing ratio), sweeping 50%, 70%, and 80% Urdu tokens at a fixed 25.0M-token full-parameter CPT budget identifies <b><code>cpt_u80</code></b> (80% Urdu / 20% English replay) as the optimal configuration: held-out Urdu NLL drops by <b>−43.0% [−43.9, −42.1]</b> and out-of-distribution Belebele-ur NLL drops by <b>−30.7% [−31.2, −30.3]</b>, while English validation NLL changes by only <b>+0.1% [−0.1, +0.3]</b>. For <b>Q2</b> (two-stage CPT→SFT vs. direct SFT), under identical rank-64 merged LoRA SFT (1 epoch, seed 42), <b><code>sft_from_cpt_u80</code></b> outperforms <b><code>sft_direct</code></b> on every measured criterion: SFT validation loss (<b>1.262 vs. 1.319</b>), mean token accuracy (<b>68.55% vs. 67.39%</b>), Gemini 2.5 Flash LLM-as-a-Judge overall score (<b>2.45 vs. 2.18</b>), pairwise preference (<b>0.534 [0.458, 0.610]</b>; 20W/24T/15L), chrF++ (<b>15.4 vs. 14.2</b>), and language adherence (<b>93.3% vs. 90.0%</b>, surpassing <code>Qwen2.5-0.5B-Instruct</code> at <b>83.3%</b>). Mechanistic failure analysis further identifies frozen <code>&lt;|im_end|&gt;</code> output embeddings during LoRA SFT as the root cause of stop-token leakage and 100% max-length truncation, explaining why overall rubric scores trail the official Instruct model even as Urdu language consistency excels (<b>4.42/5 vs. 3.95/5</b>).</p>
+  <p>We adapt the compact open-weight base model <b>Qwen2.5-0.5B</b> (494.0M parameters) into a bilingual Urdu–English instruction-following assistant through a controlled, reproducible two-stage post-pretraining pipeline: (1) <b>Continual Pre-Training (CPT)</b> on a cleaned, deduplicated, and decontaminated Urdu corpus mixed with an English replay buffer, and (2) <b>ChatML Supervised Fine-Tuning (SFT)</b> on 39,980 curated bilingual instruction examples with assistant-only loss masking. For <b>Q1</b> (Urdu–English mixing ratio), sweeping 50%, 70%, and 80% Urdu tokens at a fixed 25.0M-token full-parameter CPT budget identifies <b><code>cpt_u80</code></b> (80% Urdu / 20% English replay): held-out Urdu NLL drops by <b>−43.0% [−43.9, −42.1]</b> and OOD Belebele-ur NLL by <b>−30.7% [−31.2, −30.3]</b>, while English validation NLL shifts by only <b>+0.1% [−0.1, +0.3]</b>. For <b>Q2</b> (CPT→SFT vs. direct SFT), under initial LoRA SFT (v1, <code>r=64</code>, seed 42), <b><code>sft_from_cpt_u80</code></b> beats <b><code>sft_direct</code></b> across validation loss (<b>1.262 vs. 1.319</b>), Gemini 2.5 Flash judge score (<b>2.45 vs. 2.18</b>), and pairwise preference (<b>0.534 [0.458, 0.610]</b>), but mechanistic analysis reveals frozen tied <code>&lt;|im_end|&gt;</code> embeddings caused 60/60 truncation and stop-token leakage. Unlocking <code>modules_to_save=["embed_tokens","lm_head"]</code> with <code>ensure_weight_tying=True</code> (<b>v2, final submitted model <code>qwen2.5-0.5b-urdu-en-chat-v2</code></b>) eliminates 100% of leaked stop tokens (0/0/0), cuts truncation from <b>60/60 → 3/60 (5.0%)</b> (and <b>0/60</b> on direct-v2), lifts language adherence to <b>99.2%</b> (vs. <b>83.3%</b> <code>Qwen2.5-0.5B-Instruct</code>), slashes 4-gram repetition <b>11× (0.440 → 0.039)</b>, and raises <b>chrF++ from 15.4 → 33.7</b> (translation <b>41.7 vs. 13.6</b> official Instruct), while isolating a uniform English log-likelihood shift to full-embedding LR (2e-4).</p>
   <p class="keywords"><b>Keywords:</b> Low-Resource LLM Adaptation · Urdu NLP · Continual Pre-Training · Replay Buffer · ChatML SFT · LoRA · Bits-per-Byte</p>
 </div>
 
 <div class="kpi-row">
   <div class="kpi"><div class="val">−43.0%</div><div class="lbl">Urdu val NLL reduction<br>(<code>cpt_u80</code> vs. untouched base)</div></div>
-  <div class="kpi"><div class="val">+0.1%</div><div class="lbl">English val NLL drift<br>(20% replay buffer control)</div></div>
-  <div class="kpi"><div class="val">93.3%</div><div class="lbl">Language adherence<br>(vs. 83.3% <code>Qwen-Instruct</code>)</div></div>
-  <div class="kpi"><div class="val">0.534</div><div class="lbl">Pairwise win score<br>(CPT→SFT vs. direct SFT)</div></div>
+  <div class="kpi"><div class="val">99.2%</div><div class="lbl">Language adherence (v2)<br>(vs. 83.3% <code>Qwen-Instruct</code>)</div></div>
+  <div class="kpi"><div class="val">3 / 60</div><div class="lbl">Truncation rate (v2, 5.0%)<br>(down from 60/60; 0/0/0 leaks)</div></div>
+  <div class="kpi"><div class="val">41.7</div><div class="lbl">Translation chrF++ (v2)<br>(vs. 13.6 <code>Qwen-Instruct</code>)</div></div>
 </div>
 
 <h2><span class="secnum">1.</span>Introduction, Motivation &amp; Research Questions</h2>
@@ -444,9 +453,11 @@
     <tr><td><code>cpt_ext_u80</code> (+24k)</td><td>Qwen+24k A1</td><td>Full FT (513.2M params)</td><td>13.6M tok (0.57/0.16 ep)</td><td class="num">35,631 tok</td><td>3e-5 / 0.1</td><td class="num">390</td><td>T4</td><td class="num">4.13</td><td class="num">913.2</td><td class="num">12.35</td></tr>
     <tr><td><code>sft_direct</code></td><td>Qwen2.5-0.5B</td><td>LoRA r64/α128 (bf16)*</td><td>39,980 ex (9.82M tok)</td><td class="num">32 ex</td><td>2e-4 / 0.0</td><td class="num">1,242</td><td>L4</td><td class="num">1.11</td><td class="num">—</td><td class="num">—</td></tr>
     <tr class="hl"><td><code>sft_from_cpt_u80</code></td><td><code>cpt_u80</code></td><td>LoRA r64/α128 (bf16)*</td><td>39,980 ex (9.82M tok)</td><td class="num">32 ex</td><td>2e-4 / 0.0</td><td class="num">1,242</td><td>L4</td><td class="num">1.11</td><td class="num">—</td><td class="num">—</td></tr>
+    <tr><td><code>sft_v2_direct</code></td><td>Qwen2.5-0.5B</td><td>LoRA+embed/head (bf16)†</td><td>39,980 ex (9.82M tok)</td><td class="num">32 ex</td><td>2e-4 / 0.0</td><td class="num">1,242</td><td>L4</td><td class="num">1.00</td><td class="num">—</td><td class="num">—</td></tr>
+    <tr class="hl"><td><code>sft_v2_from_cpt_u80</code></td><td><code>cpt_u80</code></td><td>LoRA+embed/head (bf16)†</td><td>39,980 ex (9.82M tok)</td><td class="num">32 ex</td><td>2e-4 / 0.0</td><td class="num">1,242</td><td>L4</td><td class="num">1.17</td><td class="num">—</td><td class="num">—</td></tr>
   </tbody>
 </table>
-<p class="tab-note">*Both SFT runs use <code>per_device_batch_size=8</code>, <code>gradient_checkpointing=false</code>, <code>epochs=1</code>, and save merged <code>bfloat16</code> weights to <code>final/model.safetensors</code>. Final SFT wall times: 4,001.2 s (<code>sft_direct</code>) and 3,995.4 s (<code>sft_from_cpt_u80</code>). Final evaluation runtimes: 20.66 s / 20.65 s on 600 validation examples.</p>
+<p class="tab-note">*v1 SFT runs: 35.19M trainable params, <code>bs=8</code>, frozen tied embeddings (wall: 4,001.2 s / 3,995.4 s). †v2 EOS-fix runs: <code>modules_to_save=["embed_tokens","lm_head"]</code>, <code>ensure_weight_tying=True</code>, 171.3M trainable params (<code>sft_v2_direct</code> auto-fallback <code>bs=4</code>, 3,612 s, Δ<code>&lt;|im_end|&gt;</code>=0.1792; <code>sft_v2_from_cpt_u80</code> <code>bs=8</code>, 4,204.4 s, Δ<code>&lt;|im_end|&gt;</code>=0.1697; both <code>tied_after=True</code>).</p>
 
 <p><b>Justification of Non-Default Choices:</b> (1) <i>Low CPT LR (<code>3e-5</code>) with 3% linear warm-up and cosine decay to 10%</i> follows Gupta et al. (2023) and Ibrahim et al. (2024) to prevent sudden gradient shock on pretrained English weights. (2) <i>AdamW β₂ = 0.95</i> reacts faster to changing gradient statistics during short CPT horizons. (3) <i>Tied per-device micro-batching</i> (<code>bs=1</code> on T4, <code>bs=8</code> on L4) accommodates Qwen's 151,936-token vocabulary logits tensor without OOM while preserving exact effective batch size via gradient accumulation. (4) <i>Deterministic greedy decoding</i> (<code>do_sample=False</code>, <code>repetition_penalty=1.1</code>, <code>max_new_tokens=400</code>) eliminates sampling variance and prevents infinite loops across all evaluated models.</p>
 
@@ -525,7 +536,7 @@
 <h3>4.3 Downstream Zero-Shot Benchmarks (Dimension 3)</h3>
 <p>Because the project specification references three evaluation dimensions (with the third omitted in the PDF), we add <b>10 standardized zero-shot <code>lm_eval</code> benchmarks</b> spanning 4 Urdu tasks (<code>belebele_urd_Arab</code>, <code>global_piqa_parallel_cloze_urd_arab</code>, <code>include_base_44_urdu</code>, <code>xnli_ur</code>) and 6 English tasks (<code>belebele_eng_Latn</code>, <code>arc_easy</code>, <code>arc_challenge</code>, <code>hellaswag</code>, <code>mmlu</code>, <code>global_piqa_parallel_cloze_eng_latn</code>). Using the parallel Belebele and Global-PIQA pairs enables direct measurement of Urdu gain versus English retention on identical questions.</p>
 
-<div class="tab-cap"><b>Table 7.</b> Zero-shot log-likelihood accuracy (% &plusmn; stderr) across all 5 models (<code>acc_norm</code> for <code>hellaswag</code> and <code>arc_challenge</code>; <code>acc</code> for all other tasks).</div>
+<div class="tab-cap"><b>Table 7.</b> Zero-shot log-likelihood accuracy (% &plusmn; stderr) across all 7 models (<code>acc_norm</code> for <code>hellaswag</code> and <code>arc_challenge</code>; <code>acc</code> for all other tasks).</div>
 <table>
   <thead>
     <tr><th>Model</th><th class="num"><code>belebele_ur</code></th><th class="num"><code>piqa_ur</code></th><th class="num"><code>include_ur</code></th><th class="num"><code>xnli_ur</code></th><th class="num"><code>belebele_en</code></th><th class="num"><code>arc_easy</code></th><th class="num"><code>arc_chall</code></th><th class="num"><code>hellaswag</code></th><th class="num"><code>mmlu</code></th><th class="num"><code>piqa_en</code></th></tr>
@@ -535,7 +546,9 @@
     <tr><td><code>cpt_u80</code></td><td class="num">24.6 &plusmn; 1.4</td><td class="num">21.4 &plusmn; 4.1</td><td class="num">31.5 &plusmn; 2.5</td><td class="num">33.5 &plusmn; 0.9</td><td class="num">38.0 &plusmn; 1.6</td><td class="num">65.7 &plusmn; 1.0</td><td class="num">33.2 &plusmn; 1.4</td><td class="num">50.5 &plusmn; 0.5</td><td class="num">45.7 &plusmn; 0.4</td><td class="num">30.1 &plusmn; 4.5</td></tr>
     <tr><td><code>qwen_instruct</code></td><td class="num">28.2 &plusmn; 1.5</td><td class="num"><b>26.2 &plusmn; 4.4</b></td><td class="num"><b>34.4 &plusmn; 2.5</b></td><td class="num">33.3 &plusmn; 0.9</td><td class="num">50.1 &plusmn; 1.7</td><td class="num">66.0 &plusmn; 1.0</td><td class="num"><b>33.4 &plusmn; 1.4</b></td><td class="num"><b>52.5 &plusmn; 0.5</b></td><td class="num">45.9 &plusmn; 0.4</td><td class="num"><b>35.9 &plusmn; 4.8</b></td></tr>
     <tr><td><code>sft_direct</code></td><td class="num"><b>34.2 &plusmn; 1.6</b></td><td class="num">20.4 &plusmn; 4.0</td><td class="num">29.3 &plusmn; 2.4</td><td class="num">34.8 &plusmn; 1.0</td><td class="num"><b>50.4 &plusmn; 1.7</b></td><td class="num">67.1 &plusmn; 1.0</td><td class="num"><b>33.4 &plusmn; 1.4</b></td><td class="num">51.3 &plusmn; 0.5</td><td class="num">44.7 &plusmn; 0.4</td><td class="num">30.1 &plusmn; 4.5</td></tr>
-    <tr class="hl"><td><code>sft_from_cpt_u80</code></td><td class="num">29.7 &plusmn; 1.5</td><td class="num">22.3 &plusmn; 4.1</td><td class="num">28.4 &plusmn; 2.4</td><td class="num"><b>34.9 &plusmn; 1.0</b></td><td class="num">47.9 &plusmn; 1.7</td><td class="num"><b>67.3 &plusmn; 1.0</b></td><td class="num">32.9 &plusmn; 1.4</td><td class="num">50.4 &plusmn; 0.5</td><td class="num">44.3 &plusmn; 0.4</td><td class="num">31.1 &plusmn; 4.6</td></tr>
+    <tr class="hl"><td><code>sft_from_cpt_u80</code> (v1)</td><td class="num">29.7 &plusmn; 1.5</td><td class="num">22.3 &plusmn; 4.1</td><td class="num">28.4 &plusmn; 2.4</td><td class="num">34.9 &plusmn; 1.0</td><td class="num">47.9 &plusmn; 1.7</td><td class="num"><b>67.3 &plusmn; 1.0</b></td><td class="num">32.9 &plusmn; 1.4</td><td class="num">50.4 &plusmn; 0.5</td><td class="num">44.3 &plusmn; 0.4</td><td class="num">31.1 &plusmn; 4.6</td></tr>
+    <tr><td><code>sft_v2_direct</code> (v2)</td><td class="num">32.0 &plusmn; 1.6</td><td class="num">20.4 &plusmn; 4.0</td><td class="num">30.4 &plusmn; 2.4</td><td class="num">33.8 &plusmn; 0.9</td><td class="num">47.7 &plusmn; 1.7</td><td class="num">59.5 &plusmn; 1.0</td><td class="num">32.3 &plusmn; 1.4</td><td class="num">47.7 &plusmn; 0.5</td><td class="num">41.5 &plusmn; 0.4</td><td class="num">26.2 &plusmn; 4.3</td></tr>
+    <tr class="hl"><td><code>sft_v2_from_cpt_u80</code> (v2)</td><td class="num">29.7 &plusmn; 1.5</td><td class="num">22.3 &plusmn; 4.1</td><td class="num">29.8 &plusmn; 2.4</td><td class="num"><b>35.0 &plusmn; 1.0</b></td><td class="num">45.2 &plusmn; 1.7</td><td class="num">59.8 &plusmn; 1.0</td><td class="num">32.3 &plusmn; 1.4</td><td class="num">47.0 &plusmn; 0.5</td><td class="num">40.8 &plusmn; 0.4</td><td class="num">32.0 &plusmn; 4.6</td></tr>
   </tbody>
 </table>
 
@@ -616,6 +629,7 @@
 
 <!-- ==================== PAGE 6 ==================== -->
 <div class="pb"></div>
+<div class="p6-compact">
 
 <h3>5.2 Cherry-Pick-Free Qualitative Inspection</h3>
 <p>Table 11 displays the <b>first prompt of each task &times; language cell</b> (zero cherry-picking) to illustrate factual hallucinations, wrong-language errors, English retention, translation accuracy, and the exact stop-boundary behavior.</p>
@@ -674,8 +688,18 @@
 <p><b>Additional Failure Modes Observed:</b> Beyond the stopping defect, <b>factual hallucinations</b> persist on Urdu entity QA (<code>qa-ur-01</code> across all models, including <code>qwen_instruct</code>), reflecting the capacity ceiling of a 0.5B model. On English retention (<code>qa-en-01</code>, <code>summ-en-01</code>), <code>sft_from_cpt_u80</code> exhibits <i>no qualitative forgetting</i>—in fact, it avoids <code>sft_direct</code>'s geographic error on Honshu/Taiwan and accurately synthesizes the hybrid-work model concept. Meanwhile, <code>qwen_instruct</code>'s most frequent error is <b>failing to translate or switching to English</b> on Urdu prompts (<code>summ-ur-01</code>, <code>transl-ur-06</code>).</p>
 
 <div class="finding diag">
-  <b class="ft">Mechanistic Root-Cause Diagnosis — Frozen <code>&lt;|im_end|&gt;</code> Embeddings in LoRA SFT</b><br>
-  Look closely at the exact character boundary where the models fail to stop: <code>sft_from_cpt_u80</code> emits <code>FilterWhere</code> and <code>핮</code>; <code>sft_direct</code> emits <code>FilterWhere</code> and <code>EĞİ</code>; and even <code>base</code> leaks rare tokens (<code>ITableView</code>, <code>uale</code>, <code>eği</code>) right after its answer. Because <code>Qwen2.5-0.5B</code> uses <b>tied</b> <code>embed_tokens</code>/<code>lm_head</code> matrices and its base pretraining barely activates ChatML's <code>&lt;|im_end|&gt;</code> token, LoRA applied solely to <code>[q, k, v, o, gate, up, down]</code> leaves the output row for <code>&lt;|im_end|&gt;</code> <b>completely frozen</b>. Consequently, the model <i>learns when a turn ends</i>—producing an exact English translation in <code>transl-ur-01</code>—yet random neighboring vocabulary tokens outscore the frozen <code>&lt;|im_end|&gt;</code> logit under greedy decoding, triggering <b>60/60 (100%)</b> truncation, <b>0.440–0.471</b> 4-gram repetition, and artificially depressed judge/summarization scores. <b>Exact one-line fix for future work:</b> add <code>modules_to_save=["embed_tokens", "lm_head"]</code> in <code>LoraConfig</code> (or perform 2-epoch full-FT SFT on an A100).
+  <b class="ft">Root-Cause Diagnosis &amp; Verified v2 EOS Fix (<code>modules_to_save=["embed_tokens","lm_head"]</code>)</b><br>
+  In v1, standard LoRA left the tied <code>&lt;|im_end|&gt;</code> (ID 151645) row frozen, causing rare neighbors (<code>FilterWhere</code>, <code>EĞİ</code>, <code>핮</code>) to outscore EOS and trigger <b>60/60 (100%)</b> truncation. We tested the fix in a controlled v2 ablation (<b><code>ensure_weight_tying=True</code></b>, both arms retrained with identical data &amp; seed 42). <b>Result:</b> <code>tied_after=True</code>, <code>&lt;|im_end|&gt;</code> moved cleanly (Δ=0.1697–0.1792), <b>all leaked stop tokens dropped to 0/0/0</b>, and generation quality leaped past <code>Qwen2.5-0.5B-Instruct</code>:
+  <table style="margin:3px 0 2px 0; font-size:7.0pt;">
+    <thead><tr><th>Model (60 prompts)</th><th class="num"><code>eval_loss</code></th><th class="num">Hit Max</th><th class="num">Words</th><th class="num">Lang. Adh.</th><th class="num">Foreign</th><th class="num">4-g Rep.</th><th class="num">chrF++</th><th class="num">Trans. chrF++</th><th class="num">Leaks</th></tr></thead>
+    <tbody>
+      <tr><td><code>qwen_instruct</code> (official)</td><td class="num">—</td><td class="num">10/60</td><td class="num">59.6</td><td class="num">0.833</td><td class="num">0.169</td><td class="num">0.086</td><td class="num">21.9</td><td class="num">13.6</td><td class="num">0/0/0</td></tr>
+      <tr><td>v1 <code>sft_from_cpt_u80</code> (frozen EOS)</td><td class="num">1.2618</td><td class="num">60/60</td><td class="num">182.4</td><td class="num">0.933</td><td class="num">0.082</td><td class="num">0.440</td><td class="num">15.4</td><td class="num">11.3</td><td class="num">15/2/3</td></tr>
+      <tr><td>v2 <code>sft_v2_direct</code> (no CPT)</td><td class="num">1.2701</td><td class="num"><b>0/60</b></td><td class="num">29.6</td><td class="num"><b>1.000</b></td><td class="num"><b>0.006</b></td><td class="num"><b>0.018</b></td><td class="num">32.3</td><td class="num">37.6</td><td class="num"><b>0/0/0</b></td></tr>
+      <tr class="hl"><td><b>v2 <code>sft_v2_from_cpt_u80</code> (final)</b></td><td class="num"><b>1.2423</b></td><td class="num"><b>3/60</b></td><td class="num">31.8</td><td class="num"><b>0.992</b></td><td class="num"><b>0.007</b></td><td class="num"><b>0.039</b></td><td class="num"><b>33.7</b></td><td class="num"><b>41.7</b></td><td class="num"><b>0/0/0</b></td></tr>
+    </tbody>
+  </table>
+  <b>Stability–plasticity trade-off:</b> Training full tied embeddings at <code>lr=2e-4</code> identically shifted English zero-shot log-likelihood scores across <i>both</i> v2 arms (<code>arc_e</code> −7.6/−7.5, <code>hella</code> −3.6/−3.4, <code>mmlu</code> −3.2/−3.5; Urdu <code>xnli_ur</code> 35.0, <code>incl_ur</code> 29.8–30.4)—proving the drift stems from embedding LR rather than CPT. Future work: differential LR (<code>1e-5</code> on embeddings) or row-<code>151645</code>-only gradient masking.
 </div>
 
 <p><b>Human Judge Validation Artifact:</b> To address LLM-judge calibration concerns, we generated a blinded, randomized <b>233-row audit sheet</b> (<code>results/judge/human_audit_sheet.csv</code>) spanning all judged pairs with randomly swapped response positions (<code>response_1</code>/<code>response_2</code>). Group members can label <code>human_winner(1/2/tie)</code> on a 30-row subset to compute exact percentage agreement and Cohen's κ against <code>gemini-2.5-flash</code>.</p>
@@ -683,13 +707,13 @@
 <h2><span class="secnum">6.</span>Limitations &amp; Threats to Validity</h2>
 <ul>
   <li><b>Single random seed &amp; partial high-share sweep:</b> Free-tier compute limits (~60 Kaggle T4 GPU hours + Colab L4) constrained CPT and SFT to seed 42, and higher-share runs (<code>cpt_u90</code>, <code>cpt_u100</code>) were absent from the final extracted PPL bundle. Accordingly, Q1 claims cover 50%, 70%, and 80% Urdu—fully spanning the assignment's required 20–30% English replay band.</li>
-  <li><b>Frozen EOS projection &amp; 1-epoch SFT:</b> As diagnosed in §5.2, freezing <code>embed_tokens</code>/<code>lm_head</code> prevented clean ChatML termination, causing 100% truncation and depressing summarization and overall judge scores.</li>
+  <li><b>Embedding-LR trade-off &amp; 1-epoch SFT:</b> Unlocking tied embeddings in v2 eliminated the v1 truncation defect (60/60 → 3/60; 0/60 direct), while full-matrix <code>lr=2e-4</code> uniformly lowered English zero-shot accuracy across both v2 arms (<code>arc_e</code> −7.5/−7.6, <code>mmlu</code> −3.5/−3.2).</li>
   <li><b>Judge sensitivity &amp; prompt sample size:</b> On 60 prompts, 95% bootstrap CIs are wide (~&plusmn;0.075 pairwise). Moreover, <code>gemini-2.5-flash</code> showed low order consistency on the close SFT pair (<b>0.47</b>, vs. <b>0.73–0.76</b> against <code>qwen_instruct</code>), reflecting near-tie ambiguity, verbosity bias, and imperfect Urdu rubric calibration.</li>
   <li><b>Corpus licences, synthetic MT data &amp; model scale:</b> <code>alpaca_urdu_taco</code> is machine-translated; UFAL and XL-Sum carry CC-BY-NC-SA non-commercial academic-use restrictions (disclosed on the model cards; <code>data/assignment1/</code> kept private via <code>.gitignore</code>). Our 25M-token CPT budget is small relative to available Urdu web text, and 0.5B models hallucinate world facts and lack safety alignment.</li>
 </ul>
 
 <h2><span class="secnum">7.</span>Conclusion, Deliverables &amp; Reproducibility</h2>
-<p>This project delivers a complete, reproducible, scientifically controlled Urdu–English adaptation of <code>Qwen2.5-0.5B</code> with three core take-aways: <b>(1)</b> Full-parameter CPT on 25.0M mixed tokens (80% Urdu / 20% English replay) slashes held-out Urdu NLL by <b>−43.0%</b> and OOD Belebele-ur NLL by <b>−30.7%</b> while keeping English validation NLL essentially flat (<b>+0.1%</b>). <b>(2)</b> Under identical LoRA SFT, two-stage <b>CPT→SFT outperforms direct SFT on every metric</b>—validation loss (1.262 vs. 1.319), judge overall (2.45 vs. 2.18), pairwise preference (0.534; 20W/24T/15L), chrF++ (15.4 vs. 14.2), and Urdu language adherence (<b>93.3% vs. 90.0%</b>, beating <code>Qwen2.5-0.5B-Instruct</code> at <b>83.3%</b> and halving foreign-script leakage). <b>(3)</b> Careful qualitative error analysis identified frozen <code>&lt;|im_end|&gt;</code> embeddings in LoRA SFT as the exact mechanism behind 100% truncation, turning an apparent limitation into a concrete, actionable engineering insight.</p>
+<p>This project delivers a complete, reproducible, scientifically controlled Urdu–English adaptation of <code>Qwen2.5-0.5B</code>: <b>(1)</b> Full-parameter CPT (<code>cpt_u80</code>, 80% UR / 20% EN replay, 25.0M tokens) cuts Urdu val NLL by <b>−43.0%</b> and OOD Belebele-ur by <b>−30.7%</b> with only <b>+0.1%</b> English val drift. <b>(2)</b> Controlled Q2 SFT favors CPT→SFT in <i>both</i> v1 (eval loss 1.262 vs. 1.319; judge 2.45 vs. 2.18; pairwise 0.534) and v2 (eval loss <b>1.2423 vs. 1.2701</b>; translation <b>chrF++ 41.7 vs. 37.6</b>; <code>xnli_ur</code> 35.0 vs. 33.8). <b>(3)</b> Diagnosing and fixing frozen tied <code>&lt;|im_end|&gt;</code> embeddings yields our final submitted model <b><code>qwen2.5-0.5b-urdu-en-chat-v2</code></b>: <b>3/60 truncation, 0/0/0 leaks, 99.2% language adherence, 0.039 4-gram repetition, and 33.7 chrF++ (41.7 translation)</b>—surpassing <code>Qwen2.5-0.5B-Instruct</code> on every generation metric.</p>
 
 <div class="tab-cap"><b>Table 12.</b> Complete inventory of verified project deliverables, live model repositories, and reproduction commands.</div>
 <table>
@@ -698,11 +722,11 @@
   </thead>
   <tbody>
     <tr><td><b>CPT Base Model (HF Hub)</b></td><td><code>https://huggingface.co/AhmedIbrahim491/qwen2.5-0.5b-urdu-cpt</code></td><td>Live · merged safetensors</td></tr>
-    <tr><td><b>Final Chat Model (HF Hub)</b></td><td><code>https://huggingface.co/AhmedIbrahim491/qwen2.5-0.5b-urdu-en-chat</code></td><td>Live · 988 MB safetensors</td></tr>
-    <tr><td><b>Live Gradio Chat Demo</b></td><td><code>python app/demo.py --model AhmedIbrahim491/qwen2.5-0.5b-urdu-en-chat</code></td><td>UI build verified · CPU-ready</td></tr>
-    <tr><td><b>Codebase &amp; Unit Tests</b></td><td><code>scripts/00…10_*.py</code>, <code>urdu_llm/</code>, <code>configs/</code>, <code>pytest tests -q</code></td><td><b>31 / 31 tests passed</b></td></tr>
-    <tr><td><b>Reproducible Cloud Pipeline</b></td><td><code>python scripts/run_all.py --tier standard</code> · <code>COLAB_FAST_FINISH_30MIN.ipynb</code></td><td>Executed · logs preserved</td></tr>
-    <tr><td><b>Judge Cache &amp; Audit Sheet</b></td><td><code>results/judge/cache_openai_gemini-2.5-flash.jsonl</code> · <code>human_audit_sheet.csv</code></td><td>612 verdicts · 233 audit rows</td></tr>
+    <tr class="hl"><td><b>Final Chat Model v2 (HF Hub)</b></td><td><code>https://huggingface.co/AhmedIbrahim491/qwen2.5-0.5b-urdu-en-chat-v2</code></td><td><b>Submitted · EOS-fixed bf16</b></td></tr>
+    <tr><td><b>Live Gradio Chat Demo</b></td><td><code>python app/demo.py</code> (defaults to <code>qwen2.5-0.5b-urdu-en-chat-v2</code>)</td><td>UI build verified · CPU-ready</td></tr>
+    <tr><td><b>GitHub Repository &amp; Tests</b></td><td><code>https://github.com/AhmedIbrahim464503/-urdu-en-qwen2.5-0.5b</code></td><td><b>31 / 31 pytest passed</b></td></tr>
+    <tr><td><b>Reproducible Cloud Notebooks</b></td><td><code>COLAB_V2_EOS_FIX_ISOLATED.ipynb</code> · <code>scripts/00…10_*.py</code></td><td>Executed · Drive backed up</td></tr>
+    <tr><td><b>Eval &amp; Judge Artifacts</b></td><td><code>results_v2/</code> · <code>results/judge/cache_openai_gemini-2.5-flash.jsonl</code></td><td>612 v1 verdicts · 7 bench sets</td></tr>
   </tbody>
 </table>
 
@@ -719,6 +743,7 @@
   <p>[9] Zheng et al. <i>Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena.</i> arXiv:2306.05685, 2023.</p>
   <p>[10] Petrov et al. <i>Language Model Tokenizers Introduce Unfairness Between Languages.</i> arXiv:2305.15425, 2023.</p>
   <p>[11] UrduLLaMA Team. <i>UrduLLaMA 1.0.</i> arXiv:2502.16961, 2025.</p>
+</div>
 </div>
 
 </body>

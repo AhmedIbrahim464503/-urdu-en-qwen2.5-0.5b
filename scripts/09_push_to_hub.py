@@ -51,7 +51,7 @@ print(tok.decode(model.generate(ids, max_new_tokens=128, repetition_penalty=1.1)
 
 ## Limitations
 0.5B parameters: factual errors and hallucinations are common, especially in Urdu; not safety-tuned; Qwen's tokenizer needs
-~3 tokens per Urdu word (vs ~1.1 for English), which limits effective context for Urdu.
+~3.14 tokens per Urdu word (vs ~1.26 for English on parallel Belebele, 3.15x ratio of means), which limits effective context for Urdu.
 
 {extra}
 """

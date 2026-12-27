@@ -56,18 +56,21 @@ Responses are cached in `results/judge/cache_*.jsonl` so re-runs are free and re
 
 ## Published Models & Final Results (Verified)
 - **CPT Base Model (HF Hub):** https://huggingface.co/AhmedIbrahim491/qwen2.5-0.5b-urdu-cpt
-- **Final Merged Chat Model (HF Hub, 988 MB):** https://huggingface.co/AhmedIbrahim491/qwen2.5-0.5b-urdu-en-chat
+- **Chat Model v1 — Frozen-EOS LoRA (HF Hub, 988 MB):** https://huggingface.co/AhmedIbrahim491/qwen2.5-0.5b-urdu-en-chat
+- **Final Chat Model v2 — EOS-Fixed LoRA (HF Hub, 988 MB):** https://huggingface.co/AhmedIbrahim491/qwen2.5-0.5b-urdu-en-chat-v2
 - **Technical Report (6-page classic formal PDF):** [report/FINAL_REPORT_v2.pdf](report/FINAL_REPORT_v2.pdf) (HTML source: [report/FINAL_REPORT.html](report/FINAL_REPORT.html))
-- **Auto-Generated Tables & Figures:** [results/report_tables.md](results/report_tables.md), `results/figures/*.png`
-- **Live Gradio Demo (CPU-ready):** `python app/demo.py` (defaults to `AhmedIbrahim491/qwen2.5-0.5b-urdu-en-chat`)
+- **Auto-Generated Tables & Figures:** [results/report_tables.md](results/report_tables.md), `results/figures/*.png`, `results_v2/`
+- **Live Gradio Demo (CPU-ready):** `python app/demo.py` (defaults to `AhmedIbrahim491/qwen2.5-0.5b-urdu-en-chat-v2`; includes always-visible prompt chips & 18-item Urdu/EN sidebar dropdown)
+- **Team & Course:** Ahmed Ibrahim (`464503`) · Abdul Rafay (`466979`) · Zain Amjad (`480507`) — Course: **LLM**, Instructor: **Naima Altaf**
 
 | Experiment | Key Outcome |
 |---|---|
 | **Q1 — CPT (`cpt_u80`, 80% UR / 20% EN, 25M tok, Full FT)** | Urdu val NLL **−43.0% [−43.9, −42.1]** · Urdu OOD Belebele NLL **−30.7% [−31.2, −30.3]** · English val NLL **+0.1% [−0.1, +0.3]** |
 | **Vocab-Extension Ablation (`cpt_ext_u80`, +24k A1 merges)** | −46% tokens (13.6M vs 25.0M, 4.13h vs 6.73h); Urdu val BPB **0.797** (−38.3% vs base) |
-| **Q2 — SFT (`sft_from_cpt_u80` vs `sft_direct`, LoRA r64/α128)** | Eval loss **1.262 vs 1.319** · Judge overall **2.45 vs 2.18** · Pairwise **0.534 [0.458, 0.610]** (20W/24T/15L) · chrF++ **15.4 vs 14.2** |
-| **Language Consistency (vs `Qwen2.5-0.5B-Instruct`)** | Adherence **93.3% vs 83.3%** · Foreign-script **8.2% vs 16.9%** · Judge lang. consistency **4.42 vs 3.95** |
-| **Verification** | **`pytest tests -q` → 31/31 passed** · Gradio UI build verified · Judge cache (`results/judge/cache_openai_gemini-2.5-flash.jsonl`) preserved |
+| **Q2 v1 — SFT (`sft_from_cpt_u80` vs `sft_direct`, LoRA r64/α128)** | Eval loss **1.262 vs 1.319** · Judge overall **2.45 vs 2.18** · Pairwise **0.534 [0.458, 0.610]** (20W/24T/15L) · chrF++ **15.4 vs 14.2** (`hit_max=60/60` due to frozen `<|im_end|>`) |
+| **Q2 v2 — EOS-Fixed SFT (`modules_to_save=[embed_tokens, lm_head]`)** | `sft_v2_from_cpt_u80`: `hit_max` **3/60** · `lang_adh` **99.2%** · `rep4` **0.039** · **chrF++ 33.7** (translation **41.7** vs Qwen-Instruct **13.6**) · `eval_loss` **1.2423** · `0/0/0` leaks! |
+| **v2 Direct Control (`sft_v2_direct`, no CPT)** | `hit_max` **0/60** · `lang_adh` **100.0%** · `rep4` **0.018** · chrF++ **32.3** (translation **37.6**) · `eval_loss` **1.2701** · `0/0/0` leaks! |
+| **Verification** | **`pytest tests -q` → 31/31 passed** · Gradio UI build verified · Judge cache (`results/judge/cache_openai_gemini-2.5-flash.jsonl`) preserved · v2 isolated results in `results_v2/` |
 
 ## Known limitations
-0.5B model → factual hallucinations, no safety tuning; Qwen's tokenizer uses ~3.14 tokens/word for Urdu (vs ~1.26 for English on parallel Belebele); frozen `<|im_end|>` embeddings in 1-epoch LoRA SFT caused 60/60 max-len truncation (fix: `modules_to_save=["embed_tokens", "lm_head"]` or full-FT SFT); several Urdu benchmarks are near chance for 0.5B; 60 judge prompts yield wide CIs; `alpaca_urdu_taco` is machine-translated; `data/assignment1/` stays private via `.gitignore`.
+0.5B model → factual hallucinations, no safety tuning; Qwen's tokenizer uses ~3.14 tokens/word for Urdu (vs ~1.26 for English on parallel Belebele, 3.15× ratio of means); v1 frozen `<|im_end|>` embeddings caused 60/60 truncation (fixed in v2 via `modules_to_save=["embed_tokens", "lm_head"], ensure_weight_tying=True`); training full `136.1M` tied embeddings at `lr=2e-4` in v2 shifted English zero-shot log-likelihood scores (`arc_e` −7.5, `mmlu` −3.5, `hella` −3.4 across both arms — future fix: differential LR `1e-5` on embeddings or row-`151645`-only update); several Urdu benchmarks are near chance for 0.5B; 60 judge prompts yield wide CIs; `alpaca_urdu_taco` is machine-translated; `data/assignment1/` stays private via `.gitignore`.

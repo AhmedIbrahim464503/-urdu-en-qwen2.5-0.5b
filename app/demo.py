@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Classic two-pane bilingual (Urdu / English) chat interface for Qwen2.5-0.5B CPT + SFT.
 
-  python app/demo.py                                                       # loads AhmedIbrahim491/qwen2.5-0.5b-urdu-en-chat
+  python app/demo.py                                                       # loads AhmedIbrahim491/qwen2.5-0.5b-urdu-en-chat-v2
   python app/demo.py --share                                               # also creates a temporary gradio.live link
   python app/demo.py --model runs/sft/sft_from_cpt_u80/final               # local checkpoint
   python app/demo.py --model Qwen/Qwen2.5-0.5B-Instruct --smoke            # one-shot self-test, no UI
@@ -25,7 +25,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer, StoppingCriteria, 
 from urdu_llm.common import EOS, IM_END, SYSTEM_PROMPT
 from urdu_llm.text_clean import detect_lang
 
-DEFAULT_MODEL = "AhmedIbrahim491/qwen2.5-0.5b-urdu-en-chat"
+DEFAULT_MODEL = "AhmedIbrahim491/qwen2.5-0.5b-urdu-en-chat-v2"
 # Rare non-EOS tokens observed immediately at the turn boundary due to frozen <|im_end|> embeddings in LoRA SFT (§5.2)
 LEAKED_STOP_MARKERS = ("FilterWhere", "EĞİ", "핮")
 
@@ -36,6 +36,28 @@ SUGGESTIONS = [
     ("UR → EN", "بارش کی وجہ سے آج کا میچ…", "اس جملے کا انگریزی میں ترجمہ کریں: بارش کی وجہ سے آج کا میچ منسوخ کر دیا گیا ہے۔"),
     ("Urdu Tips", "صحت مند رہنے کے مشورے", "صحت مند رہنے کے لیے پانچ مفید مشورے دیں۔"),
     ("Summarize", "Honeybees & pollination", "Summarize: Honeybees pollinate a large share of crops, yet their numbers are declining due to pesticides and habitat loss."),
+]
+
+# Always-available prompt library in the sidebar (helpful on English-only keyboards)
+PROMPT_LIBRARY = [
+    ("UR QA · پاکستان کا دارالحکومت", "پاکستان کا دارالحکومت کون سا شہر ہے؟ مختصر جواب دیں۔"),
+    ("UR QA · پاکستان کے چار صوبے", "پاکستان کے چار صوبوں کے نام بتائیں اور ہر ایک کی ایک خاصیت لکھیں۔"),
+    ("UR QA · علامہ محمد اقبال", "علامہ محمد اقبال کون تھے اور وہ کس لیے مشہور ہیں؟"),
+    ("UR QA · پانی کا کیمیائی فارمولا", "پانی کا کیمیائی فارمولا کیا ہے اور یہ کن عناصر سے مل کر بنتا ہے؟"),
+    ("UR QA · موسمِ گرما میں احتیاط", "گرمی کے موسم میں لو سے بچنے کے چار آسان طریقے بتائیں۔"),
+    ("UR Tips · صحت مند رہنے کے مشورے", "صحت مند رہنے کے لیے پانچ مفید مشورے دیں۔"),
+    ("UR Tips · وقت کی پابندی", "طلبہ کے لیے وقت کی پابندی کی اہمیت پر ایک مختصر پیراگراف لکھیں۔"),
+    ("UR → EN · بارش اور میچ", "اس جملے کا انگریزی میں ترجمہ کریں: بارش کی وجہ سے آج کا میچ منسوخ کر دیا گیا ہے۔"),
+    ("UR → EN · تعلیم کی اہمیت", "اس جملے کا انگریزی میں ترجمہ کریں: تعلیم ہر انسان کا بنیادی حق ہے اور یہ قوم کی ترقی کی ضمانت ہے۔"),
+    ("UR → EN · صبح کی سیر", "اس جملے کا انگریزی میں ترجمہ کریں: صبح کی سیر صحت کے لیے بہت فائدہ مند ہوتی ہے۔"),
+    ("UR → EN · مہمان نوازی", "اس جملے کا انگریزی میں ترجمہ کریں: پاکستانی ثقافت اپنی مہمان نوازی کے لیے دنیا بھر میں مشہور ہے۔"),
+    ("EN → UR · Library opens at nine", "Translate to Urdu: The library opens at nine o'clock every morning."),
+    ("EN → UR · Hard work & patience", "Translate to Urdu: Success comes from patience, honesty, and consistent hard work."),
+    ("EN → UR · Climate & trees", "Translate to Urdu: Planting more trees helps keep our cities cooler and cleaner."),
+    ("EN → UR · Translate last reply", "Translate your previous answer into Urdu."),
+    ("UR → EN · پچھلا جواب ترجمہ کریں", "اپنے پچھلے جواب کا انگریزی میں ترجمہ کریں۔"),
+    ("UR Summary · انٹرنیٹ کے فوائد", "اس عبارت کا خلاصہ ایک جملے میں لکھیں: انٹرنیٹ نے تعلیم، کاروبار اور رابطے کے طریقوں کو بدل دیا ہے، لیکن اس کا بے جا استعمال وقت کے ضیاع کا سبب بھی بنتا ہے۔"),
+    ("EN QA · Why is the sky blue?", "Explain in three concise sentences why the sky is blue."),
 ]
 
 CLASSIC_CSS = """
@@ -176,14 +198,45 @@ footer { display: none !important; }
   font-weight: 500 !important;
   color: var(--ink) !important;
 }
-#sidebar textarea {
+#sidebar textarea,
+#sidebar input[type="text"],
+#sidebar .wrap-inner,
+#sidebar .secondary-wrap {
   background: var(--surface) !important;
   border: 1px solid var(--border) !important;
   border-radius: 7px !important;
   font-size: 12px !important;
   line-height: 1.5 !important;
   color: var(--ink) !important;
+}
+#sidebar textarea {
   padding: 7px 9px !important;
+}
+#prompt-picker {
+  margin-top: 2px !important;
+}
+#prompt-picker input {
+  font-family: "Inter", "Noto Nastaliq Urdu", Tahoma, sans-serif !important;
+  font-size: 12px !important;
+  color: var(--ink) !important;
+  border: none !important;
+  background: transparent !important;
+  padding: 6px 8px !important;
+}
+#prompt-picker ul.options, ul.options {
+  background: var(--surface) !important;
+  border: 1px solid var(--border-strong) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 6px 18px rgba(26,25,22,0.08) !important;
+}
+#prompt-picker li.item, ul.options li.item {
+  font-family: "Inter", "Noto Nastaliq Urdu", Tahoma, sans-serif !important;
+  font-size: 12px !important;
+  color: var(--ink) !important;
+  padding: 7px 10px !important;
+}
+#prompt-picker li.item:hover, #prompt-picker li.item.selected {
+  background: var(--sand) !important;
 }
 .side-meta {
   font-size: 11px !important;
@@ -306,11 +359,12 @@ button.suggest-btn, .suggest-btn {
   border-radius: 10px !important;
   color: var(--ink) !important;
   font-family: "Inter", "Noto Nastaliq Urdu", Tahoma, sans-serif !important;
-  font-size: 12.5px !important;
+  font-size: 12px !important;
   font-weight: 400 !important;
   text-align: left !important;
-  padding: 10px 13px !important;
-  line-height: 1.45 !important;
+  padding: 6px 11px !important;
+  line-height: 1.35 !important;
+  min-height: 34px !important;
   box-shadow: none !important;
   justify-content: flex-start !important;
   transition: background 140ms ease, border-color 140ms ease !important;
@@ -534,14 +588,25 @@ def build_demo(respond, model_label: str = DEFAULT_MODEL):
                 )
                 clear_btn = gr.Button("+  New conversation", elem_id="new-chat-btn")
 
+                gr.HTML('<div class="side-section-label">Prompt library (Urdu / EN)</div>')
+                prompt_picker = gr.Dropdown(
+                    choices=PROMPT_LIBRARY,
+                    value=None,
+                    label="Insert a sentence at any time",
+                    info="Copies into the message box — press Send or edit first.",
+                    filterable=True,
+                    allow_custom_value=False,
+                    elem_id="prompt-picker",
+                )
+
                 gr.HTML('<div class="side-section-label">Generation</div>')
                 max_tok = gr.Slider(32, 512, 180, step=16, label="Max tokens")
                 temp = gr.Slider(0.0, 1.0, 0.0, step=0.05, label="Temperature")
                 rep_pen = gr.Slider(1.0, 1.3, 1.12, step=0.01, label="Repetition penalty")
                 stop_leaked = gr.Checkbox(
-                    value=True,
-                    label="Stop on leaked EOS (§5.2)",
-                    info="Demo workaround: stops at FilterWhere / EĞİ / 핮 (turn off to inspect raw output).",
+                    value=False,
+                    label="Stop on leaked EOS (§5.2, v1 only)",
+                    info="Legacy v1 workaround (FilterWhere / EĞİ / 핮). Off by default — v2 stops cleanly at <|im_end|>.",
                 )
 
                 gr.HTML('<div class="side-section-label">System prompt</div>')
@@ -550,10 +615,11 @@ def build_demo(respond, model_label: str = DEFAULT_MODEL):
                 gr.HTML(
                     """
                     <div class="side-meta">
-                      <b>Model:</b> 0.5B merged safetensors<br>
-                      <b>Language adherence:</b> 93.3%<br>
+                      <b>Model:</b> 0.5B merged safetensors (v2 EOS-fix)<br>
+                      <b>Language adherence:</b> 99.2% · <b>chrF++:</b> 33.7<br>
                       <b>Links:</b>
-                      <a href="https://huggingface.co/AhmedIbrahim491/qwen2.5-0.5b-urdu-en-chat" target="_blank">Hugging Face</a> ·
+                      <a href="https://huggingface.co/AhmedIbrahim491/qwen2.5-0.5b-urdu-en-chat-v2" target="_blank">HF v2</a> ·
+                      <a href="https://huggingface.co/AhmedIbrahim491/qwen2.5-0.5b-urdu-en-chat" target="_blank">HF v1</a> ·
                       <a href="https://github.com/AhmedIbrahim464503/-urdu-en-qwen2.5-0.5b" target="_blank">GitHub</a>
                     </div>
                     """
@@ -626,7 +692,7 @@ def build_demo(respond, model_label: str = DEFAULT_MODEL):
                 {"role": "user", "content": text},
                 {"role": "assistant", "content": "Thinking…"},
             ]
-            return "", hist, gr.update(visible=False), gr.update(visible=True), gr.update(visible=False), _topbar("Generating first token…")
+            return "", hist, gr.update(visible=True), gr.update(visible=True), gr.update(visible=False), _topbar("Generating first token…")
 
         def on_bot(history, system_prompt, max_new_tokens, temperature, repetition_penalty, stop_leaked_eos):
             if not history or len(history) < 2:
@@ -689,6 +755,13 @@ def build_demo(respond, model_label: str = DEFAULT_MODEL):
                 on_bot, [chatbot, sys_box, max_tok, temp, rep_pen, stop_leaked], [chatbot, stop_btn, send_btn, topbar_metrics], show_progress="hidden"
             )
             click_evts.append(e)
+
+        def on_pick_prompt(selected_prompt):
+            if not selected_prompt:
+                return gr.update()
+            return selected_prompt
+
+        prompt_picker.input(on_pick_prompt, [prompt_picker], [msg], queue=False)
 
         stop_btn.click(on_stop, [], [stop_btn, send_btn, topbar_metrics], cancels=click_evts, queue=False)
         clear_btn.click(on_reset, [], [msg, chatbot, suggest_group, stop_btn, send_btn, topbar_metrics], cancels=click_evts, queue=False)
