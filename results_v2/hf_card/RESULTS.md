@@ -11,6 +11,21 @@ Controlled ablation comparing **v1 (LoRA, frozen `<|im_end|>`)** vs **v2 (LoRA +
 | v2 `sft_v2_direct` | L4 / `bf16` | `60.2m` | `1.2701` | `68.47%` | **True** | **`0.1792`** |
 | v2 `sft_v2_from_cpt_u80` | L4 / `bf16` | `70.1m` | **`1.2423`** | **`68.75%`** | **True** | **`0.1697`** |
 
+## LLM-as-a-Judge Scores (`openai/gemini-2.5-flash`, 60 Bilingual Prompts)
+
+| Model | Overall (1–10) | Correctness | Fluency | Instr. Fol. | Lang. Cons. | QA | Summ. | Trans. | Urdu | English |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `base` | `2.50 [1.83, 3.22]` | `2.03` | `2.25` | `1.70` | `3.28` | `2.80` | `3.70` | `1.00` | `1.20` | `3.80` |
+| `qwen_instruct` | `3.82 [2.93, 4.75]` | `2.35` | `3.55` | `2.43` | `3.95` | `4.80` | **`5.35`** | `1.30` | `1.40` | `6.23` |
+| v2 `sft_v2_direct` | `4.50 [3.62, 5.42]` | `2.67` | `4.05` | `3.27` | **`5.00`** | **`6.15`** | `3.85` | `3.50` | `2.33` | `6.67` |
+| **v2 `sft_v2_from_cpt_u80`** | **`5.10 [4.18, 5.98]`** | **`2.87`** | **`4.23`** | **`3.45`** | `4.93` | **`6.15`** | `4.15` | **`5.00`** | **`2.97`** | **`7.23`** |
+
+| Pairwise (A : B, both orders) | Score_A [95% CI] | W / T / L | Order Cons. | QA | Summ. | Trans. | Urdu | EN |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| `sft_v2_from_cpt_u80 : qwen_instruct` | **`0.562 [0.458, 0.667]`** | **`28 / 11 / 21`** | `0.77` | `0.588` | `0.388` | **`0.713`** | **`0.675`** | `0.450` |
+| `sft_v2_direct : qwen_instruct` | **`0.579 [0.475, 0.679]`** | **`27 / 16 / 17`** | `0.85` | `0.650` | `0.375` | **`0.713`** | **`0.708`** | `0.450` |
+| `sft_v2_from_cpt_u80 : sft_v2_direct` | `0.492 [0.412, 0.575]` | `16 / 27 / 17` | `0.75` | `0.400` | `0.487` | **`0.588`** | **`0.542`** | `0.442` |
+
 ## Generation Metrics (60 Bilingual Prompts, Greedy + `rep_pen=1.1`)
 
 | Model | `hit_max` ↓ | Avg Tok | Words | `lang_adh` ↑ | `foreign` ↓ | `rep4` ↓ | `chrF++` ↑ | Leaks *(FilterWhere/EĞİ/핮)* |

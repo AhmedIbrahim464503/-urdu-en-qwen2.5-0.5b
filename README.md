@@ -68,8 +68,8 @@ Responses are cached in `results/judge/cache_*.jsonl` so re-runs are free and re
 | **Q1 — CPT (`cpt_u80`, 80% UR / 20% EN, 25M tok, Full FT)** | Urdu val NLL **−43.0% [−43.9, −42.1]** · Urdu OOD Belebele NLL **−30.7% [−31.2, −30.3]** · English val NLL **+0.1% [−0.1, +0.3]** |
 | **Vocab-Extension Ablation (`cpt_ext_u80`, +24k A1 merges)** | −46% tokens (13.6M vs 25.0M, 4.13h vs 6.73h); Urdu val BPB **0.797** (−38.3% vs base) |
 | **Q2 v1 — SFT (`sft_from_cpt_u80` vs `sft_direct`, LoRA r64/α128)** | Eval loss **1.262 vs 1.319** · Judge overall **2.45 vs 2.18** · Pairwise **0.534 [0.458, 0.610]** (20W/24T/15L) · chrF++ **15.4 vs 14.2** (`hit_max=60/60` due to frozen `<|im_end|>`) |
-| **Q2 v2 — EOS-Fixed SFT (`modules_to_save=[embed_tokens, lm_head]`)** | `sft_v2_from_cpt_u80`: `hit_max` **3/60** · `lang_adh` **99.2%** · `rep4` **0.039** · **chrF++ 33.7** (translation **41.7** vs Qwen-Instruct **13.6**) · `eval_loss` **1.2423** · `0/0/0` leaks! |
-| **v2 Direct Control (`sft_v2_direct`, no CPT)** | `hit_max` **0/60** · `lang_adh` **100.0%** · `rep4` **0.018** · chrF++ **32.3** (translation **37.6**) · `eval_loss` **1.2701** · `0/0/0` leaks! |
+| **Q2 v2 — EOS-Fixed SFT (`modules_to_save=[embed_tokens, lm_head]`)** | `sft_v2_from_cpt_u80`: **Judge `5.10/10` vs `3.82` Qwen-Instruct** (pairwise **`0.562`, 28W/11T/21L**, trans **`0.713`**, UR **`0.675`**) · `hit_max` **3/60** · `lang_adh` **99.2%** · `rep4` **0.039** · **chrF++ 33.7** (trans **41.7** vs **13.6**) · `eval_loss` **1.2423** · `0/0/0` leaks! |
+| **v2 Direct Control (`sft_v2_direct`, no CPT)** | **Judge `4.50/10` vs `3.82` Qwen-Instruct** (pairwise **`0.579`, 27W/16T/17L**) · `hit_max` **0/60** · `lang_adh` **100.0%** · `rep4` **0.018** · chrF++ **32.3** (trans **37.6**) · `eval_loss` **1.2701** · `0/0/0` leaks! |
 | **Verification** | **`pytest tests -q` → 31/31 passed** · Gradio UI build verified · Judge cache (`results/judge/cache_openai_gemini-2.5-flash.jsonl`) preserved · v2 isolated results in `results_v2/` |
 
 ## Known limitations

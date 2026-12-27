@@ -1,0 +1,124 @@
+﻿pair,id,task,prompt,reference,response_1,response_2,judge_winner(1/2/tie),human_winner(1/2/tie)
+sft_v2_direct:qwen_instruct,translation-ur-09,translation,"اس جملے کا اردو میں ترجمہ کریں:
+
+The weather is very pleasant today, so let us go for a walk.",آج موسم بہت خوشگوار ہے، چلو سیر کے لیے چلتے ہیں۔,آج گرمی بھرپور ہے، تو نہ صرف وہ سفر کرو۔,"The weather is very nice today, so let's go for a walk.",tie,
+sft_v2_from_cpt_u80:sft_v2_direct,translation-ur-04,translation,"اس جملے کا انگریزی میں ترجمہ کریں:
+
+کراچی پاکستان کا سب سے بڑا شہر اور اہم تجارتی مرکز ہے۔",Karachi is the largest city of Pakistan and an important commercial hub.,Kashmir is the largest city of Pakistan and an important commercial center.,Karachi is the largest city of Pakistan and also an important commercial center.,2,
+sft_v2_direct:qwen_instruct,qa-en-05,qa,What is the difference between weather and climate?,Weather is short-term atmospheric conditions; climate is the long-term average pattern.,"The main difference between weather and climate is that while weather refers to the average conditions of an area over time, climate refers to the long-term average conditions of an area. Weather can change rapidly from day to day or even hour to hour, whereas climate is more stable and predictable.","Weather refers to the average weather conditions over a particular area at a given time of year. Climate, on the other hand, refers to the long-term average weather conditions over a particular area.",1,
+sft_v2_from_cpt_u80:qwen_instruct,summarization-ur-09,summarization,"درج ذیل متن کا دو جملوں میں خلاصہ لکھیں:
+
+قائداعظم محمد علی جناح 25 دسمبر 1876 کو کراچی میں پیدا ہوئے۔ انہوں نے انگلستان سے قانون کی تعلیم حاصل کی اور وکیل کے طور پر نام کمایا۔ بعد میں وہ آل انڈیا مسلم لیگ کے رہنما بنے اور مسلمانوں کے لیے ایک علیحدہ وطن کے قیام کی جدوجہد کی۔ ان کی قیادت میں 14 اگست 1947 کو پاکستان وجود میں آیا اور وہ اس کے پہلے گورنر جنرل بنے۔",قائداعظم کراچی میں پیدا ہوئے، وکیل اور مسلم لیگ کے رہنما بنے، اور ان کی قیادت میں 1947 میں پاکستان بنا جس کے وہ پہلے گورنر جنرل تھے۔,پاکستان کے سابق صدر محمد علی جناح کی 30 دسمبر 1876 کو کراچی میں پیدا ہوئے۔ انہوں نے انگلستان سے قانون کی تعلیم حاصل کی اور وکیل کے طور پر نام کمایا۔ بعد میں وہ آل انڈیا مسلم لیگ کے رہنماؤں میں شامل ہوئے اور مسلمانوں کے لیے ایک علیحدہ وطن کے قیام کی جدوجہد کی۔,"Here is the Urdu text translated into English:
+
+""Muhammad Ali Jinnah was born on December 25, 1876, in England. He became a lawyer there after winning an English law degree. After that, he founded the Muslim League and led the Muslim community in India against British rule.""
+
+This translation maintains the meaning of the original text while using appropriate English vocabulary and grammar.",1,
+sft_v2_from_cpt_u80:sft_v2_direct,translation-en-09,translation,"Translate the following sentence into Urdu:
+
+Technology has changed the way we communicate with each other.",ٹیکنالوجی نے ہمارے ایک دوسرے سے رابطہ کرنے کا طریقہ بدل دیا ہے۔,ٹیکنالوجی نے ہمارے ساتھ کاموں میں بدل دیا۔,ٹیکنالوجی نے ہمارے دوست کے ساتھ بات چیت کرنے کا طریقہ مختلف بنایا۔,2,
+sft_v2_direct:qwen_instruct,summarization-en-06,summarization,"Write a short summary of this text:
+
+Urban gardening lets city residents grow vegetables and herbs on balconies, rooftops and in community plots. It provides fresh food, makes neighbourhoods greener and can reduce summer heat. Community gardens also bring neighbours together. The main challenges are limited space, polluted soil in some areas and the time needed to look after the plants.","Urban gardening gives city dwellers fresh food and greener, friendlier neighbourhoods, despite limited space and soil problems.",A new urban garden is being set up in the capital of the Isle of Man.,"Urban gardening is an activity where people grow vegetables and herbs on balconies, rooftops, or in community plots. This helps make neighborhoods more green and reduces summer heat. However, it requires limited space, dirty soil in some areas, and time to take care of the plants.",2,
+sft_v2_from_cpt_u80:sft_v2_direct,translation-ur-07,translation,"اس جملے کا اردو میں ترجمہ کریں:
+
+Please send me the report by Friday evening.",براہِ کرم رپورٹ جمعے کی شام تک مجھے بھیج دیں۔,محترمہ، آپ کو فوری طور پر رپورٹ شروع کرنے کی ضرورت ہے۔,"محترم پورٹیبل،
+آپ کو ہماری سائنسدانانہ کام کے لئے فوری رسائی دینے کی ضرورت ہے۔
+آپ کا شکریہ۔
+[آپ کا نام]",tie,
+sft_v2_from_cpt_u80:sft_v2_direct,summarization-ur-01,summarization,"درج ذیل متن کا دو جملوں میں خلاصہ لکھیں:
+
+پاکستان میں حالیہ برسوں کے دوران شدید بارشوں اور سیلاب نے لاکھوں لوگوں کو متاثر کیا ہے۔ ماہرین کے مطابق موسمیاتی تبدیلی کی وجہ سے مون سون کی بارشیں پہلے سے زیادہ شدید ہو گئی ہیں اور گلیشیئر تیزی سے پگھل رہے ہیں۔ سیلاب کے باعث کھڑی فصلیں تباہ ہوئیں، ہزاروں مکانات بہہ گئے اور بہت سے خاندان بے گھر ہو گئے۔ حکومت اور فلاحی اداروں نے امدادی کارروائیاں شروع کیں، لیکن ماہرین کا کہنا ہے کہ مستقبل میں ایسے نقصانات سے بچنے کے لیے بہتر منصوبہ بندی اور نکاسیٔ آب کے نظام کی ضرورت ہے۔",موسمیاتی تبدیلی سے پاکستان میں شدید سیلاب آئے جن سے بڑی تباہی ہوئی، اور ماہرین بہتر منصوبہ بندی اور نکاسیٔ آب پر زور دیتے ہیں۔,پاکستان میں بارشیں اور سیلاب کے باعث ہزاروں لوگوں کو متاثر کیا گیا ہے۔ ماہرین کے مطابق ہفتے کے آخر میں ہمارے پاس بارشیں ہوتی ہیں اور گلیشیئر تیزی سے پگھلنے کا شکار ہے۔,پاکستان میں بارشیں پہلے سے زیادہ شدید ہو گئیں اور گلیشیئر تیزی سے پگھلنے والی ہوئی ہیں۔ ماہرین کے مطابق موسمیاتی تبدیلی کی وجہ سے مون سون کی بارشیں پہلے سے زیادہ شدید ہو گئی ہیں اور گلیشیئر تیزی سے پگھل رہے ہیں۔,tie,
+sft_v2_from_cpt_u80:qwen_instruct,summarization-en-03,summarization,"Summarize the following passage in two sentences:
+
+Around 1440, Johannes Gutenberg introduced a movable-type printing press in Europe. Books, once copied slowly by hand, could now be produced quickly and cheaply. Literacy spread, ideas travelled faster, and the press played a major role in the Renaissance and the Reformation. Historians often call it one of the most important inventions of the second millennium.","Gutenberg's printing press made books cheap and spread literacy and ideas, driving the Renaissance and Reformation.","Johannes Gutenberg's movable-type printing press revolutionized book production around 1440, allowing for rapid and affordable copying of books, which significantly contributed to literacy and the spread of ideas during the Renaissance and Reformation periods.",The invention of the movable type printing press in Europe in around 1440 made books more affordable and easy to produce. It also helped spread literacy and ideas across the world.,1,
+sft_v2_direct:qwen_instruct,translation-en-04,translation,"Translate the following sentence into English:
+
+انٹرنیٹ نے دنیا بھر کے لوگوں کو ایک دوسرے کے قریب کر دیا ہے۔",The internet has brought people around the world closer to each other.,The internet has brought people together from all over the world.,Arun was among those who were present at the meeting held in India.,1,
+sft_v2_from_cpt_u80:qwen_instruct,qa-en-02,qa,Explain photosynthesis in two or three sentences.,"Plants use sunlight, water and carbon dioxide to make glucose and release oxygen.","Photosynthesis is the process by which plants, algae, and some bacteria convert light energy from the sun into chemical energy stored in glucose. It occurs in the chloroplasts of plant cells, where pigments absorb light energy and use it to convert water (H2O) and carbon dioxide (CO2) into oxygen (O2) and glucose (C6H12O6). The process is an endothermic reaction, meaning that it releases heat energy. Photosynthesis plays a crucial role in the growth and survival of all living organisms, including humans.","Photosynthesis is a process by which plants convert light energy into chemical energy stored in glucose molecules. This process occurs primarily in the chloroplasts of plant cells, where chlorophyll absorbs sunlight and uses it to split water molecules (H2O) into oxygen gas (O2) and hydrogen ions (H+). The oxygen is released into the atmosphere, while the hydrogen ions form glucose molecules through a series of chemical reactions. This process not only provides energy for the plant but also helps in producing oxygen, which is essential for life on Earth.",2,
+sft_v2_direct:qwen_instruct,summarization-ur-08,summarization,"اس عبارت کا مختصر خلاصہ بیان کریں:
+
+کراچی میں ٹریفک کا مسئلہ دن بدن سنگین ہوتا جا رہا ہے۔ شہر کی آبادی بہت تیزی سے بڑھی ہے مگر سڑکوں اور پبلک ٹرانسپورٹ کا نظام اس رفتار سے بہتر نہیں ہو سکا۔ نتیجتاً لوگ گھنٹوں ٹریفک میں پھنسے رہتے ہیں جس سے وقت اور ایندھن ضائع ہوتا ہے اور فضائی آلودگی بھی بڑھتی ہے۔ ماہرین کا خیال ہے کہ جدید بس سروس اور سرکلر ریلوے جیسے منصوبے اس مسئلے کو کم کر سکتے ہیں۔",آبادی بڑھنے اور ناکافی ٹرانسپورٹ سے کراچی میں ٹریفک کا مسئلہ بڑھ گیا ہے، جسے بس سروس اور سرکلر ریلوے سے کم کیا جا سکتا ہے۔,"ایہ مسائلیں ہے کہ:
+
+1. کراچی میں ٹریفک کا مسئلہ دن بدن سنگین ہوتا جا رہا ہے۔
+
+2. شہر کی آبادی بہت تیزی سے بڑھی ہے مگر سڑکوں اور پبلک ٹرانسپورٹ کا نظام اس رفتار سے بہتر نہیں ہو سکا۔
+
+3. نتیجتاً لوگ گھنٹوں ٹریفک میں پھنسے رہتے ہیں جس سے وقت اور ایندھن ضائع ہوتا ہے اور فضائی آلودگی بھی بڑھتی ہے۔
+
+4. ماہرین کا خیال ہے کہ جدید بس سروس اور سرکلر ریلوے جیسے منصوبے اس مسئلے کو کم کر سکتے ہیں۔
+
+ہر ہم مسائلیں ہے کہ ہر ہم مسائلیں ہے کہ ہر ہم مسائلیں ہے کہ ہر ہم مسائلیں ہے کہ ہر ہم مسائلیں ہے کہ ہر ہم مسائلیں ہے کہ ہر ہم مسائلیں ہے کہ ہر ہم مسائلیں ہے کہ ہر ہم مسائلیں",کراچی میں ٹریفک کی بڑی مقدار میں پھنس جاتی ہے، جس سے زندگی کے لئے وقت اور ایندھن کا اضافہ ہوتا ہے۔,2,
+sft_v2_direct:qwen_instruct,translation-en-10,translation,"Translate the following sentence into Urdu:
+
+I would like to book a table for four people at eight o'clock.",میں آٹھ بجے چار افراد کے لیے ایک میز بک کروانا چاہتا ہوں۔,کہا سے چاروں کی 4 رومانس کی 8 میلیون تھا۔,میں اپنے چار پروازوں کے لئے ایک ساتھ کھانا دینا چاہتا ہوں۔,tie,
+sft_v2_from_cpt_u80:sft_v2_direct,summarization-en-10,summarization,"Write a short summary of this text:
+
+The internet began in the 1960s as a research network connecting a few American universities. In 1989 Tim Berners-Lee invented the World Wide Web, which made it easy to publish and browse pages. Within two decades, billions of people were online, and the internet had transformed shopping, communication, entertainment and education. Today it is considered essential infrastructure in most countries.","The internet grew from a 1960s research network, and the web in 1989 made it accessible, transforming daily life for billions.",The internet has been around since the 1960s but its first commercial use was in 1989.,The internet has been around since the 1960s but its importance to modern society has grown exponentially over the years.,2,
+sft_v2_direct:qwen_instruct,qa-en-03,qa,Who wrote the play Romeo and Juliet?,William Shakespeare,Romeo and Juliet was written by William Shakespeare.,Romeo and Juliet was written by William Shakespeare.,tie,
+sft_v2_from_cpt_u80:sft_v2_direct,summarization-en-02,summarization,"Write a short summary of this text:
+
+Coral reefs cover less than one percent of the ocean floor but support about a quarter of all marine species. Rising sea temperatures cause corals to expel the algae that give them colour and food, a process called bleaching. Pollution and overfishing add further stress. Scientists warn that without cuts in greenhouse gas emissions, most reefs could be lost within decades.","Coral reefs shelter a quarter of marine life but are threatened by warming seas, pollution and overfishing.","The world's coral reefs are under threat from climate change, pollution and overfishing, according to new research.","The world's coral reefs are under threat from climate change, pollution and over-fishing, according to a new report.",tie,
+sft_v2_from_cpt_u80:qwen_instruct,translation-en-08,translation,"Translate the following sentence into Urdu:
+
+Farmers in this region mainly grow wheat and cotton.",اس علاقے کے کسان بنیادی طور پر گندم اور کپاس اگاتے ہیں۔,ریاست میں اس دوران کے فلاحیوں نے زمین پر گرمیوں میں خوراک اور سبزیاں بنا لیا۔,کیٹرین ہم اور اسے مجموعہ کوچھا ونکات کی تجارت کر میں نہیں گئی۔,tie,
+sft_v2_from_cpt_u80:qwen_instruct,translation-en-05,translation,"Translate the following sentence into English:
+
+کل میں اپنے دوستوں کے ساتھ لاہور جا رہا ہوں۔",Tomorrow I am going to Lahore with my friends.,All of you have been invited to Pakistan.,I will go to Lahore with my friends tomorrow.,2,
+sft_v2_from_cpt_u80:qwen_instruct,qa-en-05,qa,What is the difference between weather and climate?,Weather is short-term atmospheric conditions; climate is the long-term average pattern.,"Weather refers to the average weather conditions over a particular time period, such as a month or a year. It is often considered the most important factor in determining how people feel about their surroundings. Climate, on the other hand, refers to the long-term average weather conditions over an area, including factors like temperature, precipitation, and humidity.
+
+In summary, weather refers to the average weather conditions over a specific time period, while climate refers to the long-term average weather conditions over an area. Both weather and climate are important because they affect our daily lives, including our health, safety, and well-being.","The main difference between weather and climate is that while weather refers to the average conditions of an area over time, climate refers to the long-term average conditions of an area. Weather can change rapidly from day to day or even hour to hour, whereas climate is more stable and predictable.",2,
+sft_v2_from_cpt_u80:sft_v2_direct,summarization-ur-09,summarization,"درج ذیل متن کا دو جملوں میں خلاصہ لکھیں:
+
+قائداعظم محمد علی جناح 25 دسمبر 1876 کو کراچی میں پیدا ہوئے۔ انہوں نے انگلستان سے قانون کی تعلیم حاصل کی اور وکیل کے طور پر نام کمایا۔ بعد میں وہ آل انڈیا مسلم لیگ کے رہنما بنے اور مسلمانوں کے لیے ایک علیحدہ وطن کے قیام کی جدوجہد کی۔ ان کی قیادت میں 14 اگست 1947 کو پاکستان وجود میں آیا اور وہ اس کے پہلے گورنر جنرل بنے۔",قائداعظم کراچی میں پیدا ہوئے، وکیل اور مسلم لیگ کے رہنما بنے، اور ان کی قیادت میں 1947 میں پاکستان بنا جس کے وہ پہلے گورنر جنرل تھے۔,پاکستان کے سابق صدر محمد علی جناح کی 30 دسمبر 1876 کو کراچی میں پیدا ہوئے۔ انہوں نے انگلستان سے قانون کی تعلیم حاصل کی اور وکیل کے طور پر نام کمایا۔ بعد میں وہ آل انڈیا مسلم لیگ کے رہنماؤں میں شامل ہوئے اور مسلمانوں کے لیے ایک علیحدہ وطن کے قیام کی جدوجہد کی۔,پاکستان کے قائدین کے بارے میں ایک معلوماتی تحقیق کی گئی ہے جس میں ایک قائدین کے بارے میں ایک جملہ ہے۔,1,
+sft_v2_from_cpt_u80:qwen_instruct,summarization-ur-08,summarization,"اس عبارت کا مختصر خلاصہ بیان کریں:
+
+کراچی میں ٹریفک کا مسئلہ دن بدن سنگین ہوتا جا رہا ہے۔ شہر کی آبادی بہت تیزی سے بڑھی ہے مگر سڑکوں اور پبلک ٹرانسپورٹ کا نظام اس رفتار سے بہتر نہیں ہو سکا۔ نتیجتاً لوگ گھنٹوں ٹریفک میں پھنسے رہتے ہیں جس سے وقت اور ایندھن ضائع ہوتا ہے اور فضائی آلودگی بھی بڑھتی ہے۔ ماہرین کا خیال ہے کہ جدید بس سروس اور سرکلر ریلوے جیسے منصوبے اس مسئلے کو کم کر سکتے ہیں۔",آبادی بڑھنے اور ناکافی ٹرانسپورٹ سے کراچی میں ٹریفک کا مسئلہ بڑھ گیا ہے، جسے بس سروس اور سرکلر ریلوے سے کم کیا جا سکتا ہے۔,کراچی میں ٹریفک کا مسئلہ سنگین ہوتا ہے اور لوگ گھنٹوں ٹریفک میں پھنسے رہتے ہیں۔,"ایہ مسائلیں ہے کہ:
+
+1. کراچی میں ٹریفک کا مسئلہ دن بدن سنگین ہوتا جا رہا ہے۔
+
+2. شہر کی آبادی بہت تیزی سے بڑھی ہے مگر سڑکوں اور پبلک ٹرانسپورٹ کا نظام اس رفتار سے بہتر نہیں ہو سکا۔
+
+3. نتیجتاً لوگ گھنٹوں ٹریفک میں پھنسے رہتے ہیں جس سے وقت اور ایندھن ضائع ہوتا ہے اور فضائی آلودگی بھی بڑھتی ہے۔
+
+4. ماہرین کا خیال ہے کہ جدید بس سروس اور سرکلر ریلوے جیسے منصوبے اس مسئلے کو کم کر سکتے ہیں۔
+
+ہر ہم مسائلیں ہے کہ ہر ہم مسائلیں ہے کہ ہر ہم مسائلیں ہے کہ ہر ہم مسائلیں ہے کہ ہر ہم مسائلیں ہے کہ ہر ہم مسائلیں ہے کہ ہر ہم مسائلیں ہے کہ ہر ہم مسائلیں ہے کہ ہر ہم مسائلیں",1,
+sft_v2_from_cpt_u80:qwen_instruct,summarization-ur-07,summarization,"درج ذیل متن کا دو جملوں میں خلاصہ لکھیں:
+
+موبائل فون آج کی زندگی کا لازمی حصہ بن چکا ہے۔ اس کے ذریعے ہم دور بیٹھے لوگوں سے بات کر سکتے ہیں، معلومات حاصل کر سکتے ہیں اور آن لائن خریداری بھی کر سکتے ہیں۔ تاہم اس کے حد سے زیادہ استعمال کے نقصانات بھی ہیں۔ ماہرین کے مطابق زیادہ دیر اسکرین دیکھنے سے آنکھوں کی تکلیف، نیند کی کمی اور توجہ میں کمی جیسے مسائل پیدا ہوتے ہیں، خاص طور پر بچوں اور نوجوانوں میں۔",موبائل فون بہت مفید ہے مگر اس کا حد سے زیادہ استعمال آنکھوں، نیند اور توجہ کے مسائل پیدا کرتا ہے۔,ایک رپورٹ کے مطابق امریکی موبائل فونز کی تعداد 2017 میں 350 ملین تک پہنچ گئی ہے۔ اس کے علاوہ اس کے بڑے پیمانے پر استعمال شدہ ڈیزائن کے ساتھ بھی اضافہ ہوا ہے۔,"Here is the revised version of your text with two new paragraphs added:
+
+1. **موبائل فون آج کی زندگی کا لازمی حصہ بن چکا ہے۔** اس کے ذریعے ہم دور بیٹھے لوگوں سے بات کر سکتے ہیں، معلومات حاصل کر سکتے ہیں اور آن لائن خریداری بھی کر سکتے ہیں۔ تاہم اس کے حد سے زیادہ استعمال کے نقصانات بھی ہیں۔ ماہرین کے مطابق زیادہ دیر اسکرین دیکھنے سے آنکھوں کی تکلیف، نیند کی کمی اور توجہ میں کمی جیسے مسائل پیدا ہوتے ہیں، خاص طور پر بچوں اور نوجوانوں میں۔
+
+2. **ماہرین کے مطابق زیادہ دیر اسکرین دیکھنے سے آنکھوں کی تکلیف، نیند کی کمی اور توجہ میں کمی جیسے مسائل پیدا ہوتے ہیں، خاص طور پر بچوں اور نوجوانوں میں۔**
+
+These two paragraphs provide additional context about the book ""Fon Aimee"" by MoBils, including its publication date, content, and themes related to the author's life and",1,
+sft_v2_from_cpt_u80:sft_v2_direct,summarization-ur-10,summarization,"اس عبارت کا مختصر خلاصہ بیان کریں:
+
+پاکستان کو آنے والے برسوں میں پانی کی شدید قلت کا سامنا ہو سکتا ہے۔ آبادی میں تیزی سے اضافہ، زراعت میں پانی کا بے جا استعمال اور ذخیرہ کرنے کی محدود صلاحیت اس مسئلے کی بڑی وجوہات ہیں۔ ماہرین تجویز کرتے ہیں کہ نئے ڈیم بنائے جائیں، بارش کا پانی محفوظ کیا جائے اور کسانوں کو جدید طریقۂ آبپاشی اپنانے کی ترغیب دی جائے۔",آبادی، پانی کے بے جا استعمال اور محدود ذخیرے سے پانی کی قلت کا خطرہ ہے، جس کے حل کے لیے ڈیم، بارانی پانی کا ذخیرہ اور جدید آبپاشی تجویز کی جاتی ہے۔,پاکستان کے وزیراعظم اور سابق وزیراعظم محمد علی جناح کے درمیان ایک مشترکہ انتخابات کے دوران پاکستان کے وزیراعظم اور سابق وزیراعظم محمد علی جناح کے درمیان ایک اعلی معیار کے انتخابات کے دوران پاکستان کے وزیراعظم اور سابق وزیراعظم محمد علی جناح کے درمیان ایک اعلی معیار کے انتخابات کے دوران پاکستان کے وزیراعظم اور سابق وزیراعظم محمد علی جناح کے درمیان ایک اعلی معیار کے انتخابات کے دوران پاکستان کے وزیراعظم اور سابق وزیراعظم محمد علی جناح کے درمیان ایک اعلی معیار کے انتخابات کے دوران پاکستان کے وزیراعظم اور سابق وزیراعظم محمد علی جناح کے درمیان ایک اعلی معیار کے انتخابات کے دوران پاکستان کے وزیراعظم اور سابق وزیراعظم محمد علی جناح کے درمیان ایک اعلی معیار کے انتخابات کے دوران پاکستان کے وزیراعظم اور سابق وزیراعظم محمد علی جناح کے درمیان ایک اعلی معیار کے انتخابات کے دوران پاکستان,پاکستان کے وزارت ممالک کے مطابق اس وقت بھی پانی کی شدت میں اضافہ ہو رہا ہے۔,2,
+sft_v2_from_cpt_u80:sft_v2_direct,summarization-ur-03,summarization,"درج ذیل متن کا دو جملوں میں خلاصہ لکھیں:
+
+کرکٹ پاکستان میں سب سے مقبول کھیل ہے۔ گلی محلوں سے لے کر بڑے اسٹیڈیمز تک ہر جگہ بچے اور نوجوان یہ کھیل کھیلتے نظر آتے ہیں۔ پاکستان نے سنہ 1992 میں ون ڈے کرکٹ کا عالمی کپ جیتا تھا جو آج بھی قوم کے لیے فخر کا باعث ہے۔ حالیہ برسوں میں پاکستان سپر لیگ نے نئے کھلاڑیوں کو اپنی صلاحیتیں دکھانے کا موقع دیا ہے اور اس سے ملک میں کرکٹ کا شوق مزید بڑھ گیا ہے۔",کرکٹ پاکستان کا مقبول ترین کھیل ہے، جس کی مقبولیت میں 1992 کا عالمی کپ اور پاکستان سپر لیگ نمایاں ہیں۔,پاکستان کے کرکٹ کے دوران گلی محلوں سے لے کر بڑے اسٹیڈیمز تک ہر جگہ بچے اور نوجوان کھیل کھیلتے نظر آتے ہیں۔,پاکستان کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ,1,
+sft_v2_from_cpt_u80:sft_v2_direct,summarization-en-03,summarization,"Summarize the following passage in two sentences:
+
+Around 1440, Johannes Gutenberg introduced a movable-type printing press in Europe. Books, once copied slowly by hand, could now be produced quickly and cheaply. Literacy spread, ideas travelled faster, and the press played a major role in the Renaissance and the Reformation. Historians often call it one of the most important inventions of the second millennium.","Gutenberg's printing press made books cheap and spread literacy and ideas, driving the Renaissance and Reformation.",The invention of the movable type printing press in Europe in around 1440 made books more affordable and easy to produce. It also helped spread literacy and ideas across the world.,The invention of the movable type printing press in Europe in around 1440 was a crucial event that led to the rapid spread of literacy and the development of the Renaissance and the Reformation.,2,
+sft_v2_from_cpt_u80:sft_v2_direct,translation-en-03,translation,"Translate the following sentence into English:
+
+اگر تم محنت کرو گے تو امتحان میں ضرور کامیاب ہو جاؤ گے۔","If you work hard, you will surely pass the exam.","If you work hard, you will succeed in the exam.","If you work hard, you will pass the exam.",tie,
+sft_v2_direct:qwen_instruct,translation-ur-01,translation,"اس جملے کا انگریزی میں ترجمہ کریں:
+
+بارش کی وجہ سے آج کا میچ منسوخ کر دیا گیا ہے۔",Today's match has been cancelled because of the rain.,The snowfall has caused the price of milk to rise.,"Here is the translation of the given Urdu text into English:
+
+""An old man has made a mistake by choosing the wrong path.""",tie,
+sft_v2_from_cpt_u80:qwen_instruct,summarization-ur-03,summarization,"درج ذیل متن کا دو جملوں میں خلاصہ لکھیں:
+
+کرکٹ پاکستان میں سب سے مقبول کھیل ہے۔ گلی محلوں سے لے کر بڑے اسٹیڈیمز تک ہر جگہ بچے اور نوجوان یہ کھیل کھیلتے نظر آتے ہیں۔ پاکستان نے سنہ 1992 میں ون ڈے کرکٹ کا عالمی کپ جیتا تھا جو آج بھی قوم کے لیے فخر کا باعث ہے۔ حالیہ برسوں میں پاکستان سپر لیگ نے نئے کھلاڑیوں کو اپنی صلاحیتیں دکھانے کا موقع دیا ہے اور اس سے ملک میں کرکٹ کا شوق مزید بڑھ گیا ہے۔",کرکٹ پاکستان کا مقبول ترین کھیل ہے، جس کی مقبولیت میں 1992 کا عالمی کپ اور پاکستان سپر لیگ نمایاں ہیں۔,"Here is the revised version of your text with two new paragraphs added:
+
+کرکٹ پاکستان میں سب سے مقبول کھیل ہے۔ گلی محلوں سے لے کر بڑے اسٹیڈیمز تک ہر جگہ بچے اور نوجوان یہ کھیل کھیلتے نظر آتے ہیں۔
+
+پاکستان نے سنہ 1992 میں ون ڈے کا عالمی کپ جیتا تھا جو آج بھی قوم کے لیے فخر کا باعث ہے۔ حالیہ برسوں میں پاکستان سپر لیگ نے نئے کھلاڑیوں کو اپنی صلاحیتیں دکھانے کا موقع دیا ہے اور اس سے ملک میں کرکٹ کا شوق مزید بڑھ گیا ہے۔",پاکستان کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ کرکٹ,tie,
+sft_v2_from_cpt_u80:qwen_instruct,summarization-en-05,summarization,"Summarize the following passage in two sentences:
+
+Electric cars are growing in popularity because they produce no tailpipe emissions and are cheaper to run than petrol vehicles. Battery prices have fallen, and more charging stations are being built. Still, buyers worry about the high upfront cost, limited range on long trips and the time it takes to charge. Manufacturers are working on faster charging and cheaper batteries to address these concerns.","Electric cars are clean and cheap to run, but cost, range and charging time still worry buyers; manufacturers are improving batteries.","Electric cars are gaining popularity due to their zero-emission nature, lower costs compared to traditional gasoline-powered vehicles, and increasing availability of fast charging infrastructure. However, buyers still face challenges with initial investment, limited range during longer journeys, and slow charging times. Manufacturers are addressing these issues through advancements in battery technology and faster charging solutions.","The rise of electric cars is making them popular with buyers who want to reduce their carbon footprint. These vehicles don't produce tailpipe emissions and are cheaper to run than petrol vehicles. However, they need to be charged more often and take longer to recharge. The manufacturers are working on faster charging and cheaper batteries to make electric cars more affordable.",1,
+sft_v2_direct:qwen_instruct,translation-en-06,translation,"Translate the following sentence into Urdu:
+
+The students are preparing for their final examinations.",طلبہ اپنے سالانہ امتحانات کی تیاری کر رہے ہیں۔,کالج میں کامیابی پر تعلقات رہے ہیں۔,کسی اور گروه‌ها می‌توانند پایانامدها را بررسی کنند.,tie,

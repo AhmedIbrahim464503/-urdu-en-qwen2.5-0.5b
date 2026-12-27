@@ -57,6 +57,14 @@ PROMPT_LIBRARY = [
     ("EN → UR · Translate last reply", "Translate your previous answer into Urdu."),
     ("UR → EN · پچھلا جواب ترجمہ کریں", "اپنے پچھلے جواب کا انگریزی میں ترجمہ کریں۔"),
     ("UR Summary · انٹرنیٹ کے فوائد", "اس عبارت کا خلاصہ ایک جملے میں لکھیں: انٹرنیٹ نے تعلیم، کاروبار اور رابطے کے طریقوں کو بدل دیا ہے، لیکن اس کا بے جا استعمال وقت کے ضیاع کا سبب بھی بنتا ہے۔"),
+    ("UR Summary · کراچی ٹریفک کا مسئلہ", "اس عبارت کا مختصر خلاصہ بیان کریں:\n\nکراچی میں ٹریفک کا مسئلہ دن بدن سنگین ہوتا جا رہا ہے۔ شہر کی آبادی بہت تیزی سے بڑھی ہے مگر سڑکوں اور پبلک ٹرانسپورٹ کا نظام اس رفتار سے بہتر نہیں ہو سکا۔ نتیجتاً لوگ گھنٹوں ٹریفک میں پھنسے رہتے ہیں جس سے وقت اور ایندھن ضائع ہوتا ہے اور فضائی آلودگی بھی بڑھتی ہے۔ ماہرین کا خیال ہے کہ جدید بس سروس اور سرکلر ریلوے جیسے منصوبے اس مسئلے کو کم کر سکتے ہیں۔"),
+    ("UR Summary · متوازن غذا اور صحت", "درج ذیل متن کا دو جملوں میں خلاصہ لکھیں:\n\nصحت مند رہنے کے لیے متوازن غذا بہت ضروری ہے۔ ہمیں روزانہ پھل، سبزیاں، دالیں اور اناج کھانے چاہییں اور تلی ہوئی اور میٹھی چیزوں کا استعمال کم کرنا چاہیے۔ ڈاکٹروں کے مطابق روزانہ کم از کم آٹھ گلاس پانی پینا اور تیس منٹ ورزش کرنا بھی صحت کے لیے مفید ہے۔ غیر متوازن غذا سے موٹاپا، ذیابیطس اور دل کی بیماریاں لاحق ہو سکتی ہیں۔"),
+    ("EN Summary · Honeybees & pollination", "Summarize the following passage in two sentences:\n\nHoneybees pollinate a large share of the fruits, vegetables and nuts that people eat. In recent years beekeepers have reported sharp declines in bee colonies, blamed on pesticides, loss of habitat, parasites and disease. Without bees, crop yields would fall and food prices would rise. Planting flowers and limiting pesticide use can help protect these insects."),
+    ("EN Summary · Gutenberg printing press", "Summarize the following passage in two sentences:\n\nAround 1440, Johannes Gutenberg introduced a movable-type printing press in Europe. Books, once copied slowly by hand, could now be produced quickly and cheaply. Literacy spread, ideas travelled faster, and the press played a major role in the Renaissance and the Reformation. Historians often call it one of the most important inventions of the second millennium."),
+    ("EN Summary · Coral reefs & climate", "Write a short summary of this text:\n\nCoral reefs cover less than one percent of the ocean floor but support about a quarter of all marine species. Rising sea temperatures cause corals to expel the algae that give them colour and food, a process called bleaching. Pollution and overfishing add further stress. Scientists warn that without cuts in greenhouse gas emissions, most reefs could be lost within decades."),
+    ("EN Summary · Electric cars", "Summarize the following passage in two sentences:\n\nElectric cars are growing in popularity because they produce no tailpipe emissions and are cheaper to run than petrol vehicles. Battery prices have fallen, and more charging stations are being built. Still, buyers worry about the high upfront cost, limited range on long trips and the time it takes to charge. Manufacturers are working on faster charging and cheaper batteries to address these concerns."),
+    ("EN Summary · Remote & hybrid work", "Summarize the following passage in two sentences:\n\nRemote work has become common since the pandemic. Employees save commuting time and often report better work-life balance, while companies can hire talent from anywhere. However, some workers feel isolated and find it harder to separate work from home life. Many firms now use a hybrid model in which staff spend a few days in the office and the rest at home."),
+    ("EN Summary · Marathon training", "Summarize the following passage in two sentences:\n\nTraining for a marathon usually takes about four months. Runners build up their weekly distance gradually, adding one long run each week, and include rest days so the body can recover. Good shoes, enough sleep and a balanced diet matter as much as the miles. Beginners are advised to avoid increasing their distance by more than ten percent per week to prevent injuries."),
     ("EN QA · Why is the sky blue?", "Explain in three concise sentences why the sky is blue."),
 ]
 
@@ -104,21 +112,25 @@ html, body, gradio-app, .gradio-container, .main, .wrap, .contain {
 
 footer { display: none !important; }
 
-/* Root two-pane layout */
+/* Root two-pane layout — pinned strictly to viewport height (no page scrolling!) */
 #app-shell {
   gap: 0 !important;
-  min-height: 100vh !important;
+  height: 100vh !important;
+  max-height: 100vh !important;
+  overflow: hidden !important;
   align-items: stretch !important;
 }
 
-/* Left Sidebar */
+/* Left Sidebar (independently scrollable if needed) */
 #sidebar {
   background: var(--sidebar) !important;
   border-right: 1px solid var(--border) !important;
-  padding: 20px 18px !important;
-  min-width: 268px !important;
-  max-width: 288px !important;
-  gap: 12px !important;
+  padding: 14px 16px !important;
+  min-width: 262px !important;
+  max-width: 282px !important;
+  height: 100vh !important;
+  overflow-y: auto !important;
+  gap: 8px !important;
 }
 #sidebar .block, #sidebar .form {
   background: transparent !important;
@@ -253,14 +265,16 @@ footer { display: none !important; }
   text-underline-offset: 2px;
 }
 
-/* Right Main Chat Column */
+/* Right Main Chat Column (pinned to 100vh — composer stays at bottom always!) */
 #main-pane {
   background: var(--bg) !important;
-  padding: 0 28px 18px 28px !important;
+  padding: 0 24px 10px 24px !important;
   display: flex !important;
   flex-direction: column !important;
-  min-height: 100vh !important;
-  gap: 8px !important;
+  height: 100vh !important;
+  max-height: 100vh !important;
+  overflow: hidden !important;
+  gap: 6px !important;
 }
 #main-inner {
   max-width: 760px !important;
@@ -269,13 +283,17 @@ footer { display: none !important; }
   display: flex !important;
   flex-direction: column !important;
   flex: 1 1 auto !important;
-  gap: 8px !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  gap: 6px !important;
 }
 .topbar {
+  flex: 0 0 auto !important;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 14px 2px 10px 2px;
+  padding: 10px 2px 8px 2px;
   border-bottom: 1px solid var(--border);
 }
 .topbar-title {
@@ -295,12 +313,16 @@ footer { display: none !important; }
   color: var(--muted);
 }
 
-/* Chat viewport (spacious, clean, NO jarring overlay) */
+/* Chat viewport (scrolls internally inside remaining height — NO pushing composer off-screen!) */
 #chat-window {
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
-  flex: 1 1 auto !important;
+  height: auto !important;
+  max-height: none !important;
+  flex: 1 1 0 !important;
+  min-height: 140px !important;
+  overflow-y: auto !important;
 }
 #chat-window > .wrapper, #chat-window .bubble-wrap {
   background: transparent !important;
@@ -345,26 +367,29 @@ footer { display: none !important; }
   opacity: 1 !important;
 }
 
-/* Starter Suggestion Grid */
+/* Starter Suggestion Grid (compact & pinned above composer) */
+#suggest-group {
+  flex: 0 0 auto !important;
+}
 #suggest-group, #suggest-group > div, #suggest-group .form, #suggest-group .styler {
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
   padding: 0 !important;
-  gap: 8px !important;
+  gap: 5px !important;
 }
 button.suggest-btn, .suggest-btn {
   background: var(--surface) !important;
   border: 1px solid var(--border) !important;
-  border-radius: 10px !important;
+  border-radius: 8px !important;
   color: var(--ink) !important;
   font-family: "Inter", "Noto Nastaliq Urdu", Tahoma, sans-serif !important;
-  font-size: 12px !important;
+  font-size: 11.5px !important;
   font-weight: 400 !important;
   text-align: left !important;
-  padding: 6px 11px !important;
-  line-height: 1.35 !important;
-  min-height: 34px !important;
+  padding: 4px 10px !important;
+  line-height: 1.3 !important;
+  min-height: 30px !important;
   box-shadow: none !important;
   justify-content: flex-start !important;
   transition: background 140ms ease, border-color 140ms ease !important;
@@ -374,16 +399,17 @@ button.suggest-btn:hover, .suggest-btn:hover {
   border-color: var(--border-strong) !important;
 }
 
-/* Bottom Composer */
+/* Bottom Composer (always pinned visible at bottom!) */
 #composer {
+  flex: 0 0 auto !important;
   background: var(--surface) !important;
   border: 1px solid var(--border-strong) !important;
   border-radius: 14px !important;
-  padding: 8px 10px 8px 14px !important;
+  padding: 6px 8px 6px 12px !important;
   gap: 8px !important;
   align-items: flex-end !important;
   box-shadow: 0 2px 8px rgba(26,25,22,0.04) !important;
-  margin-top: 4px !important;
+  margin-top: 2px !important;
 }
 #composer .block, #composer .form, #composer label {
   border: none !important;
@@ -433,10 +459,12 @@ button.suggest-btn:hover, .suggest-btn:hover {
 #stop-btn:hover { background: var(--sand) !important; }
 
 .composer-hint {
+  flex: 0 0 auto !important;
   text-align: center;
-  font-size: 11px !important;
+  font-size: 10.5px !important;
   color: var(--muted) !important;
-  margin-top: 2px !important;
+  margin-top: 0 !important;
+  line-height: 1.2 !important;
 }
 
 /* Mobile fallback */
@@ -641,14 +669,14 @@ def build_demo(respond, model_label: str = DEFAULT_MODEL):
                         value=[],
                         elem_id="chat-window",
                         show_label=False,
-                        height=470,
+                        height=300,
                         autoscroll=True,
                         layout="bubble",
                         buttons=["copy"],
                         placeholder=(
-                            "<div style='text-align:center; padding: 64px 16px;'>"
-                            "<p style='font-family:Newsreader,Georgia,serif;font-size:24px;color:#1a1916;margin-bottom:8px;'>How can I help today?</p>"
-                            "<p style='font-size:13.5px;color:#68645b;'>Write in Urdu or English — replies match your language automatically.</p>"
+                            "<div style='text-align:center; padding: 36px 16px;'>"
+                            "<p style='font-family:Newsreader,Georgia,serif;font-size:23px;color:#1a1916;margin-bottom:6px;'>How can I help today?</p>"
+                            "<p style='font-size:13px;color:#68645b;'>Write in Urdu or English — replies match your language automatically.</p>"
                             "</div>"
                         ),
                     )

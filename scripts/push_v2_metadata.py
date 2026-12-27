@@ -23,6 +23,7 @@ FILES = [
     (ROOT / "results_v2" / "gen" / "sft_v2_from_cpt_u80.jsonl", "eval/gen_sft_v2_from_cpt_u80.jsonl"),
     (ROOT / "results_v2" / "bench" / "sft_v2_direct.json", "eval/bench_sft_v2_direct.json"),
     (ROOT / "results_v2" / "gen" / "sft_v2_direct.jsonl", "eval/gen_sft_v2_direct.jsonl"),
+    (ROOT / "results_v2" / "judge" / "summary.json", "eval/judge_v2_summary.json"),
 ]
 
 

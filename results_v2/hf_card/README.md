@@ -52,6 +52,20 @@ In **v2**, unlocking tied embeddings (`modules_to_save=["embed_tokens", "lm_head
 
 ## Verified Evaluation Summary
 
+### LLM-as-a-Judge Scores (`openai/gemini-2.5-flash`, 60 Bilingual Prompts, Mean [95% CI])
+
+| Model | Overall (1–10) ↑ | Correctness | Fluency | Instr. Fol. | Lang. Cons. | QA | Summ. | Trans. | Urdu | English |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `Qwen/Qwen2.5-0.5B` (base) | `2.50 [1.83, 3.22]` | `2.03` | `2.25` | `1.70` | `3.28` | `2.80` | `3.70` | `1.00` | `1.20` | `3.80` |
+| `Qwen/Qwen2.5-0.5B-Instruct` | `3.82 [2.93, 4.75]` | `2.35` | `3.55` | `2.43` | `3.95` | `4.80` | **`5.35`** | `1.30` | `1.40` | `6.23` |
+| v2 `sft_v2_direct` *(no CPT)* | `4.50 [3.62, 5.42]` | `2.67` | `4.05` | `3.27` | **`5.00`** | **`6.15`** | `3.85` | `3.50` | `2.33` | `6.67` |
+| **v2 `sft_v2_from_cpt_u80` *(this repo)*** | **`5.10 [4.18, 5.98]`** | **`2.87`** | **`4.23`** | **`3.45`** | `4.93` | **`6.15`** | `4.15` | **`5.00`** | **`2.97`** | **`7.23`** |
+
+**Pairwise preference (both orders averaged, `0.50` = tie):**
+- `sft_v2_from_cpt_u80 : qwen_instruct` = **`0.562 [0.458, 0.667]`** (`28W / 11T / 21L`, order-consistency `0.77`; **translation `0.713`, Urdu `0.675`, QA `0.588`**, summ `0.388`, EN `0.450`)
+- `sft_v2_direct : qwen_instruct` = **`0.579 [0.475, 0.679]`** (`27W / 16T / 17L`, order-consistency `0.85`; translation `0.713`, Urdu `0.708`, QA `0.650`)
+- `sft_v2_from_cpt_u80 : sft_v2_direct` = `0.492 [0.412, 0.575]` (`16W / 27T / 17L`, order-consistency `0.75`; **translation `0.588`, Urdu `0.542`**, summ `0.487`, QA `0.400`)
+
 ### Generation Metrics (60 Bilingual Prompts, Greedy + `rep_pen=1.1`)
 
 | Model | `hit_max` ↓ | Avg Tok | `lang_adh` ↑ | `foreign` ↓ | `rep4` ↓ | **`chrF++` ↑** | Trans. `chrF++` ↑ | Leaks *(F/E/K)* |
